@@ -7,6 +7,7 @@ import { Grain } from "@/components/ember/grain";
 import { HeroTile } from "@/components/ember/hero-tile";
 import { PlateauTile } from "@/components/ember/plateau-tile";
 import { ReadingTile } from "@/components/ember/reading-tile";
+import { SkillsTile } from "@/components/ember/skills-tile";
 import { AccentTile, NeutralTile } from "@/components/ember/tile";
 import { getPost } from "@/lib/content";
 import { site } from "@/lib/site";
@@ -115,6 +116,8 @@ export default function HomePage() {
           </AccentTile>
 
           <ReadingTile items={reading} />
+
+          <SkillsTile />
 
           <NeutralTile label="Also" wide>
             Viha Online freelance · AWS Cloud Club · AI Club · B.Tech CSE, VIT Chennai 2024 –
