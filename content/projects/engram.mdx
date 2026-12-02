@@ -1,0 +1,97 @@
+---
+title: Engram
+subtitle: Local-first memory service for LLM agents
+period: Jul 2026
+status: active
+featured: true
+order: 3
+stack:
+  - Python
+  - FastAPI
+  - SQLite
+  - FAISS
+  - BM25
+  - PostgreSQL
+  - pgvector
+  - Ollama
+summary: >-
+  Long-term memory for LLM agents that updates facts without deleting history:
+  a contradictory update supersedes the old fact rather than overwriting it.
+  FastAPI on SQLite/FAISS or Postgres/pgvector, plus document RAG.
+metrics:
+  - label: Recall@k
+    value: 85
+    unit: "%"
+    fill: 0.85
+    note: both backends · synthetic run, 20 facts / 60 turns
+  - label: p50 recall
+    value: 12
+    unit: ms
+    note: SQLite/FAISS backend · ~47 ms on Postgres
+links:
+  github: https://github.com/NithishKannanM/engram
+---
+
+## The problem
+
+Most agent memory treats a changed fact as an overwrite. The user moves jobs,
+so the old employer is replaced by the new one. That is the obvious
+implementation, and it throws information away: that the fact changed, when it
+changed, and what it was before.
+
+## How it works
+
+### Facts that supersede, not overwrite
+
+Every fact carries the time it was valid, and nothing is destroyed. A
+contradictory update *supersedes* the earlier fact, so recall returns the
+current state while the full history stays queryable — including recall
+**as of** any earlier point:
+
+```text
+POST /remember  "I work at Acme as a backend engineer"   → episode + facts
+POST /remember  "Actually I moved to Globex last month"  → supersedes works_at
+GET  /recall?q="where do I work"                         → Globex only
+GET  /recall?q="where do I work"&as_of=<last month>      → Acme
+GET  /memories/{id}/history                              → both, chained
+```
+
+### Two backends behind one interface
+
+The same `MemoryService` runs on either:
+
+- **Zero-infra** — a SQLite ledger with in-process FAISS and BM25, fused with
+  Reciprocal Rank Fusion.
+- **Postgres** — pgvector and tsvector, with a graph channel as a third RRF
+  input that can only re-rank ledger rows, never inject one.
+
+Both share the same temporal ledger, so they agree on what is true and differ
+only in how they recall it.
+
+### Local first
+
+Fact extraction runs on a local model first, with grammar-constrained JSON and
+a groundedness check, and only escalates when it has to. A strict offline mode
+never reaches a cloud model at all. Ingestion is asynchronous — `/remember`
+returns a job id at once, so a slow local model never blocks the request — and
+a consolidation pass merges near-duplicates without losing any distinct fact.
+
+## Results
+
+The benchmark rig drives both backends through the same synthetic
+conversation, scored by a deterministic offline judge:
+
+| Backend | Recall@k | Retention | p50 ingest | p50 recall | Cost |
+|---|---|---|---|---|---|
+| SQLite / FAISS | 85% | 85% | ~4.4 s | ~12 ms | $0 |
+| Postgres / pgvector | 85% | 85% | ~4.2 s | ~47 ms | $0 |
+
+Seed 42, 20 facts over 60 turns, all-local extraction and embeddings. A
+representative run on a small synthetic set — it shows the two backends agree,
+not how either performs at scale.
+
+## Status
+
+Phase 1 of a planned local-first desktop AI environment: the memory core on
+its own, with a REST API, so it can be verified before anything is built on
+top of it.

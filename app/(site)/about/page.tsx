@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { Panel } from "@/components/panel";
 import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
@@ -39,9 +40,14 @@ export default function AboutPage() {
           </p>
           <p>
             So the work tends toward systems that know their own limits: retrieval
-            that fuses signals instead of betting on one, memory that preserves
-            history instead of overwriting it, and breakers that trip when progress
-            stops rather than when output stops.
+            that fuses signals instead of betting on one,{" "}
+            <Link
+              href="/work/engram"
+              className="text-fg underline decoration-line-hi underline-offset-4 transition-colors hover:text-signal hover:decoration-signal"
+            >
+              memory that preserves history instead of overwriting it
+            </Link>
+            , and breakers that trip when progress stops rather than when output stops.
           </p>
           <p>
             I care about resource constraints for the same reason. A model that

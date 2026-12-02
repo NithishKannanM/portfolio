@@ -6,6 +6,17 @@
 
 export const experience = [
   {
+    role: "Backend SDE Intern",
+    org: "Mad Monkey AI, Chennai",
+    period: "Oct 2026 — Present",
+    // Deliberately general: no security mechanisms or internal feature names
+    // on the public site, whatever the résumé carries.
+    points: [
+      "Build the sign-in and profile backend in FastAPI and PostgreSQL.",
+      "Containerised the backend with Docker and tested a staging environment on AWS.",
+    ],
+  },
+  {
     role: "Deep Learning Engineer",
     org: "AI Club, VIT Chennai",
     period: "Jan 2026 — Present",
@@ -94,11 +105,6 @@ export const certifications = [
 ] as const;
 
 export const achievements = [
-  {
-    title: "3rd Place, BIS National Hackathon 2025",
-    detail:
-      "Empath, an emotion-aware adaptive learning platform (React, FastAPI, HuggingFace, Supabase).",
-  },
   {
     title: "GlucoSentry — patent application under review (VIT IPR Cell)",
     detail:
