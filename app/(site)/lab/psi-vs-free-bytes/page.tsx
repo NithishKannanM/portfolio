@@ -132,17 +132,10 @@ full avg10=11.902 avg60=6.31  avg300=2.07  total=1904772`}</code>
           </p>
 
           <p>
-            {instrument.post ? (
-              <>
-                The longer argument — including why this became the observation space for a
-                reinforcement-learning memory policy rather than a hand-tuned heuristic — is
-                in{" "}
-                <Link href={`/blog/${instrument.post}`}>
-                  Reinforcement learning over cgroup v2
-                </Link>
-                .
-              </>
-            ) : null}{" "}
+            <Link href="/work/ring-zero">Ring Zero</Link> uses the same signal in
+            practice: it reads <code>/proc/pressure/memory</code> and throttles its own
+            prewarming as stalls rise, so prediction backs off rather than loading apps into memory the system
+            doesn&rsquo;t have.{" "}
             The three workloads here are constructed to isolate one behaviour each. They are
             illustrations of a mechanism, not benchmark results.
           </p>

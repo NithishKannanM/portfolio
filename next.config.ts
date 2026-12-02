@@ -32,6 +32,20 @@ const nextConfig: NextConfig = {
         destination: "https://nithishkannanm.com/:path*",
         permanent: true,
       },
+      // The PPO post was published, then pulled back to a draft because the
+      // Ring Zero code doesn't support its RL claims (see its frontmatter).
+      // Send old links to the corrected project page rather than a 404.
+      // Temporary, so a rewritten post can reclaim the slug; production only,
+      // so the draft stays previewable in `next dev`.
+      ...(process.env.NODE_ENV === "production"
+        ? [
+            {
+              source: "/blog/ppo-over-cgroup-v2-memory-tiers",
+              destination: "/work/ring-zero",
+              permanent: false,
+            },
+          ]
+        : []),
     ];
   },
 };

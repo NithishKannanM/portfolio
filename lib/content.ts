@@ -18,7 +18,7 @@ const metricSchema = z.object({
   label: z.string(),
   value: z.union([z.number(), z.string()]),
   unit: z.string().optional(),
-  /** Comparison point, e.g. the Android App Standby Buckets baseline. */
+  /** Comparison point, e.g. Ring Zero's LRU baseline. */
   baseline: z.union([z.number(), z.string()]).optional(),
   baselineLabel: z.string().optional(),
   /** Which direction counts as an improvement. Drives delta colouring. */

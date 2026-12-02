@@ -5,9 +5,16 @@ description: >-
   for the policy. Free-memory counters looked obvious and were wrong. Here's
   what PSI telemetry gives you instead.
 date: "2026-06-10"
-draft: false
-# Flip to `measured` once the tuned weights, episode count, and PSI ablation
-# are in the post. See BENCHMARKS.md.
+# UNPUBLISHED (Dec 2026). The post describes a PPO-trained tier policy and
+# compares against Android App Standby Buckets. Neither is in the Ring Zero
+# code: it is a SASRec predictor + cost scoring + PSI-aware throttling, and the
+# repo's baseline is LRU (the 90%/192 ms vs 86%/217 ms figures are vs LRU at
+# 400 MB). The RL sections can't be corrected without a rewrite, so the post is
+# a draft until then. The PSI argument itself stands, and the repo's ablation
+# (Full Ring Zero vs Prediction + Cost) is the evidence a rewrite could use.
+# While this is a draft, next.config.ts redirects the URL to /work/ring-zero
+# in production — remove that redirect if this is republished at this slug.
+draft: true
 evidence: reasoned
 tags:
   - Systems

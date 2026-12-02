@@ -1,6 +1,7 @@
 # Numbers the posts still owe
 
-Three published posts argue from experience and show no figures. Each one is
+Two published posts argue from experience and show no figures — a third, the
+Ring Zero post, is unpublished pending a rewrite (§2). Each is
 marked `evidence: reasoned` in its frontmatter, which renders as a pill on the
 post and on the blog index — so the gap is stated on the site rather than
 hidden. This file is the list of runs that closes it.
@@ -61,22 +62,28 @@ likely to notice the hole.
 - [ ] Query count and corpus size in the caption, so the numbers can be read
       for what they are.
 
-## 2. PPO / Ring Zero
+## 2. Ring Zero — unpublished, needs a rewrite rather than numbers
 
-`content/blog/ppo-over-cgroup-v2-memory-tiers.mdx` · marker at the
-`STILL OWED` comment
+`content/blog/ppo-over-cgroup-v2-memory-tiers.mdx` · now `draft: true`
 
-The project page already carries the headline result (90% warm rate against 86%
-for App Standby Buckets at a 400 MB ceiling). What the post owes is the
-training detail behind it.
+This section used to ask for PPO reward weights, episode counts, and a PSI
+penalty ablation. Those can't be produced: the Ring Zero repo has no RL policy.
+It is a SASRec predictor, a cost score, and PSI-aware throttling, and its
+baseline is LRU, not Android App Standby Buckets. The post's RL sections
+describe a system that wasn't built, so it was pulled back to a draft
+(`next.config.ts` redirects the old URL to `/work/ring-zero` meanwhile).
 
-- [ ] **Tuned reward weights** — the final values, and one line on what moved
-      when you changed them.
-- [ ] **Episode count** and wall-clock training time.
-- [ ] **Ablation on the PSI penalty term.** This is the one that matters, and
-      it is now doubly load-bearing: `/lab/psi-vs-free-bytes` argues PSI is the
-      right observation and the ablation is the evidence. Free-bytes-only
-      observation space vs PSI-included, same everything else.
+The PSI argument doesn't need RL to stand, and the evidence for it already
+exists in the repo:
+
+- [ ] **Rewrite around the real mechanism** — PSI-aware throttling of
+      prewarming (Top-K 5 → 2 → 1, budget ×0.8 → ×0.6 → ×0.4).
+- [ ] **Cite the existing ablation** (`benchmarking/ablation_runner.py`): at
+      400 MB, Full Ring Zero matches Prediction + Cost on warm rate (90%) with
+      7 prewarms vs 14 and 720K page faults vs 847K. That is the
+      "PSI earns its place" result `/lab/psi-vs-free-bytes` gestures at.
+- [ ] Re-run it and put the script + commit in a `<Results source=…>` block,
+      then flip `draft: false` and remove the redirect.
 
 ## 3. Plateau
 
