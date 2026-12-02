@@ -382,7 +382,9 @@ export function RrfLab() {
               vectorEffect="non-scaling-stroke"
             />
             <polyline
-              points={curve.map((v, i) => `${i * (320 / (CURVE_RANKS - 1))},${88 - v * 74}`).join(" ")}
+              points={curve
+                .map((v, i) => `${(i * (320 / (CURVE_RANKS - 1))).toFixed(2)},${(88 - v * 74).toFixed(2)}`)
+                .join(" ")}
               fill="none"
               stroke="var(--color-signal)"
               strokeWidth="1.5"

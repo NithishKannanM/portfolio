@@ -251,7 +251,10 @@ function Signal({
       />
 
       <polyline
-        points={values.map((v, t) => `${x(t)},${y(v, max)}`).join(" ")}
+        // Rounded to 2 dp: unrounded, the last digits of these floats differ
+        // between Node (server render) and the browser, and React reports
+        // the polyline as a hydration mismatch.
+        points={values.map((v, t) => `${x(t).toFixed(2)},${y(v, max).toFixed(2)}`).join(" ")}
         fill="none"
         stroke={colour}
         strokeWidth="1.5"
