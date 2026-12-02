@@ -15,7 +15,7 @@
  */
 
 const ringZeroRows = [
-  { policy: "lru", warm: "50.0%", latency: "557.2 ms", prewarms: "—" },
+  { policy: "lru", warm: "50.0%", latency: "557.2 ms", prewarms: "n/a" },
   { policy: "prediction_cost", warm: "61.0%", latency: "468.9 ms", prewarms: "44" },
   { policy: "full_ring_zero", warm: "60.0%", latency: "470.4 ms", prewarms: "37", ours: true },
 ];

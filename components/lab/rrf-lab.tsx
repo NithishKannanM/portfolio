@@ -44,18 +44,18 @@ const SCENARIOS: Scenario[] = [
   {
     id: "consensus",
     label: "Confidence vs consensus",
-    query: "termination for convenience — notice period",
+    query: "termination for convenience, notice period",
     blurb:
-      "BM25 is certain (rank 1); the dense retriever barely ranks that clause at all. A duller document that both retrievers merely quite like is waiting to overtake it. The top result flips at k = 63 — three units from the default everyone ships.",
+      "BM25 is certain (rank 1); the dense retriever barely ranks that clause at all. A duller document that both retrievers merely quite like is waiting to overtake it. The top result flips at k = 63, three units from the default everyone ships.",
     docs: [
-      { id: "A", title: "§4(2)(b) — Termination for convenience", bm25: 1, dense: 18 },
-      { id: "B", title: "Notice periods — general obligations", bm25: 8, dense: 9 },
-      { id: "C", title: "§4(2)(c) — Termination for cause", bm25: 2, dense: 20 },
-      { id: "D", title: "Schedule 3 — Notice and cure periods", bm25: 11, dense: 7 },
+      { id: "A", title: "§4(2)(b): Termination for convenience", bm25: 1, dense: 18 },
+      { id: "B", title: "Notice periods: general obligations", bm25: 8, dense: 9 },
+      { id: "C", title: "§4(2)(c): Termination for cause", bm25: 2, dense: 20 },
+      { id: "D", title: "Schedule 3: Notice and cure periods", bm25: 11, dense: 7 },
       { id: "E", title: "Termination: summary of obligations", bm25: 14, dense: 6 },
-      { id: "F", title: "§7 — Survival of obligations", bm25: 4, dense: 15 },
-      { id: "G", title: "Definitions — “Convenience”", bm25: 9, dense: 12 },
-      { id: "H", title: "Master agreement — recitals", bm25: 17, dense: 19 },
+      { id: "F", title: "§7: Survival of obligations", bm25: 4, dense: 15 },
+      { id: "G", title: "Definitions: “Convenience”", bm25: 9, dense: 12 },
+      { id: "H", title: "Master agreement: recitals", bm25: 17, dense: 19 },
     ],
   },
   {
@@ -63,16 +63,16 @@ const SCENARIOS: Scenario[] = [
     label: "Exact citation",
     query: "§4(2)(b)",
     blurb:
-      "Here BM25 isn't merely better, it is correct — an exact statutory reference — and the dense retriever is noise. Consensus-weighting dilutes a retriever that already had the answer at rank 1: past k = 7 the right clause loses to a plausible neighbour. This is the failure the default hides.",
+      "Here BM25 isn't merely better, it is correct (an exact statutory reference), and the dense retriever is noise. Consensus-weighting dilutes a retriever that already had the answer at rank 1: past k = 7 the right clause loses to a plausible neighbour. This is the failure the default hides.",
     docs: [
-      { id: "A", title: "§4(2)(b) — Termination for convenience", bm25: 1, dense: 25 },
-      { id: "B", title: "Notice and cure — commentary", bm25: 6, dense: 5 },
-      { id: "C", title: "§4(2)(c) — Termination for cause", bm25: 2, dense: 19 },
+      { id: "A", title: "§4(2)(b): Termination for convenience", bm25: 1, dense: 25 },
+      { id: "B", title: "Notice and cure: commentary", bm25: 6, dense: 5 },
+      { id: "C", title: "§4(2)(c): Termination for cause", bm25: 2, dense: 19 },
       { id: "D", title: "Obligations on termination", bm25: 9, dense: 8 },
-      { id: "E", title: "Schedule 3 — Notice periods", bm25: 13, dense: 14 },
-      { id: "F", title: "§4(1) — Term and renewal", bm25: 5, dense: 17 },
+      { id: "E", title: "Schedule 3: Notice periods", bm25: 13, dense: 14 },
+      { id: "F", title: "§4(1): Term and renewal", bm25: 5, dense: 17 },
       { id: "G", title: "Cross-reference index", bm25: 16, dense: 11 },
-      { id: "H", title: "Master agreement — recitals", bm25: 20, dense: 22 },
+      { id: "H", title: "Master agreement: recitals", bm25: 20, dense: 22 },
     ],
   },
   {
@@ -80,16 +80,16 @@ const SCENARIOS: Scenario[] = [
     label: "Complementary",
     query: "what happens to accrued liabilities after termination",
     blurb:
-      "Fusion earning its complexity. Each retriever has a favourite the other dislikes, and both are beaten at every value of k by the document they independently agree on. Nothing flips here — when the retrievers genuinely complement each other, k stops mattering.",
+      "Fusion earning its complexity. Each retriever has a favourite the other dislikes, and both are beaten at every value of k by the document they independently agree on. Nothing flips here. When the retrievers genuinely complement each other, k stops mattering.",
     docs: [
-      { id: "A", title: "§9 — Accrued rights and liabilities", bm25: 3, dense: 2 },
-      { id: "B", title: "§4(2)(b) — Termination for convenience", bm25: 1, dense: 22 },
+      { id: "A", title: "§9: Accrued rights and liabilities", bm25: 3, dense: 2 },
+      { id: "B", title: "§4(2)(b): Termination for convenience", bm25: 1, dense: 22 },
       { id: "C", title: "Post-termination settlement process", bm25: 19, dense: 1 },
-      { id: "D", title: "§7 — Survival of obligations", bm25: 7, dense: 8 },
-      { id: "E", title: "Schedule 5 — Final account", bm25: 5, dense: 16 },
+      { id: "D", title: "§7: Survival of obligations", bm25: 7, dense: 8 },
+      { id: "E", title: "Schedule 5: Final account", bm25: 5, dense: 16 },
       { id: "F", title: "Liabilities: worked examples", bm25: 15, dense: 6 },
-      { id: "G", title: "Definitions — “Accrued”", bm25: 12, dense: 13 },
-      { id: "H", title: "Master agreement — recitals", bm25: 22, dense: 25 },
+      { id: "G", title: "Definitions: “Accrued”", bm25: 12, dense: 13 },
+      { id: "H", title: "Master agreement: recitals", bm25: 22, dense: 25 },
     ],
   },
 ];
@@ -256,7 +256,7 @@ export function RrfLab() {
       <div className="border-b border-line px-4 py-5">
         <div className="flex items-baseline justify-between gap-4">
           <label htmlFor={sliderId} className="label">
-            k — rank discount
+            k: rank discount
           </label>
           <output
             htmlFor={sliderId}
@@ -281,8 +281,8 @@ export function RrfLab() {
             and the reset button can't share a line without wrapping badly. */}
         <div className="mt-2 text-[13px] text-muted">
           <div className="flex justify-between gap-4">
-            <span>{K_MIN} — trusts confidence</span>
-            <span className="text-right">trusts consensus — {K_MAX}</span>
+            <span>{K_MIN}: trusts confidence</span>
+            <span className="text-right">trusts consensus: {K_MAX}</span>
           </div>
           <div className="mt-2.5 text-center">
             <button
@@ -349,7 +349,7 @@ export function RrfLab() {
       {/* Weight curve + readout */}
       <div className="grid gap-px border-t border-line bg-line sm:grid-cols-[1fr_auto]">
         <div className="bg-panel px-4 py-4">
-          <p className="label mb-3">Weight by rank — 1/(k+rank), normalised</p>
+          <p className="label mb-3">Weight by rank: 1/(k+rank), normalised</p>
           {/* preserveAspectRatio="none" so the plot fills whatever width it
               gets; every stroke is non-scaling, and the rank markers are
               vertical ticks rather than dots so the x-stretch can't deform

@@ -19,8 +19,8 @@ Every hybrid retrieval tutorial arrives at the same two-line conclusion: run a
 dense retriever and a lexical retriever, then combine them with Reciprocal Rank
 Fusion. It works, so nobody interrogates it.
 
-Building [MMU](/work/modular-memory-unit) — a hybrid retrieval framework over
-legal and compliance documents — I had to interrogate it, because on this
+Building [MMU](/work/modular-memory-unit), a hybrid retrieval framework over
+legal and compliance documents, I had to interrogate it, because on this
 corpus the failure modes are expensive and the easy defaults are wrong often
 enough to matter.
 
@@ -49,7 +49,7 @@ Legal text punishes both retrieval families in opposite, complementary ways.
 
 Picking one means accepting a known, permanent failure mode. On a corpus where
 missing a qualifying clause changes the answer, that's not a trade worth making
-silently — which is the argument for fusing rather than choosing.
+silently. That is the argument for fusing rather than choosing.
 
 ## The thing people get wrong: fusing scores
 
@@ -63,7 +63,7 @@ $$
 This is worse than it looks, for a reason that isn't obvious until you plot the
 distributions.
 
-Cosine similarities from a dense model cluster tightly — on my corpus, almost
+Cosine similarities from a dense model cluster tightly. On my corpus, almost
 everything relevant lands in a narrow band, because modern embedding models are
 trained to make *everything* moderately similar to everything else. BM25 scores
 are unbounded and long-tailed; they depend on term rarity and document length,
@@ -76,7 +76,7 @@ right on another.
 
 <Note tone="warn" label="The actual problem">
   Scores from different retrievers aren't calibrated against each other, and
-  normalisation doesn't calibrate them — it only rescales them. You end up
+  normalisation doesn't calibrate them; it only rescales them. You end up
   tuning a knob that means something different for every query.
 </Note>
 
@@ -92,8 +92,8 @@ where $R$ is the set of retrievers and $\text{rank}_r(d)$ is the 1-indexed
 position of document $d$ in retriever $r$'s list.
 
 Ranks are the one thing every retriever produces on a comparable scale. Rank 1
-means the same thing coming out of BM25 as it does coming out of FAISS — "this
-retriever's best guess" — in a way that 0.83 and 14.2 never will.
+means the same thing coming out of BM25 as it does coming out of FAISS ("this
+retriever's best guess"), in a way that 0.83 and 14.2 never will.
 
 ```python title="rrf.py"
 from collections import defaultdict
@@ -117,7 +117,7 @@ That's the whole algorithm. Its power is entirely in what it refuses to use.
 Almost every implementation hardcodes `k = 60` and cites the original paper.
 Nobody explains what it does, so here it is.
 
-$k$ sets **how sharply rank position is discounted** — in effect, how much a
+$k$ sets **how sharply rank position is discounted**: in effect, how much a
 single retriever is allowed to dominate on its own confidence.
 
 Look at the contribution of the top few ranks at two values of $k$:
@@ -133,20 +133,20 @@ Look at the contribution of the top few ranks at two values of $k$:
 At $k=10$, a document ranked first is worth nearly twice one ranked tenth. One
 retriever putting something at the top can carry it through fusion alone.
 
-At $k=60$, ranks 1 through 10 are nearly indistinguishable — a 15% spread. What
+At $k=60$, ranks 1 through 10 are nearly indistinguishable, a 15% spread. What
 now wins is **agreement**: a document that both retrievers place somewhere in
 their top ten beats a document that one retriever loves and the other doesn't
 rank at all.
 
 <Note label="The mental model">
   Small $k$ trusts individual retriever confidence. Large $k$ trusts consensus
-  between retrievers. `k = 60` is a strong prior toward consensus — which is
+  between retrievers. `k = 60` is a strong prior toward consensus, which is
   usually right, and is exactly wrong when one of your retrievers is
   categorically better for a query type.
 </Note>
 
 Rather than ask you to take that on trust, here it is as something you can
-drag. Two ranked lists, one slider, and the fused ordering recomputed live —
+drag. Two ranked lists, one slider, and the fused ordering recomputed live,
 including the exact $k$ at which the top result changes hands.
 
 <RrfLab />
@@ -154,7 +154,7 @@ including the exact $k$ at which the top result changes hands.
 The first scenario is the one worth sitting with. BM25 is certain and the dense
 retriever barely ranks that clause at all, so at low $k$ the confident answer
 wins. Push $k$ up and a duller document that *both* retrievers merely quite like
-overtakes it — at $k = 63$. The default everyone ships is three units away from
+overtakes it at $k = 63$. The default everyone ships is three units away from
 returning a different document.
 
 That last part is the case worth watching on legal text. An exact statutory
@@ -168,8 +168,8 @@ Three failure modes I hit, none of which get mentioned in the tutorials:
 
 **It discards margin.** If BM25 returns one overwhelming match and then junk,
 RRF sees "rank 1, rank 2, rank 3" and treats the junk as a respectable
-showing. The information that there was a cliff after the first result — which
-is real signal — is thrown away with the scores.
+showing. The information that there was a cliff after the first result (which
+is real signal) is thrown away with the scores.
 
 **It rewards mediocre agreement.** A document both retrievers rank around 8th
 can outrank a document one retriever ranks 1st. Sometimes that's the point.
@@ -188,12 +188,12 @@ The reason I care about all of this is that MMU is benchmarked across five
 custom metrics, and two of them are specifically designed to catch fusion going
 wrong:
 
-**Faithfulness** — whether the generated answer is actually supported by the
+**Faithfulness**: whether the generated answer is actually supported by the
 retrieved context, not merely consistent with it. Fusion that promotes
 plausible-but-unsupporting context degrades this without touching a single
 top-1 accuracy number.
 
-**Cross-document reasoning** — whether the system combines evidence split
+**Cross-document reasoning**: whether the system combines evidence split
 across documents. This is where single-retriever setups quietly fail, and it's
 the metric that justifies the fusion machinery existing at all. If hybrid
 retrieval doesn't beat the best single retriever here, it isn't earning its
@@ -207,7 +207,7 @@ complexity.
 
 ## What I'd tell someone starting
 
-Fuse ranks, not scores — the calibration problem is real and normalisation
+Fuse ranks, not scores. The calibration problem is real and normalisation
 doesn't solve it. Then treat $k$ as a decision about how much you trust
 consensus over confidence, and actually sweep it rather than inheriting 60 from
 a paper written on a different corpus.

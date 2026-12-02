@@ -20,7 +20,7 @@ export const instruments: Instrument[] = [
     slug: "rrf-k",
     title: "What k actually controls in Reciprocal Rank Fusion",
     summary:
-      "Every hybrid search stack ships k = 60 and almost nobody can say what it does to their rankings. Drag k across two real ranked lists and watch the fused ordering reorder — including the point where the top result flips.",
+      "Every hybrid search stack ships k = 60 and almost nobody can say what it does to their rankings. Drag k across two real ranked lists and watch the fused ordering reorder, including the point where the top result flips.",
     answers: "Answers: why k = 60, and when it is wrong for you",
     post: "reciprocal-rank-fusion-in-practice",
   },
@@ -28,7 +28,7 @@ export const instruments: Instrument[] = [
     slug: "psi-vs-free-bytes",
     title: "Why free memory looks fine while the machine is thrashing",
     summary:
-      "Almost every memory alert in production is a threshold on free bytes, and it keeps missing the outages. Drag the threshold across three workloads and find the value that handles all of them — there isn't one, and the reason is that free bytes measures the wrong kind of quantity.",
+      "Almost every memory alert in production is a threshold on free bytes, and it keeps missing the outages. Drag the threshold across three workloads and find the value that handles all of them. There isn't one, and the reason is that free bytes measures the wrong kind of quantity.",
     answers: "Answers: why your free-memory alert never fires in time",
     post: "psi-aware-prewarming",
   },

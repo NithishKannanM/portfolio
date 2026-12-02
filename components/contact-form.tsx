@@ -123,7 +123,7 @@ export function ContactForm() {
 
       <p role="status" aria-live="polite" className="text-sm">
         {status === "sent" ? (
-          <span className="text-good">Sent — I&rsquo;ll get back to you.</span>
+          <span className="text-good">Sent. I&rsquo;ll get back to you.</span>
         ) : null}
         {status === "error" && error ? <span className="text-bad">{error}</span> : null}
       </p>

@@ -1,7 +1,7 @@
 ---
 title: Ring Zero
 subtitle: Predictive memory orchestrator
-period: Apr — May 2026
+period: Apr – May 2026
 role: Co-built
 status: shipped
 featured: true
@@ -71,9 +71,9 @@ start cold, and how little memory it takes.
 ### Act, with PSI awareness
 
 A policy manager prewarms high-scoring apps and evicts low-scoring ones. It
-reads Linux **pressure-stall information** from `/proc/pressure/memory` — how
+reads Linux **pressure-stall information** from `/proc/pressure/memory` (how
 long tasks spend stalled waiting on memory, rather than how many bytes are
-free — and throttles itself as stalls rise: it acts on the top 3 candidates,
+free) and throttles itself as stalls rise: it acts on the top 3 candidates,
 then 2, then 1, and the effective budget shrinks to ×0.8, ×0.6, then ×0.4.
 
 That guards against the classic failure of predictive prewarming: making
@@ -104,7 +104,7 @@ the prewarm actions (7 vs 14) and 15% fewer page faults (720K vs 847K).
 
 The results come from the simulation backend replaying LSApp sequences, in
 which pressure, latency, and page faults are modelled rather than measured. A
-Linux backend on real cgroup v2 exists, but Android — the original motivation —
+Linux backend on real cgroup v2 exists, but Android, the original motivation,
 was out of reach without kernel-level access, and AI-heavy workloads
 (on-device LLM inference running alongside apps) are not yet validated.
 

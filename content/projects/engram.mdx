@@ -45,7 +45,7 @@ changed, and what it was before.
 
 Every fact carries the time it was valid, and nothing is destroyed. A
 contradictory update *supersedes* the earlier fact, so recall returns the
-current state while the full history stays queryable — including recall
+current state while the full history stays queryable, including recall
 **as of** any earlier point:
 
 ```text
@@ -60,9 +60,9 @@ GET  /memories/{id}/history                              → both, chained
 
 The same `MemoryService` runs on either:
 
-- **Zero-infra** — a SQLite ledger with in-process FAISS and BM25, fused with
+- **Zero-infra**: a SQLite ledger with in-process FAISS and BM25, fused with
   Reciprocal Rank Fusion.
-- **Postgres** — pgvector and tsvector, with a graph channel as a third RRF
+- **Postgres**: pgvector and tsvector, with a graph channel as a third RRF
   input that can only re-rank ledger rows, never inject one.
 
 Both share the same temporal ledger, so they agree on what is true and differ
@@ -72,8 +72,8 @@ only in how they recall it.
 
 Fact extraction runs on a local model first, with grammar-constrained JSON and
 a groundedness check, and only escalates when it has to. A strict offline mode
-never reaches a cloud model at all. Ingestion is asynchronous — `/remember`
-returns a job id at once, so a slow local model never blocks the request — and
+never reaches a cloud model at all. Ingestion is asynchronous: `/remember`
+returns a job id at once, so a slow local model never blocks the request. And
 a consolidation pass merges near-duplicates without losing any distinct fact.
 
 ## Results
@@ -87,7 +87,7 @@ conversation, scored by a deterministic offline judge:
 | Postgres / pgvector | 85% | 85% | ~4.2 s | ~47 ms | $0 |
 
 Seed 42, 20 facts over 60 turns, all-local extraction and embeddings. A
-representative run on a small synthetic set — it shows the two backends agree,
+representative run on a small synthetic set. It shows the two backends agree,
 not how either performs at scale.
 
 ## Status

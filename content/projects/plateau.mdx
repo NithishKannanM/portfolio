@@ -12,7 +12,7 @@ stack:
 summary: >-
   A detector that trips on semantic information stagnation rather than textual
   repetition, so autonomous agent loops can be stopped when they stop making
-  progress — not merely when they start repeating themselves.
+  progress, not merely when they start repeating themselves.
 metrics:
   - label: Passing tests
     value: 121
@@ -60,7 +60,7 @@ failure mode to the exact loop it is supposed to protect.
 
 There is no universal threshold for "too similar." What counts as normal
 step-to-step movement differs by task, by model, and by prompt. So the
-threshold is not a constant — Plateau calibrates against the agent's own
+threshold is not a constant. Plateau calibrates against the agent's own
 observed baseline and trips relative to that.
 
 This is what makes it usable without per-task tuning, and it is the part that
@@ -70,7 +70,7 @@ took the most iteration.
 
 Testing a detector whose ground truth is fuzzy is its own problem: there is no
 labelled corpus of "stuck agent loops." Validation is a **121-test** suite,
-plus a **live two-machine demo** — a distributed setup rather than a
+plus a **live two-machine demo**: a distributed setup rather than a
 single-process happy path.
 
 Shipped as the installable package `plateau`.

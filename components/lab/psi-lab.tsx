@@ -61,7 +61,7 @@ const TRACES: Trace[] = [
     id: "refault",
     label: "Refault storm",
     blurb:
-      "The working set is a little larger than what fits, so reclaim runs continuously and every page it drops is wanted again seconds later. Free memory never looks alarming — reclaim is keeping it healthy, and that is exactly the problem. The cost shows up as stall time, and only one of these two signals is measuring it.",
+      "The working set is a little larger than what fits, so reclaim runs continuously and every page it drops is wanted again seconds later. Free memory never looks alarming. Reclaim is keeping it healthy, and that is exactly the problem. The cost shows up as stall time, and only one of these two signals is measuring it.",
     trouble: [16, STEPS - 1],
     // Drifts down to a comfortable plateau and stays there. Nothing to see.
     free: series((t) => 330 - 48 * Math.min(1, t / 16) + 4 * Math.sin(t / 2)),
@@ -72,7 +72,7 @@ const TRACES: Trace[] = [
     id: "burst",
     label: "Burst allocation",
     blurb:
-      "A large app launches and takes the budget down with it. This is the case free bytes is actually built for, and with a high enough threshold it does fine — note when it fires versus when PSI does. Keep this scenario in mind while you raise the threshold to catch the first one.",
+      "A large app launches and takes the budget down with it. This is the case free bytes is actually built for, and with a high enough threshold it does fine. Note when it fires versus when PSI does. Keep this scenario in mind while you raise the threshold to catch the first one.",
     trouble: [17, 27],
     free: series((t) =>
       t < 13
@@ -93,7 +93,7 @@ const TRACES: Trace[] = [
     id: "churn",
     label: "Healthy churn",
     blurb:
-      "Ordinary app switching. Free memory swings hard and often — that is the page cache doing its job, not distress — and the system is never in trouble. Every time a policy fires here it evicts something warm for nothing, and the user pays for it on their next launch. This is the scenario that punishes a high threshold.",
+      "Ordinary app switching. Free memory swings hard and often (that is the page cache doing its job, not distress), and the system is never in trouble. Every time a policy fires here it evicts something warm for nothing, and the user pays for it on their next launch. This is the scenario that punishes a high threshold.",
     trouble: null,
     free: series((t) => 250 + 72 * Math.sin(t / 1.3)),
     psi: series((t) => 3.5 + 3 * Math.sin(t / 2.3 + 1)),
@@ -434,8 +434,8 @@ export function PsiLab() {
 
         <div className="mt-2 text-[13px] text-muted">
           <div className="flex justify-between gap-4">
-            <span>0 — never intervenes</span>
-            <span className="text-right">evicts constantly — {BUDGET_MB}</span>
+            <span>0: never intervenes</span>
+            <span className="text-right">evicts constantly: {BUDGET_MB}</span>
           </div>
           <div className="mt-2.5 text-center">
             <button
@@ -443,7 +443,7 @@ export function PsiLab() {
               onClick={() => setThreshold(THRESHOLD_DEFAULT)}
               className="underline decoration-line-hi underline-offset-4 transition-colors hover:text-fg"
             >
-              reset to {THRESHOLD_DEFAULT} MB (25% of budget — the usual first guess)
+              reset to {THRESHOLD_DEFAULT} MB (25% of budget, the usual first guess)
             </button>
           </div>
         </div>
@@ -494,7 +494,7 @@ export function PsiLab() {
               <span className="text-fg">not one of them handles all three workloads.</span>{" "}
               Low enough to leave healthy churn alone is too low to catch the refault storm;
               high enough to catch the storm evicts warm apps all through the churn. The knob
-              is not mistuned — it is reading the wrong quantity.
+              is not mistuned. It is reading the wrong quantity.
             </>
           ) : (
             <>
@@ -507,7 +507,7 @@ export function PsiLab() {
         <p className="mt-3 text-sm leading-relaxed text-dim">
           PSI does it with one number because it is measuring a different kind of thing.
           Free bytes is a level, and a level says nothing about what it cost to hold. PSI is
-          time — the share of the last ten seconds in which some task sat waiting on memory.
+          time: the share of the last ten seconds in which some task sat waiting on memory.
           That is the same stall the user feels, which is why it does not need retuning per
           workload.
         </p>

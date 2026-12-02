@@ -8,7 +8,7 @@ import { getProjects } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Projects on memory, retrieval, and agent reliability — hybrid-retrieval RAG, predictive memory orchestration, contradiction-aware stores, and semantic circuit breakers.",
+    "Projects on memory, retrieval, and agent reliability: hybrid-retrieval RAG, predictive memory orchestration, contradiction-aware stores, and semantic circuit breakers.",
   alternates: { canonical: "/work" },
 };
 

@@ -24,13 +24,13 @@ const COPY: Record<Evidence, { label: string; detail: string; title: string }> =
   },
   simulated: {
     label: "Simulated",
-    detail: "figures from a modelled run — not measured on a real system",
+    detail: "figures from a modelled run, not measured on a real system",
     title:
       "The figures in this post come from a simulation whose costs are modelled, not measured. They show how the system behaves under that model, not on real hardware.",
   },
   reasoned: {
     label: "Reasoned",
-    detail: "argued from building it — no benchmark shown",
+    detail: "argued from building it, no benchmark shown",
     title:
       "An argument from having built the system. No benchmark figures are shown; where numbers would settle a question, this post does not yet have them.",
   },
@@ -78,12 +78,12 @@ export function EvidenceBadge({
           {copy.detail}
           {evidence === "superseded" && supersededBy ? (
             <>
-              {" — "}
+              {". "}
               <Link
                 href={`/blog/${supersededBy}`}
                 className="underline decoration-line-hi underline-offset-2 transition-colors hover:text-fg"
               >
-                read the current one
+                Read the current one
               </Link>
             </>
           ) : null}

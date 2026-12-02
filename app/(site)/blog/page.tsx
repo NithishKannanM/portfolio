@@ -22,7 +22,7 @@ export default function BlogPage() {
       <PageHeader
         eyebrow="Writing"
         title="Notes from building"
-        lead="Longer-form write-ups of things I've actually built — what the problem was, what I tried, and where it broke."
+        lead="Longer-form write-ups of things I've actually built: what the problem was, what I tried, and where it broke."
       />
 
       <Section>

@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Get in touch with ${site.name} — internships, research collaboration, and conversations about memory and retrieval systems.`,
+  description: `Get in touch with ${site.name} about internships, research collaboration, and memory and retrieval systems.`,
   alternates: { canonical: "/contact" },
 };
 

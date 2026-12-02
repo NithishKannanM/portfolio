@@ -3,7 +3,7 @@ title: "Your agent isn't repeating itself. It's just not learning anything."
 description: >-
   Repetition detection is the standard guard against stuck agent loops, and it
   fails in both directions. Building Plateau meant measuring stagnation in
-  embedding space instead — and calibrating the threshold per run.
+  embedding space instead, and calibrating the threshold per run.
 date: "2026-08-04"
 draft: false
 # Flip to `measured` once the precision/recall figures and the sensitivity
@@ -25,7 +25,7 @@ obvious implementation doesn't work.
 
 ## Repetition detection fails in both directions
 
-The standard guard is to detect repetition in the agent's output — exact match,
+The standard guard is to detect repetition in the agent's output: exact match,
 n-gram overlap, edit distance. It fails twice, in opposite ways, and both
 failures are common.
 
@@ -50,7 +50,7 @@ failures are common.
 </Compare>
 
 The false negative is the one that costs money. The false positive is the one
-that makes people turn the breaker off — which then costs money later.
+that makes people turn the breaker off, which then costs money later.
 
 Both come from the same mistake: measuring the *surface* when the question is
 about the *content*. What you want to know isn't "is it repeating words." It's
@@ -59,9 +59,9 @@ about the *content*. What you want to know isn't "is it repeating words." It's
 ## Measure movement in embedding space
 
 Plateau embeds each step's output and compares successive steps in embedding
-space rather than as strings. Paraphrase collapses to near-identical vectors —
+space rather than as strings. Paraphrase collapses to near-identical vectors,
 which is precisely the false negative that string matching misses. Structurally
-similar text about genuinely different content stays far apart — which is the
+similar text about genuinely different content stays far apart, which fixes the
 false positive.
 
 ```python title="plateau/detector.py"
@@ -83,8 +83,8 @@ falls apart.
 Step-to-step semantic movement varies enormously by task, model, and prompt.
 
 A code-refactoring agent working through a file produces small, tightly
-clustered steps — its normal movement is low, and it is progressing fine. A
-research agent jumping between sources produces large jumps — its normal
+clustered steps: its normal movement is low, and it is progressing fine. A
+research agent jumping between sources produces large jumps: its normal
 movement is high, and a "low" reading for it would be catastrophic for the
 refactoring agent's standards.
 
@@ -116,7 +116,7 @@ class SelfCalibratingBaseline:
         """Returns True when movement has stalled relative to this run."""
         self.deltas.append(delta)
         if len(self.deltas) < self.warmup:
-            return False  # still calibrating — never trip during warmup
+            return False  # still calibrating: never trip during warmup
 
         window = np.array(self.deltas[: self.warmup])
         floor = window.mean() - self.sensitivity * window.std()
@@ -154,7 +154,7 @@ anything else being healthy.
 ## Testing a detector with no ground truth
 
 There is no labelled corpus of stuck agent loops. So validation had to be built
-rather than downloaded — **121 passing tests**, in three layers:
+rather than downloaded: **121 passing tests**, in three layers:
 
 **Synthetic trajectories.** Sequences constructed to be definitively stuck
 (paraphrase chains) or definitively progressing (monotonically new content),
@@ -166,7 +166,7 @@ never trips during warmup; identical inputs always produce identical verdicts;
 a strictly-progressing trajectory never trips at any sensitivity.
 
 **A live two-machine demo.** The real check. Running distributed rather than in
-a single process surfaces the things unit tests structurally cannot — timing,
+a single process surfaces the things unit tests structurally cannot: timing,
 ordering, and state that behaves differently when the agent isn't in the same
 memory space as the detector.
 

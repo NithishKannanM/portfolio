@@ -9,15 +9,15 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Lab",
   description:
-    "Interactive explainers for retrieval and memory-system internals — free to use, no signup. Built from the systems described in the writing.",
+    "Interactive explainers for retrieval and memory-system internals. Free to use, no signup. Built from the systems described in the writing.",
   alternates: { canonical: "/lab" },
   openGraph: {
     type: "website",
-    title: `Lab — ${site.name}`,
+    title: `Lab · ${site.name}`,
     description:
       "Interactive explainers for retrieval and memory-system internals. Free to use, no signup.",
     url: `${site.url}/lab`,
-    images: [{ url: "/api/og", width: 1200, height: 630, alt: `Lab — ${site.name}` }],
+    images: [{ url: "/api/og", width: 1200, height: 630, alt: `Lab · ${site.name}` }],
   },
 };
 
@@ -27,7 +27,7 @@ export default function LabPage() {
       <PageHeader
         eyebrow="Lab"
         title="Instruments you can drag"
-        lead="Mechanisms I had to understand properly to build the systems in Work — rebuilt as things you can poke at. Free, no signup, no email gate. If one of them saves you an afternoon, it did its job."
+        lead="Mechanisms I had to understand properly to build the systems in Work, rebuilt as things you can poke at. Free, no signup, no email gate. If one of them saves you an afternoon, it did its job."
       />
 
       <Section>

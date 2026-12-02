@@ -1,7 +1,7 @@
 ---
 title: ex_mem
 subtitle: Contradiction-aware shared memory server (MCP)
-period: Jun — Jul 2026
+period: Jun – Jul 2026
 status: active
 featured: false
 order: 7
@@ -13,7 +13,7 @@ stack:
   - LLM-judge
 summary: >-
   An MCP memory server that treats a changed fact as evolution with preserved
-  history rather than an overwrite — aimed at a benchmark gap where every
+  history rather than an overwrite, aimed at a benchmark gap where every
   system evaluated scores in single digits.
 metrics:
   - label: Best FactConsolidation score
@@ -48,7 +48,7 @@ ex_mem inverts the default: a changed fact is an *evolution* of the existing
 one, with history preserved, not a replacement for it. Reading the memory
 returns the current state; the lineage stays queryable underneath.
 
-That reframing turns the hard part into contradiction detection — deciding
+That reframing turns the hard part into contradiction detection: deciding
 whether a new statement conflicts with what is already stored, and if so,
 whether it supersedes it or coexists with it.
 
@@ -57,8 +57,8 @@ whether it supersedes it or coexists with it.
 Contradiction detection is only as good as the candidates it sees, so retrieval
 is hybrid:
 
-- **SQLite FTS5** for lexical matching — catches the exact-entity case.
-- **sqlite-vec** for vector similarity — catches the paraphrase case.
+- **SQLite FTS5** for lexical matching, which catches the exact-entity case.
+- **sqlite-vec** for vector similarity, which catches the paraphrase case.
 
 Both live in the same SQLite database, which keeps the server a single file
 with no external service to run. For a memory server that agents are expected
@@ -68,13 +68,13 @@ to spin up locally, that operational simplicity is a feature, not a compromise.
 
 An **LLM-judge-based classifier** decides whether a retrieved candidate
 actually contradicts the incoming fact. This is the piece that has to be
-right — a false positive rewrites history that should have been left alone, and
+right. A false positive rewrites history that should have been left alone, and
 a false negative silently stores two facts that cannot both be true.
 
 ## Protocol
 
 Built on the **Model Context Protocol**, so the memory is shared rather than
-per-agent — any MCP-speaking client can read and write against the same store.
+per-agent: any MCP-speaking client can read and write against the same store.
 
 <Todo>
   Add the measured FactConsolidation score once evaluation is complete, plus

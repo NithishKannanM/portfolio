@@ -16,7 +16,7 @@ export const experience = [
   {
     role: "SDE (Backend) Intern",
     org: "Mad Monkey AI, Chennai",
-    period: "Oct 2026 — Present",
+    period: "Oct 2026 – Present",
     // Deliberately general: no security mechanisms or internal feature names
     // on the public site, whatever the résumé carries.
     points: [
@@ -27,7 +27,7 @@ export const experience = [
   {
     role: "Freelance Web/Infra Consultant",
     org: "Viha Online",
-    period: "Jun 2026 — Present",
+    period: "Jun 2026 – Present",
     // Matches the résumé: the 35% sessions figure is the one the résumé
     // publishes. The earlier checkout-abandonment and search-position figures,
     // and the unapproved automation proposal, stay off the site.
@@ -39,7 +39,7 @@ export const experience = [
   {
     role: "AI/ML Engineer",
     org: "AWS Cloud Club, VIT Chennai",
-    period: "Feb 2026 — Present",
+    period: "Feb 2026 – Present",
     points: [
       "Develop ML and cloud-integrated engineering projects on AWS infrastructure within the AWS Student Builder community.",
     ],
@@ -47,7 +47,7 @@ export const experience = [
   {
     role: "Deep Learning Engineer",
     org: "AI Club, VIT Chennai",
-    period: "Jan 2026 — Present",
+    period: "Jan 2026 – Present",
     points: [
       "Built and reviewed deep learning prototypes on the core AI team; ran an AI-coding workshop on Cursor.",
     ],
@@ -57,7 +57,7 @@ export const experience = [
 export const education = {
   school: "Vellore Institute of Technology (VIT), Chennai",
   degree: "B.Tech, Computer Science and Engineering",
-  period: "2024 — 2028",
+  period: "2024 – 2028",
   cgpa: "8.34 / 10",
   note: "No standing arrears",
 } as const;
@@ -121,7 +121,7 @@ export const certifications = [
 
 export const achievements = [
   {
-    title: "GlucoSentry — patent application under review (VIT IPR Cell)",
+    title: "GlucoSentry: patent application under review (VIT IPR Cell)",
     detail:
       "An ESP32 wearable design with signal-quality-gated ECG acquisition, CNN+BiLSTM hypoglycemia risk inference, and an adaptive sampling/alert controller.",
   },

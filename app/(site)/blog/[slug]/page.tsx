@@ -106,7 +106,7 @@ export default async function PostPage({ params }: Params) {
       {post.draft ? (
         <div className="mx-auto w-full max-w-[1200px] px-6 pt-4">
           <p className="rounded-full bg-signal px-5 py-2.5 text-sm font-medium text-ember-ink">
-            Draft — technical claims not yet verified by the author. Not published.
+            Draft: technical claims not yet verified by the author. Not published.
           </p>
         </div>
       ) : null}

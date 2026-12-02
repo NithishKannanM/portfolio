@@ -141,7 +141,7 @@ export async function POST(request: NextRequest) {
   }
 
   if (rateLimited(clientIp(request))) {
-    return fail("Too many messages just now — try again in a minute.", 429);
+    return fail("Too many messages just now. Try again in a minute.", 429);
   }
 
   const response = await fetch(ENDPOINT, {

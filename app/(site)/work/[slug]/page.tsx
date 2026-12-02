@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const project = getProject(slug);
   if (!project) return {};
 
-  const title = `${project.title} — ${project.subtitle}`;
+  const title = `${project.title}: ${project.subtitle}`;
   const ogImage = `/api/og?title=${encodeURIComponent(project.title)}&subtitle=${encodeURIComponent(
     project.subtitle,
   )}&kind=work`;

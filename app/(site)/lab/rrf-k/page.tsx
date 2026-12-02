@@ -66,7 +66,7 @@ export default function RrfLabPage() {
           <p>
             RRF throws away both retrievers&rsquo; scores and keeps only the ordering, then
             sums <code>1 / (k + rank)</code> across retrievers. Ranks are the one thing every
-            retriever produces on a comparable scale — rank 1 means the same thing out of BM25
+            retriever produces on a comparable scale: rank 1 means the same thing out of BM25
             as it does out of FAISS, in a way that <code>0.83</code> and <code>14.2</code> never
             will.
           </p>
@@ -79,7 +79,7 @@ export default function RrfLabPage() {
           </p>
           <p>
             So <code>k = 60</code> is not a neutral default. It is a strong prior toward
-            consensus — usually right, and exactly wrong when one of your retrievers is
+            consensus: usually right, and exactly wrong when one of your retrievers is
             categorically better for a query type. The <em>Exact citation</em> scenario is that
             case: BM25 is not merely better at a statutory reference, it is correct, and
             consensus-weighting dilutes it.
@@ -88,7 +88,7 @@ export default function RrfLabPage() {
           <h2>What to do with it</h2>
           <p>
             Sweep k on your own corpus rather than inheriting 60 from a paper written on a
-            different one, and fix retrieval depth per retriever — documents outside a
+            different one, and fix retrieval depth per retriever. Documents outside a
             retriever&rsquo;s top-n contribute nothing, so cutting BM25 at 20 instead of 100
             changes fused results in ways that look like a ranking bug rather than a truncation
             artefact.
@@ -105,7 +105,7 @@ export default function RrfLabPage() {
                 .
               </>
             ) : null}{" "}
-            The scenarios here are constructed to isolate one behaviour each — they are
+            The scenarios here are constructed to isolate one behaviour each. They are
             illustrations, not benchmark results.
           </p>
         </div>

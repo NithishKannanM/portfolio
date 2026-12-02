@@ -71,7 +71,7 @@ export default function PsiLabPage() {
           <p>
             The <em>refault storm</em> is the case that matters. The working set is slightly
             too large, so the kernel reclaims continuously and immediately reads back the
-            pages it just dropped. Free memory sits at a comfortable 280 MB the entire time —
+            pages it just dropped. Free memory sits at a comfortable 280 MB the entire time,
             not despite the thrashing but <strong>because of it</strong>. Reclaim is
             succeeding. That is what a healthy free-memory figure means: the kernel is keeping
             up. It says nothing whatsoever about what keeping up is costing.
@@ -88,8 +88,8 @@ export default function PsiLabPage() {
             Free bytes is a <strong>level</strong>. Pressure is a <strong>rate</strong>. A
             level tells you where you ended up; it cannot tell you how hard the machine worked
             to keep you there, and the work is the part that hurts. Two systems reporting an
-            identical 280 MB free can be in completely different states — one idle, one
-            refaulting its working set several times a second — and no threshold on that
+            identical 280 MB free can be in completely different states (one idle, one
+            refaulting its working set several times a second), and no threshold on that
             number can separate them, because the number is the same.
           </p>
           <p>
@@ -109,8 +109,8 @@ full avg10=11.902 avg60=6.31  avg300=2.07  total=1904772`}</code>
           <p>
             <code>some</code> is the share of the last ten seconds in which{" "}
             <em>at least one</em> runnable task was stalled waiting on memory.{" "}
-            <code>full</code> is the share in which <em>every</em> non-idle task was stalled —
-            by the time that one is high you are not degraded, you are stopped. Both are wall
+            <code>full</code> is the share in which <em>every</em> non-idle task was stalled.
+            By the time that one is high you are not degraded, you are stopped. Both are wall
             time lost, which is the same quantity the user experiences, and that is why one
             threshold survives all three workloads without retuning.
           </p>
@@ -119,7 +119,7 @@ full avg10=11.902 avg60=6.31  avg300=2.07  total=1904772`}</code>
           <p>
             Alert on <code>some avg10</code> for early warning and{" "}
             <code>full avg10</code> for &ldquo;we are already down&rdquo;. Keep the free-bytes
-            alert if you like — it is a fine last-resort backstop — but stop treating it as
+            alert if you like (it is a fine last-resort backstop), but stop treating it as
             the detector. It needs Linux 4.20 or newer, and cgroup v2 for the per-cgroup
             figures.
           </p>

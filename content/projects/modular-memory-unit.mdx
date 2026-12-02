@@ -1,7 +1,7 @@
 ---
 title: Modular Memory Unit
 subtitle: Hybrid retrieval RAG framework
-period: May — Oct 2026
+period: May – Oct 2026
 status: shipped
 featured: true
 order: 1
@@ -49,7 +49,7 @@ with Reciprocal Rank Fusion.
 - **FAISS** serves the dense index.
 - **BM25** provides the lexical signal.
 - **Reciprocal Rank Fusion** combines the ranked lists without needing the two
-  retrievers' scores to be on a comparable scale — which is the whole reason
+  retrievers' scores to be on a comparable scale, which is the whole reason
   RRF is the right tool rather than a weighted score blend.
 
 The framework is deliberately modular: the retrievers sit behind a common
@@ -62,9 +62,9 @@ Rather than reporting a single retrieval score, MMU is benchmarked across five
 custom metrics on legal and compliance documents. Two of them matter most for
 this domain:
 
-- **Faithfulness** — whether the generated answer is actually supported by the
+- **Faithfulness**: whether the generated answer is actually supported by the
   retrieved context, rather than merely consistent with it.
-- **Cross-document reasoning** — whether the system can combine evidence that
+- **Cross-document reasoning**: whether the system can combine evidence that
   is split across documents, which is where single-retriever setups tend to
   quietly fail.
 

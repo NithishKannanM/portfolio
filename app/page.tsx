@@ -27,7 +27,7 @@ import { formatDate } from "@/lib/utils";
  * nav, fonts, and tokens (the `ember-` block in app/globals.css).
  */
 
-const TITLE = `${site.name} — AI Systems & Backend Engineer`;
+const TITLE = `${site.name} · AI Systems & Backend Engineer`;
 const DESCRIPTION =
   "Nithish Kannan M builds AI systems that remember, retrieve, and know when to stop. SDE (Backend) Intern at Mad Monkey AI, B.Tech CSE at VIT Chennai.";
 

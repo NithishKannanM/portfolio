@@ -28,7 +28,7 @@ export default function AboutPage() {
         <Reveal priority className="max-w-2xl space-y-5 text-lg leading-relaxed text-dim">
           <p>
             I&rsquo;m a computer science undergraduate at VIT Chennai. Most of what I
-            build sits below the model rather than around it — retrieval, memory,
+            build sits below the model rather than around it: retrieval, memory,
             and the control logic that decides what a system does when it isn&rsquo;t
             confident.
           </p>

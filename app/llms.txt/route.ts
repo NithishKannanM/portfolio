@@ -40,7 +40,7 @@ ${
     : "- No published posts yet."
 }
 
-## Lab — interactive explainers
+## Lab: interactive explainers
 
 Free, no signup. Each one makes a single mechanism draggable.
 

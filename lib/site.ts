@@ -5,7 +5,7 @@ export const site = {
   role: "AI Systems Engineer",
   tagline: "Memory, retrieval, and knowing when to stop.",
   description:
-    "AI systems engineer working on memory, retrieval, and agent reliability — hybrid-retrieval RAG, predictive memory orchestration, and semantic circuit breakers.",
+    "AI systems engineer working on memory, retrieval, and agent reliability: hybrid-retrieval RAG, predictive memory orchestration, and semantic circuit breakers.",
   location: "Chennai, Tamil Nadu, India",
   email: "nithishkannanm1@gmail.com",
   resume: "/Nithish_Kannan_M_Resume.pdf",

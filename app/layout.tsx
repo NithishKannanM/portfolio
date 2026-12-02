@@ -9,8 +9,8 @@ import "katex/dist/katex.min.css";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.role}`,
-    template: `%s — ${site.name}`,
+    default: `${site.name} · ${site.role}`,
+    template: `%s · ${site.name}`,
   },
   description: site.description,
   authors: [{ name: site.name, url: site.url }],
@@ -24,15 +24,15 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: site.url,
     siteName: site.name,
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name} · ${site.role}`,
     description: site.description,
     // The site card (/api/og with no params). Pages with their own card —
     // posts, projects, lab instruments — set their own; the rest inherit this.
-    images: [{ url: "/api/og", width: 1200, height: 630, alt: `${site.name} — ${site.role}` }],
+    images: [{ url: "/api/og", width: 1200, height: 630, alt: `${site.name} · ${site.role}` }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name} · ${site.role}`,
     description: site.description,
     images: ["/api/og"],
   },
