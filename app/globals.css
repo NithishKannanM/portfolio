@@ -73,8 +73,9 @@
    a1/tile 6.4, ink/a1 6.9, ink/a2 12.1, ink/a3 15.7, bad/tile 5.5.
    The a2 focus ring fails on accent tiles (1.0–1.8), so inside a
    [data-tone] tile the ring switches to ink (12.1+). The chrome
-   gradient's darkest stop (#5a3a22) is 1.8 on tile: it is a thin band
-   across very large type, kept as designed.
+   gradient's darkest stop was #5a3a22 in the handoff (1.8 on tile);
+   it is lifted, same hue, to #8b5a35 so every band of the name clears
+   the 3:1 large-text minimum (3.1 on tile, 3.4 on bg).
 
    `static` so the variables are always emitted — the scoped rules
    further down read them with var() rather than through utilities.
@@ -207,7 +208,7 @@ body {
     180deg,
     #fff6e8 0%,
     #f0c79a 38%,
-    #5a3a22 52%,
+    #8b5a35 52%, /* handoff: #5a3a22 — lifted to clear 3:1, see tokens */
     #ffe2bf 70%,
     #c08a5a 100%
   );

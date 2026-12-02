@@ -171,7 +171,9 @@ Tokens keep the handoff's names with an `ember-` prefix (`--bg` →
 measured contrast ratios are in the comment above the block in
 `app/globals.css`. Two rules there are worth knowing: inside an accent tile
 the focus ring switches from amber to ink (amber on amber is invisible), and
-the chrome name/"Say hi" gradient is the `text-chrome` utility.
+the chrome name/"Say hi" gradient is the `text-chrome` utility. Its darkest
+stop is lifted from the handoff's `#5a3a22` to `#8b5a35` so every band clears
+the 3:1 large-text minimum.
 
 `wide` tiles span two columns from 640px up and collapse to one below it —
 a span-2 child in a single-column grid would scroll phones sideways. The
