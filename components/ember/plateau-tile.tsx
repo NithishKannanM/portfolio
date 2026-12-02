@@ -5,15 +5,19 @@ import { useState } from "react";
 import { SourceLink, Tile } from "@/components/ember/tile";
 
 /**
- * Plateau vs the best baseline, from the 148-trace TRAIL evaluation.
+ * Plateau vs the exact-args baseline on TRAIL (148 real, annotated agent
+ * traces), as plateau-breaker's README reports them under the windowed stall
+ * rule. Exact-args is named rather than called "the best baseline": a step cap
+ * that reads no content scores higher than every detector on TRAIL, and the
+ * project page says so.
  *
  * Both rows are shown together on purpose: Plateau wins on recall and loses
  * on false trips, and the toggle is there to make that trade-off visible, not
  * to hide it. Recall is amber (good), false trips red (cost).
  */
 const DATA = {
-  base: { label: "Best baseline", recall: 0.58, trips: 23 },
-  mine: { label: "Plateau", recall: 0.63, trips: 54 },
+  base: { label: "Exact-args", recall: 0.58, trips: 23 },
+  mine: { label: "Plateau", recall: 0.67, trips: 38 },
 } as const;
 
 type Mode = keyof typeof DATA;
@@ -30,14 +34,14 @@ export function PlateauTile() {
           Plateau
         </h2>
         <p className="text-base leading-normal">
-          Team project; I built the 148-trace TRAIL eval and LangGraph example. Tap to
-          compare.
+          Began as a team project; I built the TRAIL eval and LangGraph example, and
+          now maintain it as plateau-breaker on PyPI. Tap to compare.
         </p>
         <SourceLink href="https://github.com/NithishKannanM/plateau-breaker" project="Plateau" />
       </div>
 
       <div className="flex flex-[1_1_280px] flex-col gap-3">
-        <div role="group" aria-label="Compare Plateau with the best baseline" className="flex gap-2">
+        <div role="group" aria-label="Compare Plateau with the exact-args baseline" className="flex gap-2">
           {MODES.map((m) => (
             <button
               key={m}

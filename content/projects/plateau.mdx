@@ -1,27 +1,41 @@
 ---
 title: Plateau
-subtitle: Semantic circuit breaker for AI agents
-period: Jul 2026
-status: shipped
+subtitle: Semantic circuit breaker for autonomous AI agents
+period: Jul 2026 – Present
+status: active
 featured: true
 order: 4
 stack:
   - Python
-  - Sentence embeddings
+  - sentence-transformers (MiniLM)
+  - PyTorch
+  - LangGraph
   - pytest
 summary: >-
-  A detector that trips on semantic information stagnation rather than textual
-  repetition, so autonomous agent loops can be stopped when they stop making
-  progress, not merely when they start repeating themselves.
+  A semantic circuit breaker for autonomous AI agents: it detects when an agent
+  has stopped learning, even when its actions keep changing. It began as a team
+  project; I now maintain it and ship it on PyPI as plateau-breaker.
 metrics:
-  - label: Passing tests
-    value: 121
-    note: validation suite
-  - label: Distribution
-    value: pip
-    note: installable package `plateau`
+  - label: Recall on TRAIL
+    value: 0.67
+    baseline: 0.58
+    baselineLabel: exact-args
+    better: higher
+    fill: 0.67
+    note: 148 real, expert-annotated agent traces
+  - label: Healthy-run false trips
+    value: 38
+    unit: "%"
+    baseline: 23
+    baselineLabel: exact-args
+    better: lower
+    note: 13 healthy traces, so one trace moves it 8 points
+  - label: Test suite
+    value: 359
+    note: passing, 2 skipped
 links:
   github: https://github.com/NithishKannanM/plateau-breaker
+  pypi: https://pypi.org/project/plateau-breaker/
 ---
 
 ## The problem
@@ -31,51 +45,112 @@ output that *looks* like progress. It rephrases its last conclusion, tries a
 variation of the tool call that already failed, restates the plan in new words.
 Tokens keep being spent; information stops accumulating.
 
-The standard guard against this is repetition detection over the text. That
-guard fails in both directions:
-
-- An agent that paraphrases itself is stuck, but the strings differ, so nothing
-  trips.
-- An agent legitimately iterating on a structured format produces similar text
-  while genuinely progressing, so the breaker trips on healthy work.
-
-The signal people actually want is not "is it repeating words" but "is it still
+The usual guard is repetition detection over the text, and it fails in both
+directions. An agent that paraphrases itself is stuck, but the strings differ,
+so nothing trips. An agent working through a batch produces near-identical
+actions while genuinely progressing, so the breaker trips on healthy work. The
+signal people actually want is not "is it repeating words" but "is it still
 learning anything."
 
-## The approach
+## How it reads a turn
 
-Plateau measures **semantic** stagnation. Each step's output is embedded, and
-successive steps are compared in embedding space rather than as strings. When
-new steps stop moving the agent to a meaningfully different position, the
-breaker trips.
+Plateau embeds both halves of every turn with a local MiniLM encoder (offline:
+no network call in the decision path and no LLM API at any point) and reads two
+dials against the last 16 turns:
 
-Two design choices carry the work:
+- **observation novelty**: how much this observation differs from recent ones
+- **action similarity**: how much this action resembles recent ones
 
-### Offline embeddings
+**Novelty is the trip axis; similarity only sets the evidence bar.** Together
+they put every turn in one of four quadrants:
 
-Comparison runs on local sentence embeddings, not an API call. A circuit
-breaker that depends on a network round trip per step adds latency and a new
-failure mode to the exact loop it is supposed to protect.
+| | **learned something** | **learned nothing** |
+|---|---|---|
+| **confident** (similar actions) | **GRIND**: a healthy batch job | **LOOP**: the classic stall |
+| **not confident** | **EXPLORE**: open-ended research | **THRASH**: varied actions, no progress |
 
-### A self-calibrating baseline
+A confident loop trips after 3 readings. A less certain stall trips after 10
+stagnant readings among the last 16. The similarity ceiling calibrates itself
+to each run, but only from turns that produced new information, so a looping
+agent can't teach the breaker that looping is normal. The novelty floor stays
+fixed, because "learned nothing" means the same thing on every task.
 
-There is no universal threshold for "too similar." What counts as normal
-step-to-step movement differs by task, by model, and by prompt. So the
-threshold is not a constant. Plateau calibrates against the agent's own
-observed baseline and trips relative to that.
+The batch job is the case that justifies two dials. An invoice batch reads
+action similarity 0.99, so similarity alone would condemn it; it is protected by
+its novelty (0.44), and nothing else.
 
-This is what makes it usable without per-task tuning, and it is the part that
-took the most iteration.
+## Using it
 
-## Validation
+```bash
+pip install plateau-breaker
+plateau-breaker download        # one-time, ~90 MB encoder snapshot
+```
 
-Testing a detector whose ground truth is fuzzy is its own problem: there is no
-labelled corpus of "stuck agent loops." Validation is a **121-test** suite,
-plus a **live two-machine demo**: a distributed setup rather than a
-single-process happy path.
+```python
+from plateau_breaker import PlateauGuard
 
-Shipped as the installable package `plateau`.
+guard = PlateauGuard()          # advisory by default
+
+for turn in agent_loop():
+    observation = run_tool(turn.action)
+    decision = guard.after_tool(turn.action, observation)
+    if decision.would_block:
+        log.warning("plateau: %s", decision.reason)
+```
+
+Two hooks around a tool call, the same shape as a LangGraph or LangChain
+callback pair; the agent doesn't need to know it is being watched. Pollers and
+status checks repeat by design, so they are declared up front
+(`idempotent_tools={"check_build_status"}`) rather than left to read as loops.
+
+## Results on real traces
+
+The primary accuracy claim is **TRAIL**: 148 expert-annotated agent traces
+(GAIA on o3-mini, SWE-Bench Lite on claude-3-7-sonnet), of which 73 are long
+enough to evaluate.
+
+| Detector | Recall | Healthy-run false trips |
+|---|---|---|
+| **Plateau** | **0.67** | **38%** |
+| exact-args debounce | 0.58 | 23% |
+| step cap, 14 turns (reads no content) | 0.73 | 31% |
+| lexical (agent-loop-detector) | 0.07 | 0% |
+
+Plateau has the highest recall of any detector that reads content. Three things
+temper that, and they matter as much as the headline:
+
+- **Counting turns does as well.** Failing TRAIL traces are longer than healthy
+  ones, so a step cap that reads nothing sits above every detector, Plateau
+  included.
+- **13 healthy traces is a small denominator.** One trace moves the false-trip
+  rate by 8 points.
+- **It stops more than a third of healthy real runs.** That is why blocking is
+  off by default: it observes and reports until you turn on `enforce=True`
+  against traces of your own agent. A stricter setting
+  (`trip_after_loop=4`) reads 0.60 recall at 31% false trips.
+
+On a live agent benchmark with hosted LLMs, it reads recall 0.40 with no false
+trips across 13 healthy runs; those tasks were designed in-house, so TRAIL stays
+the primary claim.
+
+### What the latest change did
+
+The stall rule used to trip after 6 stagnant readings in a row. That failed both
+ways: one novel turn erased all the evidence on a stuck agent, and six
+similar-looking turns tripped long healthy runs. It now trips after 10 stagnant
+readings among the last 16, which moved TRAIL from 0.63 recall / 54% false trips
+to 0.67 / 38%, and was kept only because it was better or equal on every corpus
+measured, not just TRAIL.
+
+## My part
+
+Plateau began as a team project. I built the TRAIL evaluation, the LangGraph
+example and the live agent benchmark, made the windowed stall rule, and
+packaged and released it as `plateau-breaker` 0.1.0, which I now maintain.
 
 ## Status
 
-Built in July 2026. Shipped.
+Version 0.1.0 on PyPI, Apache-2.0, advisory by default. The open problem is
+false trips on real traces: on LLM completions the novelty signal is very nearly
+uninformative, with three quarters of turns reading as stagnant whether the
+trace is healthy or not.
