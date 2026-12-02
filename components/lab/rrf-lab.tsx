@@ -130,7 +130,7 @@ function RetrieverList({
     <div className="min-w-0 bg-panel">
       <div className="flex items-baseline justify-between gap-3 border-b border-line px-4 py-2.5">
         <span className="label">{label}</span>
-        <span className="label text-[10px] normal-case tracking-normal">{aside}</span>
+        <span className="label">{aside}</span>
       </div>
       <ol className="divide-y divide-line">
         {ordered.map((doc) => (
@@ -143,7 +143,7 @@ function RetrieverList({
           >
             <span
               className={cn(
-                "tabular w-5 shrink-0 font-mono text-xs",
+                "tabular w-5 shrink-0 text-[13px]",
                 highlight === doc.id ? "text-signal" : "text-muted",
               )}
             >
@@ -199,17 +199,17 @@ export function RrfLab() {
   const spread = (1 / (k + 1) / (1 / (k + CURVE_RANKS))).toFixed(2);
 
   return (
-    <div className="not-prose my-10 border border-line corner-ticks">
+    <div className="not-prose my-10 overflow-hidden rounded-tile border border-line bg-panel">
       {/* Header */}
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-line px-4 py-3">
-        <span className="label text-fg">Reciprocal Rank Fusion</span>
-        <span className="font-mono text-[11px] text-muted">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-line px-5 py-4">
+        <span className="font-display text-lg leading-tight font-bold">Reciprocal Rank Fusion</span>
+        <span className="font-mono text-[12px] text-muted">
           RRF(d) = Σ 1 / (k + rank<sub>r</sub>(d))
         </span>
       </div>
 
       {/* Scenario picker */}
-      <div className="flex flex-wrap gap-px border-b border-line bg-line">
+      <div className="flex flex-wrap gap-2 border-b border-line px-5 py-4">
         {SCENARIOS.map((s) => (
           <button
             key={s.id}
@@ -217,11 +217,10 @@ export function RrfLab() {
             onClick={() => setScenarioId(s.id)}
             aria-pressed={s.id === scenarioId}
             className={cn(
-              "flex-1 bg-panel px-4 py-2.5 font-mono text-[11px] tracking-wider uppercase transition-colors",
-              "focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-[-2px] focus-visible:outline-signal",
+              "min-h-11 cursor-pointer rounded-full border px-4 text-[15px] transition-colors",
               s.id === scenarioId
-                ? "bg-panel-hi text-signal"
-                : "text-muted hover:text-fg",
+                ? "border-fg bg-fg text-void"
+                : "border-line text-dim hover:border-signal hover:text-fg",
             )}
           >
             {s.label}
@@ -229,9 +228,9 @@ export function RrfLab() {
         ))}
       </div>
 
-      <div className="border-b border-line px-4 py-3">
-        <p className="font-mono text-[11px] text-muted">
-          QUERY <span className="text-dim">“{scenario.query}”</span>
+      <div className="border-b border-line px-5 py-3">
+        <p className="text-[13px] text-muted">
+          Query: <span className="text-dim">“{scenario.query}”</span>
         </p>
       </div>
 
@@ -261,7 +260,7 @@ export function RrfLab() {
           </label>
           <output
             htmlFor={sliderId}
-            className="tabular font-mono text-2xl leading-none font-semibold text-signal"
+            className="tabular font-display text-3xl leading-none font-bold text-signal"
           >
             {k}
           </output>
@@ -280,7 +279,7 @@ export function RrfLab() {
 
         {/* Two rows rather than three columns: at 390px the endpoint captions
             and the reset button can't share a line without wrapping badly. */}
-        <div className="mt-2 font-mono text-[10px] text-muted">
+        <div className="mt-2 text-[13px] text-muted">
           <div className="flex justify-between gap-4">
             <span>{K_MIN} — trusts confidence</span>
             <span className="text-right">trusts consensus — {K_MAX}</span>
@@ -301,7 +300,7 @@ export function RrfLab() {
       <div className="bg-panel">
         <div className="flex items-baseline justify-between gap-3 border-b border-line px-4 py-2.5">
           <span className="label text-signal">Fused ranking</span>
-          <span className="label text-[10px] normal-case tracking-normal">
+          <span className="label">
             score · bm25/dense rank
           </span>
         </div>
@@ -321,7 +320,7 @@ export function RrfLab() {
               <div className="relative flex items-baseline gap-3 text-sm">
                 <span
                   className={cn(
-                    "tabular w-5 shrink-0 font-mono text-xs",
+                    "tabular w-5 shrink-0 text-[13px]",
                     i === 0 ? "text-signal" : "text-muted",
                   )}
                 >
@@ -330,12 +329,12 @@ export function RrfLab() {
                 <span className={cn("min-w-0 flex-1 truncate", i === 0 ? "text-fg" : "text-dim")}>
                   {doc.title}
                 </span>
-                <span className="tabular shrink-0 font-mono text-xs text-muted">
+                <span className="tabular shrink-0 text-[13px] text-muted">
                   {doc.bm25}/{doc.dense}
                 </span>
                 <span
                   className={cn(
-                    "tabular w-16 shrink-0 text-right font-mono text-xs",
+                    "tabular w-16 shrink-0 text-right text-[13px]",
                     i === 0 ? "text-signal" : "text-dim",
                   )}
                 >
@@ -406,7 +405,7 @@ export function RrfLab() {
               );
             })}
           </svg>
-          <p className="mt-1 flex justify-between font-mono text-[10px] text-muted">
+          <p className="mt-1 flex justify-between text-[12px] text-muted">
             <span>rank 1</span>
             <span>rank {CURVE_RANKS}</span>
           </p>
@@ -415,7 +414,7 @@ export function RrfLab() {
         <div className="flex flex-col justify-center gap-4 bg-panel px-5 py-4 sm:w-52">
           <div>
             <p className="label mb-1.5">Rank 1 : rank 10</p>
-            <p className="tabular font-mono text-xl font-semibold text-fg">{spread}×</p>
+            <p className="tabular font-display text-2xl font-bold text-fg">{spread}×</p>
           </div>
           <div>
             <p className="label mb-1.5">Top result</p>
@@ -430,7 +429,7 @@ export function RrfLab() {
       <div className="border-t border-line px-4 py-4">
         <p className="text-sm leading-relaxed text-dim">{scenario.blurb}</p>
         {flips.length > 0 ? (
-          <p className="mt-3 font-mono text-[11px] text-muted">
+          <p className="mt-3 text-[13px] text-muted">
             {flips.map((f) => (
               <button
                 key={f.k}
@@ -443,7 +442,7 @@ export function RrfLab() {
             ))}
           </p>
         ) : (
-          <p className="mt-3 font-mono text-[11px] text-muted">
+          <p className="mt-3 text-[13px] text-muted">
             No flip anywhere in {K_MIN}–{K_MAX}. The retrievers agree.
           </p>
         )}

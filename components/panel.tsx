@@ -2,14 +2,13 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * The core surface of the site. A hairline-bordered rectangle — never a
- * shadowed card. `corners` adds crop-marks, which is what makes it read as
- * an instrument face rather than a UI card. Use sparingly, on focal panels.
+ * The core surface of the site: an Ember tile — 28px radius, outlined, one
+ * tone up from the page. `corners` is accepted for compatibility and no
+ * longer drawn (the instrument-panel crop-marks are gone).
  */
 export function Panel({
   children,
   className,
-  corners = false,
   as: Tag = "div",
 }: {
   children: ReactNode;
@@ -20,8 +19,7 @@ export function Panel({
   return (
     <Tag
       className={cn(
-        "border border-line bg-panel",
-        corners && "corner-ticks",
+        "overflow-hidden rounded-tile border border-line bg-panel",
         className,
       )}
     >
@@ -30,11 +28,7 @@ export function Panel({
   );
 }
 
-/**
- * Panel header: a mono micro-label on the left, optional readout on the
- * right, separated from the body by a hairline. Mirrors the way real
- * instrument panels label their channels.
- */
+/** Panel header: a label on the left, an optional readout on the right. */
 export function PanelHeader({
   label,
   aside,
@@ -47,7 +41,7 @@ export function PanelHeader({
   return (
     <div
       className={cn(
-        "flex items-center justify-between gap-4 border-b border-line px-4 py-2.5",
+        "flex items-center justify-between gap-4 px-6 pt-5",
         className,
       )}
     >
@@ -57,7 +51,7 @@ export function PanelHeader({
   );
 }
 
-/** Mono micro-label. The site's connective tissue. */
+/** The small label (13px Inter, muted). */
 export function Label({
   children,
   className,

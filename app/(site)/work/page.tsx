@@ -33,7 +33,7 @@ export default function WorkPage() {
         {/* priority: this grid is the first content on the page, so its cards
             are LCP candidates and must not wait on hydration to become
             visible. */}
-        <RevealGroup className="grid gap-5 lg:grid-cols-2" gap={0.07} priority>
+        <RevealGroup className="grid gap-4 lg:grid-cols-2" gap={0.07} priority>
           {featured.map((project) => (
             <RevealItem key={project.slug} className="relative" priority>
               <ProjectPanel project={project} headingLevel="h2" className="h-full" />
@@ -43,8 +43,8 @@ export default function WorkPage() {
 
         {other.length > 0 ? (
           <Reveal className="mt-16">
-            <h2 className="label mb-2">Also shipped</h2>
-            <ul>
+            <h2 className="mb-6 font-display text-2xl leading-tight font-bold">Also shipped</h2>
+            <ul className="flex flex-col gap-3">
               {other.map((project) => (
                 <ProjectRow key={project.slug} project={project} headingLevel="h3" />
               ))}

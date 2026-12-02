@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { inter, unbounded } from "@/components/ember/fonts";
 import { MotionProvider } from "@/components/motion-provider";
 import { site } from "@/lib/site";
 
@@ -39,17 +40,21 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08090a",
+  themeColor: "#0f0c0a",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // Fonts are not loaded here on purpose: each design loads its own, so a
-    // page only preloads the files it paints with. Geist comes from
-    // components/instrument-shell.tsx, Unbounded/Inter from
-    // components/ember/fonts.ts.
-    <html lang="en" className="h-full" suppressHydrationWarning>
+    // One design on every page now, so its two families load here: Inter for
+    // text, Unbounded for display. next/font self-hosts them with metric-
+    // matched fallbacks and sets --font-inter / --font-unbounded on <html>,
+    // which is what the @theme font tokens in globals.css resolve against.
+    <html
+      lang="en"
+      className={`${inter.variable} ${unbounded.variable} h-full`}
+      suppressHydrationWarning
+    >
       <head>
         {/*
           Entrance animations start their targets at opacity 0 — Motion
@@ -65,7 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-signal focus:bg-void focus:px-4 focus:py-2 focus:font-mono focus:text-xs"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ember-a1 focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-ember-ink"
         >
           Skip to content
         </a>

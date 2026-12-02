@@ -1,30 +1,55 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
 import { TileLink } from "@/components/ember/tile";
 import { site } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
-/** The same sections as the inner pages' nav, so nothing is a dead end from
- *  the front page, plus the résumé. */
+/** The site's sections, plus the résumé. */
 const links = [...site.nav, { label: "Résumé", href: site.resume }];
 
 /**
- * The homepage's own nav. Inner pages keep components/nav.tsx.
+ * The site nav, on every page.
  *
- * From `sm` up: the logo and all six links on one row. On phones the six
- * links wrapped onto a second row and pushed the hero's buttons below the
- * first screen, so there they fold into a native <details> menu — one row,
- * no script, and it still opens with JavaScript off.
+ * From `sm` up: the logo and all six links on one row. On phones the links
+ * fold into a native <details> menu, so the nav stays one row and the first
+ * screen's content isn't pushed down — no script, and it still opens with
+ * JavaScript off. The current section is marked with aria-current and a
+ * heavier, accent underline.
  */
 export function EmberNav() {
+  const pathname = usePathname();
+  const isCurrent = (href: string) =>
+    href.startsWith("/") && !href.endsWith(".pdf") && pathname.startsWith(href);
+
   return (
     <nav aria-label="Main" className="flex items-center gap-x-6 py-3.5">
       {/* No ®: the monogram isn't a registered mark, and marking an
           unregistered one as registered is an offence in India (Trade Marks
           Act, s. 107). */}
-      <span className="mr-auto font-display font-bold">NKM</span>
+      <Link
+        href="/"
+        aria-label={`${site.name}, home`}
+        className="mr-auto inline-flex min-h-11 items-center font-display font-bold"
+      >
+        NKM
+      </Link>
 
       <ul className="hidden flex-wrap gap-x-6 sm:flex">
         {links.map((link) => (
           <li key={link.href}>
-            <TileLink href={link.href}>{link.label}</TileLink>
+            <TileLink
+              href={link.href}
+              aria-current={isCurrent(link.href) ? "page" : undefined}
+              className={cn(
+                isCurrent(link.href) &&
+                  "text-ember-fg decoration-ember-a1 decoration-2",
+              )}
+            >
+              {link.label}
+            </TileLink>
           </li>
         ))}
       </ul>
@@ -40,7 +65,11 @@ export function EmberNav() {
             <li key={link.href}>
               <TileLink
                 href={link.href}
-                className="w-full self-stretch rounded-2xl px-4 no-underline hover:bg-ember-bg"
+                aria-current={isCurrent(link.href) ? "page" : undefined}
+                className={cn(
+                  "w-full self-stretch rounded-2xl px-4 no-underline hover:bg-ember-bg",
+                  isCurrent(link.href) && "bg-ember-bg text-ember-fg",
+                )}
               >
                 {link.label}
               </TileLink>

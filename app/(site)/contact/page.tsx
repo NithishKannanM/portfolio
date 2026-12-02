@@ -30,19 +30,19 @@ export default function ContactPage() {
         lead="Open to internships, research collaboration, and conversations about memory and retrieval systems. I read everything that arrives here."
       />
 
-      <Section className="pb-28">
-        <div className="grid gap-14 lg:grid-cols-[1fr_1.15fr]">
-          <Reveal>
-            <p className="label mb-6">Direct</p>
-            <ul className="border-t border-line">
+      <Section>
+        <div className="grid gap-4 lg:grid-cols-[1fr_1.15fr]">
+          <Reveal className="rounded-tile border border-line bg-panel p-6 sm:p-8">
+            <h2 className="font-display text-2xl leading-tight font-bold">Direct</h2>
+            <ul className="mt-6 flex flex-col gap-5">
               {channels.map((channel) => (
-                <li key={channel.label} className="border-b border-line py-5">
-                  <p className="label mb-2">{channel.label}</p>
+                <li key={channel.label}>
+                  <p className="label mb-1">{channel.label}</p>
                   <a
                     href={channel.href}
                     target={channel.href.startsWith("http") ? "_blank" : undefined}
                     rel={channel.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="font-mono text-sm text-fg transition-colors hover:text-signal"
+                    className="inline-flex min-h-11 items-center text-base break-all text-ember-link underline decoration-1 underline-offset-4 transition-colors hover:text-fg"
                   >
                     {channel.value}
                   </a>
@@ -50,13 +50,13 @@ export default function ContactPage() {
               ))}
             </ul>
 
-            <p className="mt-8 font-mono text-xs leading-relaxed text-muted">
+            <p className="mt-8 text-sm leading-relaxed text-muted">
               Based in {site.location}. IST (UTC+5:30).
             </p>
           </Reveal>
 
-          <Reveal delay={0.06}>
-            <p className="label mb-6">Send a message</p>
+          <Reveal delay={0.06} className="rounded-tile border border-line bg-panel p-6 sm:p-8">
+            <h2 className="mb-6 font-display text-2xl leading-tight font-bold">Send a message</h2>
             <ContactForm />
           </Reveal>
         </div>

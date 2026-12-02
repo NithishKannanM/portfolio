@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from "next";
 import { AlsoTile } from "@/components/ember/also-tile";
 import { ContactTile } from "@/components/ember/contact-tile";
 import { EmberNav } from "@/components/ember/ember-nav";
-import { inter, unbounded } from "@/components/ember/fonts";
 import { EngramExchange, RingZeroRun } from "@/components/ember/fragments";
 import { Grain } from "@/components/ember/grain";
 import { HeroTile } from "@/components/ember/hero-tile";
@@ -11,9 +10,10 @@ import { PlateauTile } from "@/components/ember/plateau-tile";
 import { ReadingTile } from "@/components/ember/reading-tile";
 import { SkillsTile } from "@/components/ember/skills-tile";
 import { AccentTile, NeutralTile } from "@/components/ember/tile";
+import { SiteFooter } from "@/components/footer";
 import { getPosts } from "@/lib/content";
 import { site } from "@/lib/site";
-import { cn, formatDate } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
 
 /**
  * Homepage — the "O · Ember" bento.
@@ -70,19 +70,16 @@ export default function HomePage() {
   return (
     <div
       data-theme="ember"
-      className={cn(
-        unbounded.variable,
-        inter.variable,
-        "relative flex-1 bg-ember-bg font-body leading-normal text-ember-fg",
-      )}
+      className="relative flex-1 bg-ember-bg font-body leading-normal text-ember-fg"
     >
       <Grain />
 
-      <div className="relative z-[1] mx-auto flex w-full max-w-[1200px] flex-col gap-5 px-6 pb-16">
+      <div className="relative z-[1] mx-auto flex w-full max-w-[1200px] flex-col gap-5 px-6">
         <EmberNav />
 
         <main
           id="main"
+          data-bento
           className="grid grid-flow-row-dense grid-cols-[repeat(auto-fit,minmax(min(270px,100%),1fr))] gap-4"
         >
           <HeroTile />
@@ -130,6 +127,9 @@ export default function HomePage() {
 
           <ContactTile />
         </main>
+      </div>
+      <div className="relative z-[1]">
+        <SiteFooter />
       </div>
     </div>
   );

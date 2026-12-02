@@ -6,9 +6,9 @@ import { Inter, Unbounded } from "next/font/google";
  * layout. Only the weights the design uses are fetched: display 700/900,
  * body 400/500.
  *
- * Imported only by the homepage, so the files are preloaded there and
- * nowhere else. The variables are consumed by `font-display` / `font-body`
- * (see the `@theme inline` block in app/globals.css).
+ * Loaded once, in the root layout, which puts both variables on <html>. They
+ * back --font-sans and the `font-display` / `font-body` utilities (see the
+ * token blocks in app/globals.css).
  */
 export const unbounded = Unbounded({
   subsets: ["latin"],

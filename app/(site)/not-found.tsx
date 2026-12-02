@@ -1,44 +1,37 @@
-import Link from "next/link";
-
-import { Panel, PanelHeader } from "@/components/panel";
+import { ButtonLink } from "@/components/ember/buttons";
 import { site } from "@/lib/site";
 
 /**
  * The 404 for every unmatched URL (via the catch-all in ./[...missing]) and
  * for unknown /blog and /work slugs, which call notFound() themselves. It lives
- * inside the (site) group so it renders in the instrument shell from
+ * inside the (site) group so it renders in the site shell from
  * ./layout.tsx.
  */
 export default function NotFound() {
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-1 items-center px-6 py-28">
-      <Panel corners className="w-full max-w-xl">
-        <PanelHeader label="Status" aside="404" />
-        <div className="p-8">
-          <h1 className="text-3xl font-semibold tracking-tight">No route to that page</h1>
-          <p className="mt-4 text-sm leading-relaxed text-dim">
-            The address resolved but nothing is served here. It may have moved, or it
-            may never have existed.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/"
-              className="border border-line-hi px-4 py-2 font-mono text-xs tracking-wider uppercase transition-colors hover:border-signal hover:text-signal"
-            >
-              Home
-            </Link>
-            {site.nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="border border-line px-4 py-2 font-mono text-xs tracking-wider uppercase text-dim transition-colors hover:border-line-hi hover:text-fg"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
+    <div className="mx-auto w-full max-w-[1200px] px-6 pt-2">
+      <div className="rounded-tile border border-line bg-panel p-6 sm:p-10">
+        <p className="text-chrome font-display text-[clamp(5rem,16vw,10rem)] leading-none font-black">
+          404
+        </p>
+        <h1 className="mt-4 font-display text-[clamp(1.5rem,3.6vw,2.25rem)] leading-tight font-bold">
+          No route to that page
+        </h1>
+        <p className="mt-4 max-w-xl text-lg leading-relaxed text-dim">
+          The address resolved but nothing is served here. It may have moved, or it may
+          never have existed.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-2">
+          <ButtonLink href="/" variant="primary">
+            Home
+          </ButtonLink>
+          {site.nav.map((item) => (
+            <ButtonLink key={item.href} href={item.href}>
+              {item.label}
+            </ButtonLink>
+          ))}
         </div>
-      </Panel>
+      </div>
     </div>
   );
 }

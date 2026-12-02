@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-/** Standard page section: max width, gutter, vertical rhythm. */
+/** Standard page section: the 1200px frame shared with the homepage. */
 export function Section({
   children,
   className,
@@ -12,58 +12,58 @@ export function Section({
   id?: string;
 }) {
   return (
-    <section id={id} className={cn("mx-auto w-full max-w-6xl px-6 py-20", className)}>
+    <section id={id} className={cn("mx-auto w-full max-w-[1200px] px-6 py-14", className)}>
       {children}
     </section>
   );
 }
 
 /**
- * Section heading with a numeric channel marker. The index reads like a
- * labelled input on an instrument panel and gives the page a spine.
+ * Section heading: an Unbounded h2 with an optional aside (usually a link).
+ * `index` is accepted for compatibility and no longer drawn — Ember orders
+ * sections by position, not by 01/02/03 channel numbers.
  */
 export function SectionHeading({
-  index,
   title,
   aside,
   className,
 }: {
-  index: string;
+  index?: string;
   title: string;
   aside?: ReactNode;
   className?: string;
 }) {
   return (
-    <div className={cn("mb-10 flex items-end justify-between gap-6 border-b border-line pb-4", className)}>
-      <div className="flex items-baseline gap-4">
-        {/* text-muted, not text-line-hi — the channel number is content, and
-            the hairline colour only manages 1.49:1 against the background. */}
-        <span className="label">{index}</span>
-        <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h2>
-      </div>
+    <div className={cn("mb-8 flex items-end justify-between gap-6", className)}>
+      <h2 className="font-display text-2xl leading-tight font-bold">{title}</h2>
       {aside ? <div className="shrink-0">{aside}</div> : null}
     </div>
   );
 }
 
-/** Title block for interior pages (/work, /blog, /about, /contact). */
+/**
+ * Title block for interior pages (/work, /blog, /lab, /about, /contact): a
+ * full-width tile like the homepage hero, with the page title in Unbounded
+ * and the lead under it. `eyebrow` is accepted and not drawn — the nav
+ * already marks which section this is.
+ */
 export function PageHeader({
-  eyebrow,
   title,
   lead,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   lead?: string;
 }) {
   return (
-    <header className="border-b border-line">
-      <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-12">
-        <p className="label mb-5">{eyebrow}</p>
-        <h1 className="text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
+    <header className="mx-auto w-full max-w-[1200px] px-6 pt-2">
+      <div className="rounded-tile border border-line bg-panel p-6 sm:p-10">
+        <h1 className="max-w-4xl font-display text-[clamp(1.875rem,4.6vw,3.5rem)] leading-[1.05] font-bold">
           {title}
         </h1>
-        {lead ? <p className="mt-5 max-w-2xl text-base leading-relaxed text-dim">{lead}</p> : null}
+        {lead ? (
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-dim">{lead}</p>
+        ) : null}
       </div>
     </header>
   );

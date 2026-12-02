@@ -8,8 +8,8 @@ import { mdxOptions } from "@/lib/mdx-options";
 import { cn } from "@/lib/utils";
 
 /**
- * Aside for caveats and asides in long-form posts. `tone="warn"` picks up
- * the amber signal — reserve it for genuine gotchas.
+ * Aside for caveats and asides in long-form posts. `tone="warn"` outlines it
+ * in the accent — reserve it for genuine gotchas.
  */
 function Note({
   children,
@@ -23,8 +23,8 @@ function Note({
   return (
     <aside
       className={cn(
-        "border-l bg-panel px-5 py-4 text-sm leading-relaxed",
-        tone === "warn" ? "border-signal" : "border-line-hi",
+        "rounded-3xl border bg-panel px-6 py-5 text-base leading-relaxed",
+        tone === "warn" ? "border-signal" : "border-line",
       )}
     >
       {label ? (
@@ -39,8 +39,8 @@ function Note({
 function Figure({ children, caption }: { children: ReactNode; caption: string }) {
   return (
     <figure className="my-8">
-      <div className="border border-line bg-panel p-5 [&>*]:m-0">{children}</div>
-      <figcaption className="mt-3 font-mono text-[11px] leading-relaxed text-muted">
+      <div className="rounded-3xl border border-line bg-panel p-6 [&>*]:m-0">{children}</div>
+      <figcaption className="mt-3 text-[13px] leading-relaxed text-muted">
         {caption}
       </figcaption>
     </figure>
@@ -50,15 +50,15 @@ function Figure({ children, caption }: { children: ReactNode; caption: string })
 /** Two-up comparison, used for before/after and baseline/ours. */
 function Compare({ children }: { children: ReactNode }) {
   return (
-    <div className="my-8 grid gap-px border border-line bg-line sm:grid-cols-2">{children}</div>
+    <div className="my-8 grid gap-3 sm:grid-cols-2">{children}</div>
   );
 }
 
 function Side({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="bg-panel p-5">
+    <div className="rounded-3xl border border-line bg-panel p-6">
       <p className="label mb-3">{label}</p>
-      <div className="text-sm leading-relaxed text-dim [&>*+*]:mt-3 [&>*]:m-0">{children}</div>
+      <div className="text-base leading-relaxed text-dim [&>*+*]:mt-3 [&>*]:m-0">{children}</div>
     </div>
   );
 }
@@ -102,8 +102,8 @@ function Results({
     // ship silently, because the failure mode is a post that looks measured
     // and isn't.
     return (
-      <p className="border border-dashed border-signal-dim bg-panel px-4 py-3 font-mono text-xs text-signal">
-        RESULTS TABLE INCOMPLETE —{" "}
+      <p className="rounded-2xl border border-dashed border-signal bg-panel px-5 py-3 text-sm font-medium text-signal">
+        Results table incomplete:{" "}
         {rows.length === 0
           ? "no rows supplied"
           : `row “${malformed?.label}” has ${malformed?.values.length} values for ${columns.length} columns`}
@@ -112,12 +112,10 @@ function Results({
   }
 
   return (
-    <div className="not-prose my-8 border border-line corner-ticks">
-      <div className="flex items-baseline justify-between gap-3 border-b border-line px-4 py-2.5">
+    <div className="not-prose my-8 overflow-hidden rounded-3xl border border-line bg-panel">
+      <div className="flex items-baseline justify-between gap-3 px-5 pt-4 pb-2">
         <span className="label text-fg">Measured</span>
-        <span className="label text-[10px] normal-case tracking-normal">
-          {better} is better
-        </span>
+        <span className="label">{better} is better</span>
       </div>
 
       <div className="overflow-x-auto">
@@ -157,7 +155,7 @@ function Results({
                   <td
                     key={columns[i]}
                     className={cn(
-                      "tabular border-b border-line px-4 py-2.5 text-right font-mono",
+                      "tabular border-b border-line px-4 py-2.5 text-right",
                       row.best ? "text-signal" : "text-dim",
                     )}
                   >
@@ -174,8 +172,8 @@ function Results({
         {caption ? (
           <p className="text-[13px] leading-relaxed text-dim">{caption}</p>
         ) : null}
-        <p className={cn("font-mono text-[10px] text-muted", caption && "mt-2")}>
-          SOURCE <span className="text-dim">{source}</span>
+        <p className={cn("text-[13px] text-muted", caption && "mt-2")}>
+          Source: <span className="font-mono text-dim">{source}</span>
         </p>
       </div>
     </div>
@@ -186,8 +184,8 @@ function Results({
  *  so it can't ship unnoticed. */
 function Todo({ children }: { children: ReactNode }) {
   return (
-    <p className="border border-dashed border-signal-dim bg-panel px-4 py-3 font-mono text-xs text-signal">
-      TODO — {children}
+    <p className="rounded-2xl border border-dashed border-signal bg-panel px-5 py-3 text-sm font-medium text-signal">
+      To do: {children}
     </p>
   );
 }

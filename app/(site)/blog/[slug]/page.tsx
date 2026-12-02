@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { TileLink } from "@/components/ember/tile";
 import { EvidenceBadge } from "@/components/evidence";
 import { Mdx } from "@/components/mdx";
 import { Toc } from "@/components/toc";
@@ -55,13 +56,13 @@ export default async function PostPage({ params }: Params) {
 
   return (
     <article>
-      <header className="border-b border-line">
-        <div className="mx-auto w-full max-w-6xl px-6 pt-12 pb-12">
-          <Link href="/blog" className="label inline-block transition-colors hover:text-signal">
-            ← All writing
-          </Link>
+      <header className="mx-auto w-full max-w-[1200px] px-6 pt-2">
+        <div className="rounded-tile border border-line bg-panel p-6 sm:p-10">
+          <TileLink href="/blog">
+            <span aria-hidden>←&nbsp;</span>All writing
+          </TileLink>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
             <time dateTime={isoDate(post.date)} className="label">
               {formatDate(post.date)}
             </time>
@@ -70,7 +71,7 @@ export default async function PostPage({ params }: Params) {
               <span className="label">Updated {formatDate(post.updated)}</span>
             ) : null}
             {post.draft ? (
-              <span className="border border-signal-dim px-1.5 py-0.5 font-mono text-[10px] tracking-wider uppercase text-signal">
+              <span className="rounded-full bg-signal px-2.5 py-0.5 text-[13px] font-medium text-ember-ink">
                 Draft
               </span>
             ) : null}
@@ -81,18 +82,18 @@ export default async function PostPage({ params }: Params) {
             />
           </div>
 
-          <h1 className="mt-5 max-w-3xl text-[clamp(1.875rem,4.5vw,3rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
+          <h1 className="mt-4 max-w-4xl font-display text-[clamp(1.75rem,4.2vw,3rem)] leading-[1.1] font-bold">
             {post.title}
           </h1>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-dim">{post.description}</p>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-dim">{post.description}</p>
 
           {post.tags.length > 0 ? (
             <ul className="mt-6 flex flex-wrap gap-1.5">
               {post.tags.map((tag) => (
                 <li
                   key={tag}
-                  className="border border-line px-2 py-1 font-mono text-[10px] tracking-wide text-muted"
+                  className="rounded-full border border-line px-3 py-1 text-[13px] text-dim"
                 >
                   {tag}
                 </li>
@@ -103,14 +104,14 @@ export default async function PostPage({ params }: Params) {
       </header>
 
       {post.draft ? (
-        <div className="border-b border-signal-dim bg-signal/5">
-          <p className="mx-auto w-full max-w-6xl px-6 py-3 font-mono text-xs text-signal">
+        <div className="mx-auto w-full max-w-[1200px] px-6 pt-4">
+          <p className="rounded-full bg-signal px-5 py-2.5 text-sm font-medium text-ember-ink">
             Draft — technical claims not yet verified by the author. Not published.
           </p>
         </div>
       ) : null}
 
-      <div className="mx-auto w-full max-w-6xl px-6 py-16">
+      <div className="mx-auto w-full max-w-[1200px] px-6 py-14">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_15rem]">
           <Mdx source={post.body} />
 
@@ -123,27 +124,34 @@ export default async function PostPage({ params }: Params) {
         {newer || older ? (
           <nav
             aria-label="More posts"
-            className="mt-20 grid gap-px border border-line bg-line sm:grid-cols-2"
+            className="mt-16 grid gap-3 sm:grid-cols-2"
           >
+            {/* An empty side stays empty rather than drawing a blank tile. */}
             {older ? (
-              <Link href={`/blog/${older.slug}`} className="group bg-panel p-6">
+              <Link
+                href={`/blog/${older.slug}`}
+                className="group rounded-3xl border border-line bg-panel p-6 transition-colors hover:border-signal"
+              >
                 <p className="label mb-2">← Older</p>
-                <p className="text-sm font-medium transition-colors group-hover:text-signal">
+                <p className="text-base font-semibold transition-colors group-hover:text-signal">
                   {older.title}
                 </p>
               </Link>
             ) : (
-              <div className="bg-panel" />
+              <div className="hidden sm:block" />
             )}
             {newer ? (
-              <Link href={`/blog/${newer.slug}`} className="group bg-panel p-6 sm:text-right">
+              <Link
+                href={`/blog/${newer.slug}`}
+                className="group rounded-3xl border border-line bg-panel p-6 transition-colors hover:border-signal sm:text-right"
+              >
                 <p className="label mb-2">Newer →</p>
-                <p className="text-sm font-medium transition-colors group-hover:text-signal">
+                <p className="text-base font-semibold transition-colors group-hover:text-signal">
                   {newer.title}
                 </p>
               </Link>
             ) : (
-              <div className="bg-panel" />
+              <div className="hidden sm:block" />
             )}
           </nav>
         ) : null}

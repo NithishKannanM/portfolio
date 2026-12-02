@@ -61,9 +61,9 @@ export function EvidenceBadge({
       <span
         title={copy.title}
         className={cn(
-          "px-1.5 py-0.5 font-mono text-[10px] tracking-wider uppercase",
-          // Solid hairline reads as settled, dashed as provisional. The
-          // distinction has to survive being the only difference between them.
+          "rounded-full px-2.5 py-0.5 text-[13px] font-medium",
+          // Solid reads as settled, dashed as provisional. The distinction has
+          // to survive being the only difference between them.
           evidence === "measured" && "border border-line-hi text-fg",
           evidence === "simulated" && "border border-dashed border-line-hi text-dim",
           evidence === "reasoned" && "border border-dashed border-line-hi text-muted",
@@ -74,7 +74,7 @@ export function EvidenceBadge({
       </span>
 
       {detail ? (
-        <span className="font-mono text-[10px] tracking-wide text-muted">
+        <span className="text-[13px] text-muted">
           {copy.detail}
           {evidence === "superseded" && supersededBy ? (
             <>

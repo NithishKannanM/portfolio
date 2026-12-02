@@ -9,8 +9,10 @@ type Status = "idle" | "sending" | "sent" | "error";
 // No `focus:outline-none` — the global :focus-visible ring in globals.css is
 // the keyboard indicator, and suppressing the outline here would win on
 // specificity and remove it.
+/** Rounded Ember fields. The outline is #85705f — 3.5:1 against the field and
+ *  3.9:1 against the tile, clearing the 3:1 a form control's boundary needs. */
 const field =
-  "w-full border border-line bg-panel px-3.5 py-2.5 text-sm text-fg placeholder:text-muted transition-colors focus:border-line-hi";
+  "w-full rounded-2xl border border-[#85705f] bg-panel-hi px-4 py-3 text-base text-fg placeholder:text-muted transition-colors focus:border-signal";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -114,12 +116,12 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "sending"}
-        className="w-full border border-line-hi bg-panel px-5 py-2.5 font-mono text-xs tracking-wider uppercase transition-colors hover:border-signal hover:text-signal disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+        className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-full bg-signal px-6 text-base font-medium text-ember-ink transition-colors hover:bg-ember-a2 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
       >
         {status === "sending" ? "Sending…" : "Send message"}
       </button>
 
-      <p role="status" aria-live="polite" className="font-mono text-xs">
+      <p role="status" aria-live="polite" className="text-sm">
         {status === "sent" ? (
           <span className="text-good">Sent — I&rsquo;ll get back to you.</span>
         ) : null}

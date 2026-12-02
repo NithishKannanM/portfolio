@@ -141,76 +141,62 @@ data changes, recompute the crossovers before trusting the copy.
 
 ## Design system
 
-The site currently runs two looks, split by route group:
+Every page is **Ember**, from the approved `nithishkannanm-ember.html`
+handoff: a warm near-black ground with film grain, 28px-radius tiles, Unbounded
+for display type and Inter for text, burnt orange / amber / cream accents, and
+round pill buttons. Monospace is kept for literal code.
 
-| Where | Look | Layout | Tokens |
-|---|---|---|---|
-| `/` (`app/page.tsx`) | **Ember** bento | its own nav, no footer | `ember-*` in `app/globals.css` |
-| everything else (`app/(site)/…`) | **Instrument panel** | `app/(site)/layout.tsx` — `components/nav.tsx` + footer | the original `@theme` block |
+**Layout.** The homepage (`app/page.tsx`) is the bento. Every other page sits
+in the `app/(site)` route group, whose layout is `components/site-shell.tsx`:
+the same nav, grain and 1200px frame, then the page, then the "Say hi" tile
+(not on /contact) and `components/footer.tsx`. A route group adds no URL
+segment. The 404 lives at `app/(site)/not-found.tsx`, reached through the
+`app/(site)/[...missing]` catch-all, so it gets the shell too.
 
-`app/(site)` is a route group: it adds no URL segment, it only lets the inner
-pages share a nav and footer the homepage doesn't use. Its layout is
-`components/instrument-shell.tsx`, which is also where Geist is loaded.
+**Fonts.** `components/ember/fonts.ts` loads Unbounded and Inter through
+`next/font` in the root layout (self-hosted, `display: swap`, metric-matched
+fallbacks), which puts `--font-unbounded` / `--font-inter` on `<html>`.
 
-**Each design loads its own fonts, and nothing loads fonts in the root
-layout.** next/font preloads a font on every route whose module graph imports
-it, and the root layout — plus a root `not-found.tsx`, which Next includes in
-every route — is in all of them. Loading Geist there cost the homepage ~138 KB
-of preloaded fonts it never paints. For the same reason the 404 lives at
-`app/(site)/not-found.tsx`, reached through the `app/(site)/[...missing]`
-catch-all, rather than at the app root. The homepage still fetches Geist, but
-only after its load event, when Next prefetches the pages its nav links to.
+**Tokens.** Two blocks in `app/globals.css`:
 
-### Ember (homepage)
+- The site tokens keep their original instrument-panel names — `void`,
+  `panel`, `line`, `fg`, `dim`, `muted`, `signal`, `good`, `bad` — with Ember
+  values, so the components that predate Ember (cards, prose, the lab
+  instruments) are themed by the tokens rather than rewritten. The mapping and
+  measured contrast are in the comment above the block.
+- The `ember-*` tokens are the handoff's `:root` values verbatim, used by
+  `components/ember/` and anything new.
 
-Built from the approved `nithishkannanm-ember.html` handoff. Tiles live in
-`components/ember/`:
+Worth knowing: the `label` utility is the 13px sentence-case Inter label (it
+used to be tracked monospace caps); the focus ring is 3px amber, switching to
+ink inside an accent tile, where amber on amber is invisible; the copper
+gradient on the name, "Say hi", and the 404 is the `text-chrome` utility,
+whose darkest stop is lifted from the handoff's `#5a3a22` to `#8b5a35` so every
+band clears 3:1; form fields use a `#85705f` outline for 3:1 against the tile.
 
-- `tile.tsx` — `Tile` (the base), `AccentTile` (tones `a1`/`a2`/`a3`),
-  `NeutralTile`, and `TileLink` / `SourceLink`, which keep every link at a
-  44px minimum tap height.
-- `hero-tile.tsx`, `plateau-tile.tsx` (the only client component — the
-  baseline/Plateau toggle, `aria-pressed`, a polite live region),
-  `reading-tile.tsx`, `contact-tile.tsx`, `ember-nav.tsx`, `grain.tsx`.
-- `fonts.ts` — Unbounded (display) and Inter (body) through `next/font`:
-  self-hosted, `display: swap`, metric-matched fallbacks, preloaded on the
-  homepage only.
+**Homepage tiles** live in `components/ember/`: `tile.tsx` (`Tile`,
+`AccentTile` in tones `a1`/`a2`/`a3`, `NeutralTile`, and `TileLink` /
+`SourceLink`, which keep every link at a 44px minimum tap height),
+`hero-tile.tsx`, `plateau-tile.tsx` (the baseline/Plateau toggle,
+`aria-pressed`, a polite live region), `reading-tile.tsx`, `skills-tile.tsx`,
+`also-tile.tsx`, `contact-tile.tsx`, `fragments.tsx`, `buttons.tsx`,
+`ember-nav.tsx`, `grain.tsx`. `wide` tiles span two columns from 640px up and
+collapse to one below it. Every figure on the homepage is taken verbatim from
+the handoff's fact table and the résumé; don't re-word or round them without
+checking the source repos.
 
-Tokens keep the handoff's names with an `ember-` prefix (`--bg` →
-`--color-ember-bg` → `bg-ember-bg`, and so on); the full mapping and the
-measured contrast ratios are in the comment above the block in
-`app/globals.css`. Two rules there are worth knowing: inside an accent tile
-the focus ring switches from amber to ink (amber on amber is invisible), and
-the chrome name/"Say hi" gradient is the `text-chrome` utility. Its darkest
-stop is lifted from the handoff's `#5a3a22` to `#8b5a35` so every band clears
-the 3:1 large-text minimum.
+**Motion.** Centralised in `lib/motion.ts` — nothing should hand-tune an
+easing. Inner pages reveal through `lib/use-reveal.ts`; the homepage bento
+rises in with CSS scroll-driven animation (scoped to `main[data-bento]`);
+anime.js drives the metric readouts. Reduced motion is honoured at three
+levels: `useReducedMotion` gates every Motion animation, anime timelines call
+`.complete()` to land on their final frame instantly, and a CSS backstop in
+`globals.css` catches everything else. A `<noscript>` override in the root
+layout makes animated content render in its final state when JS is
+unavailable.
 
-`wide` tiles span two columns from 640px up and collapse to one below it —
-a span-2 child in a single-column grid would scroll phones sideways. The
-spinning badge and the 4px hover lift are both `motion-safe` only.
-
-Every figure on the homepage is taken verbatim from the handoff's fact table
-and the résumé. Don't re-word or round them without checking the source repos.
-
-### Instrument panel (inner pages)
-
-Tokens live in `app/globals.css` under the first `@theme`. Hairline borders,
-never shadows; mono for labels and figures; tabular numerals everywhere
-numeric; amber (`--color-signal`) used sparingly for live state and key
-figures.
-
-Motion is centralised in `lib/motion.ts` — nothing should hand-tune an easing.
-Motion (motion.dev) handles the mobile nav; scroll reveals run through
-`lib/use-reveal.ts`; anime.js drives the metric readouts.
-
-Reduced motion is honoured at three levels: `useReducedMotion` gates every
-Motion animation, anime timelines call `.complete()` to land on their final
-frame instantly, and a CSS backstop in `globals.css` catches everything else.
-A `<noscript>` override in the root layout makes animated content render in
-its final state when JS is unavailable.
-
-The previous homepage — including the scroll-driven hero trace — is preserved
-in `_archive/instrument-panel/`.
+The previous "instrument panel" site is preserved in
+`_archive/instrument-panel/`.
 
 ---
 

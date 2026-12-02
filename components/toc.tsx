@@ -6,9 +6,8 @@ import type { Heading } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 /**
- * Sticky table of contents with scroll-spy. The active marker is a hairline
- * in the gutter rather than a filled pill — same instrument logic as the
- * rest of the site.
+ * Sticky table of contents with scroll-spy. The active entry gets the accent
+ * bar in the gutter and full-strength ink.
  */
 export function Toc({ headings }: { headings: Heading[] }) {
   const [active, setActive] = useState<string | null>(headings[0]?.id ?? null);
@@ -39,16 +38,16 @@ export function Toc({ headings }: { headings: Heading[] }) {
   if (headings.length < 2) return null;
 
   return (
-    <nav aria-label="On this page" className="sticky top-24">
+    <nav aria-label="On this page" className="sticky top-8">
       <p className="label mb-4">On this page</p>
-      <ul className="space-y-0.5 border-l border-line">
+      <ul className="space-y-0.5 border-l-2 border-line">
         {headings.map((heading) => (
           <li key={heading.id}>
             <a
               href={`#${heading.id}`}
               aria-current={active === heading.id ? "location" : undefined}
               className={cn(
-                "-ml-px block border-l py-1.5 text-xs leading-snug transition-colors",
+                "-ml-0.5 block border-l-2 py-1.5 text-sm leading-snug transition-colors",
                 heading.level === 3 ? "pl-7" : "pl-4",
                 active === heading.id
                   ? "border-signal text-fg"

@@ -61,12 +61,14 @@ export function TileLink({
   onAccent = false,
   className,
   "aria-label": ariaLabel,
+  "aria-current": ariaCurrent,
 }: {
   href: string;
   children: ReactNode;
   onAccent?: boolean;
   className?: string;
   "aria-label"?: string;
+  "aria-current"?: "page";
 }) {
   const classes = cn(
     "inline-flex min-h-11 items-center self-start underline decoration-1 underline-offset-4 transition-colors",
@@ -79,7 +81,7 @@ export function TileLink({
   const internal = href.startsWith("/") && !href.endsWith(".pdf");
   if (internal) {
     return (
-      <Link href={href} className={classes} aria-label={ariaLabel}>
+      <Link href={href} className={classes} aria-label={ariaLabel} aria-current={ariaCurrent}>
         {children}
       </Link>
     );

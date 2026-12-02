@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { ButtonLink } from "@/components/ember/buttons";
 import { Panel } from "@/components/panel";
 import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
 import { PageHeader, Section, SectionHeading } from "@/components/section";
@@ -24,7 +25,7 @@ export default function AboutPage() {
 
       <Section className="pt-12">
         {/* priority: first content on the page, so an LCP candidate. */}
-        <Reveal priority className="max-w-2xl space-y-5 text-base leading-relaxed text-dim">
+        <Reveal priority className="max-w-2xl space-y-5 text-lg leading-relaxed text-dim">
           <p>
             I&rsquo;m a computer science undergraduate at VIT Chennai. Most of what I
             build sits below the model rather than around it — retrieval, memory,
@@ -43,7 +44,7 @@ export default function AboutPage() {
             that fuses signals instead of betting on one,{" "}
             <Link
               href="/work/engram"
-              className="text-fg underline decoration-line-hi underline-offset-4 transition-colors hover:text-signal hover:decoration-signal"
+              className="text-ember-link underline decoration-1 underline-offset-4 transition-colors hover:text-fg"
             >
               memory that preserves history instead of overwriting it
             </Link>
@@ -60,17 +61,17 @@ export default function AboutPage() {
       <Section className="py-12">
         <SectionHeading index="01" title="Education" />
         <Reveal>
-          <Panel corners className="p-6">
+          <Panel className="p-6 sm:p-8">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-              <h3 className="text-base font-medium tracking-tight">{education.school}</h3>
+              <h3 className="text-lg font-semibold tracking-tight">{education.school}</h3>
               <span className="label">{education.period}</span>
             </div>
-            <p className="mt-2 text-sm text-dim">{education.degree}</p>
-            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
-              <span className="font-mono text-xs text-signal tabular-nums">
+            <p className="mt-2 text-base text-dim">{education.degree}</p>
+            <div className="mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-1">
+              <span className="font-display text-2xl font-bold text-signal tabular-nums">
                 CGPA {education.cgpa}
               </span>
-              <span className="font-mono text-xs text-muted">{education.note}</span>
+              <span className="text-sm text-muted">{education.note}</span>
             </div>
           </Panel>
         </Reveal>
@@ -79,22 +80,22 @@ export default function AboutPage() {
       {/* --------------------------------------------------------------- */}
       <Section className="py-12">
         <SectionHeading index="02" title="Experience" />
-        <RevealGroup as="ul" className="border-t border-line" gap={0.05}>
+        <RevealGroup as="ul" className="flex flex-col gap-4" gap={0.05}>
           {experience.map((job) => (
             <RevealItem
               as="li"
               key={`${job.org}-${job.role}`}
-              className="grid gap-4 border-b border-line py-7 sm:grid-cols-[minmax(0,10rem)_1fr] sm:gap-8"
+              className="grid gap-4 rounded-tile border border-line bg-panel p-6 sm:p-8 sm:grid-cols-[minmax(0,10rem)_1fr] sm:gap-8"
             >
               <p className="label">{job.period}</p>
               <div>
-                <h3 className="text-base font-medium tracking-tight">{job.role}</h3>
-                <p className="mt-0.5 font-mono text-xs text-signal">{job.org}</p>
+                <h3 className="text-lg font-semibold tracking-tight">{job.role}</h3>
+                <p className="mt-0.5 text-[15px] font-medium text-ember-link">{job.org}</p>
                 <ul className="mt-3 space-y-2">
                   {job.points.map((point) => (
                     <li
                       key={point}
-                      className="relative pl-4 text-sm leading-relaxed text-dim before:absolute before:left-0 before:top-[0.7em] before:h-px before:w-2 before:bg-line-hi"
+                      className="relative pl-4 text-base leading-relaxed text-dim before:absolute before:top-[0.62em] before:left-0 before:size-1.5 before:rounded-full before:bg-signal"
                     >
                       {point}
                     </li>
@@ -109,17 +110,17 @@ export default function AboutPage() {
       {/* --------------------------------------------------------------- */}
       <Section className="py-12">
         <SectionHeading index="03" title="Technical skills" />
-        <RevealGroup className="grid gap-px border border-line bg-line sm:grid-cols-2" gap={0.05}>
+        <RevealGroup className="grid gap-4 sm:grid-cols-2" gap={0.05}>
           {skillGroups.map((group) => (
-            // An odd last group spans both columns, so the grid never leaves an
-            // empty cell showing the hairline colour behind it.
-            <RevealItem key={group.label} className="bg-panel p-6 sm:odd:last:col-span-2">
+            // An odd last group spans both columns, so the grid never ends
+            // on a half-width tile beside an empty gap.
+            <RevealItem key={group.label} className="rounded-tile border border-line bg-panel p-6 sm:p-8 sm:odd:last:col-span-2">
               <p className="label mb-4">{group.label}</p>
               <ul className="flex flex-wrap gap-1.5">
                 {group.items.map((item) => (
                   <li
                     key={item}
-                    className="border border-line px-2 py-1 font-mono text-[11px] text-dim"
+                    className="rounded-full border border-line px-3 py-1 text-[13px] text-dim"
                   >
                     {item}
                   </li>
@@ -131,33 +132,30 @@ export default function AboutPage() {
       </Section>
 
       {/* --------------------------------------------------------------- */}
-      <Section className="py-12 pb-28">
+      <Section className="py-12">
         <SectionHeading index="04" title="Certifications & achievements" />
-        <RevealGroup as="ul" className="border-t border-line" gap={0.04}>
+        <RevealGroup as="ul" className="flex flex-col gap-4" gap={0.04}>
           {[...certifications, ...achievements].map((item) => (
             <RevealItem
               as="li"
               key={item.title}
-              className="grid gap-2 border-b border-line py-6 sm:grid-cols-[minmax(0,16rem)_1fr] sm:gap-8"
+              className="grid gap-2 rounded-tile border border-line bg-panel p-6 sm:p-8 sm:grid-cols-[minmax(0,16rem)_1fr] sm:gap-8"
             >
               <div>
-                <h3 className="text-sm font-medium tracking-tight">{item.title}</h3>
+                <h3 className="text-base font-semibold tracking-tight">{item.title}</h3>
                 {"issuer" in item ? (
-                  <p className="mt-0.5 font-mono text-xs text-signal">{item.issuer}</p>
+                  <p className="mt-0.5 text-sm font-medium text-ember-link">{item.issuer}</p>
                 ) : null}
               </div>
-              <p className="text-sm leading-relaxed text-dim">{item.detail}</p>
+              <p className="text-base leading-relaxed text-dim">{item.detail}</p>
             </RevealItem>
           ))}
         </RevealGroup>
 
         <Reveal className="mt-12">
-          <a
-            href={site.resume}
-            className="inline-flex items-center gap-2 border border-line-hi px-5 py-2.5 font-mono text-xs tracking-wider uppercase transition-colors hover:border-signal hover:text-signal"
-          >
-            Download résumé ↓
-          </a>
+          <ButtonLink href={site.resume} variant="primary">
+            Download résumé <span aria-hidden>↓</span>
+          </ButtonLink>
         </Reveal>
       </Section>
     </>

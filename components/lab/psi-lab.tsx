@@ -283,7 +283,7 @@ function Row({ label, aside, children }: { label: string; aside: string; childre
         <span className="label block leading-tight">{label}</span>
         {/* text-muted, not line-hi: line-hi is a border colour and fails
             contrast as text. See the note on --color-muted in globals.css. */}
-        <span className="mt-0.5 block font-mono text-[9px] leading-tight text-muted">
+        <span className="mt-0.5 block text-[11px] leading-tight text-muted">
           {aside}
         </span>
       </span>
@@ -296,8 +296,8 @@ function Badge({ tone, children }: { tone: "good" | "bad"; children: React.React
   return (
     <span
       className={cn(
-        "shrink-0 px-1.5 py-0.5 font-mono text-[10px] tracking-wider uppercase",
-        tone === "good" ? "border border-line-hi text-good" : "border border-dashed border-bad text-bad",
+        "inline-block shrink-0 rounded-full px-2.5 py-0.5 text-[12px] font-medium first-letter:uppercase",
+        tone === "good" ? "border border-good text-good" : "border border-dashed border-bad text-bad",
       )}
     >
       {children}
@@ -315,7 +315,7 @@ function ScenarioPanel({ trace, threshold }: { trace: Trace; threshold: number }
     <div className="bg-panel px-4 py-4">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
         <span className="label text-fg">{trace.label}</span>
-        <span className="label text-[10px] normal-case tracking-normal">
+        <span className="label">
           {trace.trouble ? "stalls, shaded" : "never in trouble"}
         </span>
       </div>
@@ -394,11 +394,11 @@ export function PsiLab() {
   const freeIsClean = tally.free.missed + tally.free.late + tally.free.alarms === 0;
 
   return (
-    <div className="not-prose my-10 border border-line corner-ticks">
+    <div className="not-prose my-10 overflow-hidden rounded-tile border border-line bg-panel">
       {/* Header */}
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-line px-4 py-3">
-        <span className="label text-fg">Memory pressure — two ways to see it</span>
-        <span className="font-mono text-[11px] text-muted">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-line px-5 py-4">
+        <span className="font-display text-lg leading-tight font-bold">Memory pressure, two ways to see it</span>
+        <span className="text-[13px] text-muted">
           budget {BUDGET_MB} MB · psi trips at some avg10 &gt; {PSI_TRIP}%
         </span>
       </div>
@@ -411,7 +411,7 @@ export function PsiLab() {
           </label>
           <output
             htmlFor={sliderId}
-            className="tabular font-mono text-2xl leading-none font-semibold text-signal"
+            className="tabular font-display text-3xl leading-none font-bold text-signal"
           >
             {threshold}
             <span className="ml-1 text-sm font-normal text-muted">MB</span>
@@ -432,7 +432,7 @@ export function PsiLab() {
           className="mt-4 w-full accent-signal"
         />
 
-        <div className="mt-2 font-mono text-[10px] text-muted">
+        <div className="mt-2 text-[13px] text-muted">
           <div className="flex justify-between gap-4">
             <span>0 — never intervenes</span>
             <span className="text-right">evicts constantly — {BUDGET_MB}</span>
@@ -465,7 +465,7 @@ export function PsiLab() {
           <p
             aria-live="polite"
             className={cn(
-              "tabular font-mono text-sm",
+              "tabular text-base font-semibold",
               freeIsClean ? "text-good" : "text-bad",
             )}
           >
@@ -476,7 +476,7 @@ export function PsiLab() {
           <p className="label mb-2">PSI @ some avg10 &gt; {PSI_TRIP}%</p>
           <p
             className={cn(
-              "tabular font-mono text-sm",
+              "tabular text-base font-semibold",
               PSI_SWEEPS_CLEAN ? "text-good" : "text-bad",
             )}
           >

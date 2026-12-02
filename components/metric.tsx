@@ -104,7 +104,7 @@ export function MetricReadout({
             column on mobile. */}
         <span
           className={cn(
-            "font-mono leading-none tracking-tight text-fg tabular-nums break-words",
+            "font-display leading-none font-bold text-fg tabular-nums break-words",
             numeric !== null ? "text-3xl" : "text-xl",
           )}
         >
@@ -118,22 +118,22 @@ export function MetricReadout({
           )}
         </span>
         {metric.unit ? (
-          <span className="font-mono text-sm text-muted">{metric.unit}</span>
+          <span className="text-sm text-muted">{metric.unit}</span>
         ) : null}
       </div>
 
       {metric.fill !== undefined ? (
-        <div className="mt-3 h-px w-full bg-line" aria-hidden>
+        <div className="mt-3 h-1.5 w-full rounded-full bg-line" aria-hidden>
           <div
             ref={barRef}
-            className="h-px origin-left bg-signal"
+            className="h-1.5 origin-left rounded-full bg-signal"
             style={{ width: `${metric.fill * 100}%` }}
           />
         </div>
       ) : null}
 
       {delta || metric.note ? (
-        <div className="mt-2.5 font-mono text-[11px] leading-relaxed break-words">
+        <div className="mt-2.5 text-[13px] leading-relaxed break-words">
           {delta ? (
             <span className={delta.improved ? "text-good" : "text-bad"}>
               {delta.arrow} {delta.text}
@@ -187,12 +187,14 @@ export function MetricStrip({
   return (
     <div
       className={cn(
-        "grid grid-cols-1 divide-y divide-line border-y border-line sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4",
+        // auto-fit, not a fixed column count: three metrics in a four-column
+        // grid would leave a cell showing the outline colour through the gap.
+        "grid grid-cols-[repeat(auto-fit,minmax(min(220px,100%),1fr))] gap-px overflow-hidden rounded-tile border border-line bg-line",
         className,
       )}
     >
       {metrics.map((metric) => (
-        <MetricReadout key={metric.label} metric={metric} className="p-5" />
+        <MetricReadout key={metric.label} metric={metric} className="bg-panel p-6" />
       ))}
     </div>
   );
@@ -217,7 +219,7 @@ export function StatusDot({ status }: { status: "shipped" | "active" | "research
         ) : null}
         <span className={cn("relative inline-flex h-1.5 w-1.5 rounded-full", tone)} />
       </span>
-      <span className="label">{status}</span>
+      <span className="label capitalize">{status}</span>
     </span>
   );
 }

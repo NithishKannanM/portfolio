@@ -5,46 +5,51 @@
 @source not "../_archive";
 
 /* ============================================================
-   INSTRUMENT PANEL — design tokens
-   Dark, data-dense, hairline-ruled. Panels get 1px borders,
-   never shadows. Numbers are always tabular.
+   SITE TOKENS — Ember values under the original names
+   The site began as an "instrument panel" (cool near-black, hairlines,
+   amber signal). Every page is now Ember, but most components still
+   use the original token names — bg-void, text-dim, text-signal — so
+   the names stay and their values are Ember's. Changing a value here
+   restyles every page that uses it, the lab instruments included.
+
+     void      #0f0c0a  = ember-bg     page
+     panel     #1a1512  = ember-tile   tiles, cards
+     panel-hi  #241d18                 one step up: inputs, inline code
+     line      #362b22  = ember-line   tile outlines
+     line-hi   #5a4838                 a stronger outline, decorative only
+     fg        #f4ece0  = ember-fg     headings, primary text
+     dim       #d9cebf                 running text (12.6:1 on void)
+     muted     #bfb2a2  = ember-muted  labels, secondary notes (8.0:1+)
+     signal    #ff6b2c  = ember-a1     the accent: active state, bars, hover
+     good/bad  amber / red             metric deltas, as on the homepage
+
+   Measured contrast for every text token is ≥ 5:1 on void, panel and
+   panel-hi. line-hi is 2.1–2.3:1, so it never carries meaning on its
+   own; form fields use a 3:1 outline instead (see contact-form.tsx).
    ============================================================ */
 
 @theme {
-  /* Surfaces — near-black, slightly cool */
-  --color-void: #08090a;
-  --color-panel: #0e1011;
-  --color-panel-hi: #14171a;
+  --color-void: #0f0c0a;
+  --color-panel: #1a1512;
+  --color-panel-hi: #241d18;
 
-  /* Hairlines — the primary structural device */
-  --color-line: #1c1f21;
-  --color-line-hi: #2b3034;
+  --color-line: #362b22;
+  --color-line-hi: #5a4838;
 
-  /* Text */
-  --color-fg: #e6e8ea;
-  --color-dim: #9ba1a6;
-  /* Carries the 11px mono labels — the smallest text on the site — so it has
-     to clear WCAG AA 4.5:1 on all three surfaces. #6b7176 read better but
-     only managed 3.6–4.0:1. Measured: 5.04 / 4.83 / 4.55. */
-  --color-muted: #7a8186;
+  --color-fg: #f4ece0;
+  --color-dim: #d9cebf;
+  --color-muted: #bfb2a2;
 
-  /* Signal — amber warning-lamp. Used sparingly: live state,
-     active nav, key figures. Deliberately not blue-violet. */
-  --color-signal: #e8a33d;
-  --color-signal-dim: #7a5720;
+  --color-signal: #ff6b2c;
+  --color-signal-dim: #8a3a17;
 
-  /* Deltas */
-  --color-good: #5fb87a;
-  --color-bad: #d9584f;
+  --color-good: #ffc24b;
+  --color-bad: #ff4d4d;
 
-  /* Geist's variables are set on the instrument-panel wrapper, not :root
-     (see components/instrument-shell.tsx), so at :root these fall back to
-     the system stack. The [data-theme="instrument"] rule below re-declares
-     them where Geist exists. Without the fallback the value is invalid at
-     :root and anything outside the wrapper — the skip link — drops to the
-     browser's default serif. */
-  --font-sans: var(--font-geist-sans, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono, ui-monospace), ui-monospace, "SF Mono", monospace;
+  /* Inter for text everywhere. next/font sets --font-inter on <html> (root
+     layout), so it resolves at :root. Monospace is for literal code only. */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
   /* Motion — mirrored in lib/motion.ts, keep in sync */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
@@ -54,11 +59,10 @@
 }
 
 /* ============================================================
-   EMBER — homepage tokens
-   Used by app/page.tsx and components/ember/. Values are the
-   handoff's :root block verbatim; names carry an `ember-` prefix so
-   they can't collide with the instrument tokens above (which still
-   style every other page). Mapping, handoff → here → utility:
+   EMBER — the handoff's tokens
+   Used by components/ember/ and anything new. Values are the
+   handoff's :root block verbatim; names carry an `ember-` prefix.
+   Mapping, handoff → here → utility:
 
      --bg     → --color-ember-bg     → bg-ember-bg
      --tile   → --color-ember-tile   → bg-ember-tile
@@ -111,9 +115,8 @@
   }
 }
 
-/* The font variables are set by next/font on the homepage wrapper, not
-   on :root, so these must be inlined into the utilities rather than
-   resolved at :root where they don't exist. */
+/* Inlined into the utilities, so they resolve wherever the next/font
+   variables are in scope (the root <html> carries both). */
 @theme inline {
   --font-display: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -127,16 +130,6 @@ html {
   background: var(--color-void);
   color-scheme: dark;
   scrollbar-gutter: stable;
-}
-
-/* Custom properties resolve where they're declared and descendants inherit
-   the result, so the :root values above can never see Geist. Re-declaring
-   them on the wrapper that carries the Geist variables is what makes the
-   inner pages render in Geist. */
-[data-theme="instrument"] {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
-  font-family: var(--font-sans);
 }
 
 body {
@@ -164,14 +157,14 @@ body {
 }
 
 ::selection {
-  background: var(--color-signal);
-  color: var(--color-void);
+  background: var(--color-ember-a1);
+  color: var(--color-ember-ink);
 }
 
+/* Amber, 3px, offset — the Ember ring, on every page. */
 :focus-visible {
-  outline: 2px solid var(--color-signal);
-  outline-offset: 2px;
-  border-radius: 1px;
+  outline: 3px solid var(--color-ember-a2);
+  outline-offset: 3px;
 }
 
 ::-webkit-scrollbar {
@@ -194,22 +187,15 @@ body {
    UTILITIES
    ============================================================ */
 
+/* The small label: Ember's — 13px Inter, sentence case, muted. It was an
+   11px tracked monospace caps label in the instrument-panel design; every
+   `label` class on the site now renders this way. */
 @utility label {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
   color: var(--color-muted);
-}
-
-/* Faint engineering-paper grid. Sits behind hero/section blocks. */
-@utility grid-field {
-  background-image:
-    linear-gradient(to right, var(--color-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
 }
 
 /* ------------------------------------------------------------------
@@ -261,7 +247,8 @@ html:has([data-theme="ember"]) body {
    rest. Scroll-driven, so there is no script that can fail and leave a tile
    hidden, and browsers without view timelines simply show everything. The
    hero is left out (it is the page's LCP and must paint at once), as is
-   anything aria-hidden, which keeps the badge's own spin. */
+   anything aria-hidden, which keeps the badge's own spin. Scoped to the
+   homepage bento (main[data-bento]); inner pages use components/reveal. */
 @keyframes ember-rise {
   from {
     opacity: 0;
@@ -275,55 +262,27 @@ html:has([data-theme="ember"]) body {
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    [data-theme="ember"] main > section:not(:first-child) > :not([aria-hidden="true"]) {
+    [data-theme="ember"] main[data-bento] > section:not(:first-child) > :not([aria-hidden="true"]) {
       animation: ember-rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 70%;
     }
-    [data-theme="ember"] main > section:not(:first-child) > :nth-child(2) {
+    [data-theme="ember"] main[data-bento] > section:not(:first-child) > :nth-child(2) {
       animation-range: entry 8% entry 78%;
     }
-    [data-theme="ember"] main > section:not(:first-child) > :nth-child(n + 3) {
+    [data-theme="ember"] main[data-bento] > section:not(:first-child) > :nth-child(n + 3) {
       animation-range: entry 16% entry 86%;
     }
   }
 }
 
-/* Corner crop-marks — the detail that makes a box read as an instrument
-   rather than a card. Applied via <Panel corners>. */
-@utility corner-ticks {
-  position: relative;
-
-  &::before,
-  &::after {
-    content: "";
-    position: absolute;
-    width: 5px;
-    height: 5px;
-    border-color: var(--color-line-hi);
-    pointer-events: none;
-  }
-  &::before {
-    top: -1px;
-    left: -1px;
-    border-top: 1px solid;
-    border-left: 1px solid;
-  }
-  &::after {
-    bottom: -1px;
-    right: -1px;
-    border-bottom: 1px solid;
-    border-right: 1px solid;
-  }
-}
-
 /* ============================================================
-   PROSE — blog + case-study body copy
+   PROSE — blog + case-study body copy, in Ember
    ============================================================ */
 
 .prose {
   color: var(--color-dim);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   line-height: 1.75;
   /* 68ch is ~684px — wider than a phone. Cap it against the container or the
      whole page scrolls sideways on mobile. */
@@ -338,21 +297,21 @@ html:has([data-theme="ember"]) body {
 .prose h3,
 .prose h4 {
   color: var(--color-fg);
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  scroll-margin-top: 6rem;
+  scroll-margin-top: 2rem;
 }
 .prose h2 {
-  margin-top: 2.75em;
+  margin-top: 2.5em;
   margin-bottom: 0.75em;
-  font-size: 1.375rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--color-line);
+  font-family: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
 }
 .prose h3 {
   margin-top: 2em;
   margin-bottom: 0.5em;
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
+  font-weight: 600;
 }
 
 .prose strong {
@@ -361,14 +320,14 @@ html:has([data-theme="ember"]) body {
 }
 
 .prose a {
-  color: var(--color-fg);
+  color: var(--color-ember-link);
   text-decoration: underline;
-  text-decoration-color: var(--color-signal-dim);
-  text-underline-offset: 3px;
-  transition: text-decoration-color var(--dur-fast) var(--ease-out-expo);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color var(--dur-fast) var(--ease-out-expo);
 }
 .prose a:hover {
-  text-decoration-color: var(--color-signal);
+  color: var(--color-fg);
 }
 
 .prose ul,
@@ -384,11 +343,12 @@ html:has([data-theme="ember"]) body {
 .prose ul > li::before {
   content: "";
   position: absolute;
-  left: -1rem;
-  top: 0.7em;
-  width: 4px;
-  height: 1px;
-  background: var(--color-signal-dim);
+  left: -1.05rem;
+  top: 0.68em;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-ember-a1);
 }
 .prose ol {
   list-style: decimal;
@@ -398,21 +358,20 @@ html:has([data-theme="ember"]) body {
 }
 .prose ol::marker,
 .prose li::marker {
-  color: var(--color-muted);
-  font-family: var(--font-mono);
-  font-size: 0.875em;
+  color: var(--color-ember-a1);
+  font-weight: 600;
 }
 
 .prose blockquote {
-  border-left: 1px solid var(--color-signal-dim);
+  border-left: 3px solid var(--color-ember-a1);
   padding-left: 1.25rem;
-  color: var(--color-muted);
+  color: var(--color-fg);
   font-style: normal;
 }
 
 .prose hr {
   border: 0;
-  border-top: 1px solid var(--color-line);
+  height: 0;
   margin: 3em 0;
 }
 
@@ -422,26 +381,22 @@ html:has([data-theme="ember"]) body {
   font-size: 0.85em;
   color: var(--color-fg);
   background: var(--color-panel-hi);
-  border: 1px solid var(--color-line);
-  border-radius: 3px;
-  padding: 0.125em 0.375em;
+  border-radius: 6px;
+  padding: 0.15em 0.4em;
 }
 
 .prose table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   display: block;
   overflow-x: auto;
 }
 .prose th {
   text-align: left;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
+  font-weight: 500;
   color: var(--color-muted);
-  font-weight: 400;
   padding: 0.625rem 1rem 0.625rem 0;
   border-bottom: 1px solid var(--color-line-hi);
   white-space: nowrap;
@@ -454,8 +409,7 @@ html:has([data-theme="ember"]) body {
 
 .prose img,
 .prose video {
-  border: 1px solid var(--color-line);
-  border-radius: 2px;
+  border-radius: 16px;
 }
 
 /* ============================================================
@@ -469,26 +423,21 @@ html:has([data-theme="ember"]) body {
 
 [data-rehype-pretty-code-title] {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.8125rem;
   color: var(--color-muted);
-  background: var(--color-panel);
-  border: 1px solid var(--color-line);
-  border-bottom: 0;
-  border-radius: 3px 3px 0 0;
-  padding: 0.625rem 0.875rem;
+  background: var(--color-panel-hi);
+  border-radius: 16px 16px 0 0;
+  padding: 0.625rem 1rem;
 }
 
 [data-rehype-pretty-code-title] + pre {
-  border-radius: 0 0 3px 3px;
+  border-radius: 0 0 16px 16px;
   margin-top: 0;
 }
 
 .prose pre {
   background: var(--color-panel) !important;
-  border: 1px solid var(--color-line);
-  border-radius: 3px;
+  border-radius: 16px;
   padding: 1rem 0;
   overflow-x: auto;
   font-size: 0.8125rem;
@@ -522,12 +471,12 @@ code[data-line-numbers] > [data-line]::before {
 
 /* Highlighted lines / words, opt-in via {1,3-5} and /word/ */
 [data-highlighted-line] {
-  background: color-mix(in srgb, var(--color-signal) 7%, transparent);
+  background: color-mix(in srgb, var(--color-signal) 9%, transparent);
   border-left-color: var(--color-signal) !important;
 }
 [data-highlighted-chars] {
-  background: color-mix(in srgb, var(--color-signal) 14%, transparent);
-  border-radius: 2px;
+  background: color-mix(in srgb, var(--color-signal) 18%, transparent);
+  border-radius: 4px;
   padding: 0.1em 0.2em;
 }
 
@@ -543,7 +492,7 @@ code[data-line-numbers] > [data-line]::before {
 
 /* Autolinked headings */
 .prose .heading-anchor {
-  color: var(--color-line-hi);
+  color: var(--color-muted);
   text-decoration: none;
   margin-left: 0.5rem;
   opacity: 0;

@@ -1,11 +1,11 @@
-import { InstrumentShell } from "@/components/instrument-shell";
+import { SiteShell } from "@/components/site-shell";
 
 /**
  * Chrome for every page except the homepage: /work, /blog, /lab, /about,
- * /contact. The homepage (app/page.tsx) is the Ember bento and carries its own
- * nav and fonts, so it sits outside this group. A route group adds no URL
- * segment.
+ * /contact, and the 404. The homepage (app/page.tsx) composes the same nav,
+ * grain, and footer around its bento, so it sits outside this group. A route
+ * group adds no URL segment.
  */
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
-  return <InstrumentShell>{children}</InstrumentShell>;
+  return <SiteShell>{children}</SiteShell>;
 }
