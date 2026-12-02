@@ -11,7 +11,7 @@ const instrument = getInstrument("psi-vs-free-bytes")!;
 
 const ogImage = `/api/og?title=${encodeURIComponent(
   "Why free memory looks fine while the machine thrashes",
-)}&subtitle=${encodeURIComponent("Interactive · Systems · Lab")}&kind=post`;
+)}&subtitle=${encodeURIComponent("Interactive · Systems")}&kind=lab`;
 
 export const metadata: Metadata = {
   title: instrument.title,

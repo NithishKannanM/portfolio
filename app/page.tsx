@@ -41,8 +41,14 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: TITLE,
     description: DESCRIPTION,
+    images: [{ url: "/api/og", width: 1200, height: 630, alt: TITLE }],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/api/og"],
+  },
 };
 
 export const viewport: Viewport = {

@@ -234,7 +234,7 @@ request time.
 | `/robots.txt` | Points at the sitemap |
 | `/rss.xml` | Published posts |
 | `/llms.txt` | Structured site summary for AI crawlers |
-| `/api/og` | Dynamic OG images — `?title=…&subtitle=…&kind=work\|post` |
+| `/api/og` | Social preview cards, in Ember. No params: the site card (name in copper, ASCII portrait). With `?title=…&subtitle=…&kind=post\|work\|lab`: a card for that page. Fonts are the TTFs in `fonts/` |
 
 ---
 
@@ -246,7 +246,8 @@ request time.
 - `lib/site.ts` — name, URL, email, social links, nav.
 - `public/portrait-ascii.webp` — the ASCII portrait in the homepage hero (from
   1280px up). Regenerate it from a photo with
-  `python3 scripts/ascii-portrait.py <photo> public/portrait-ascii.webp --cols 110 --crop x0,y0,x1,y1`;
+  `python3 scripts/ascii-portrait.py <photo> public/portrait-ascii.webp --cols 110 --crop x0,y0,x1,y1 --og app/api/og/portrait.jpg`
+  (the `--og` copy is the one the social card uses);
   the photo itself stays out of the repo. A plain light studio background works
   best, since the background is found by flood-filling from the edges. If the
   output's size changes, update the `aspect-[…]` on the portrait in

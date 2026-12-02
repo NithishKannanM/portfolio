@@ -97,6 +97,11 @@ def main() -> None:
     ap.add_argument("--font-px", type=int, default=24, help="glyph size in the rendered image")
     ap.add_argument("--line", type=float, default=1.15, help="line height, in em")
     ap.add_argument("--preview", help="also write a PNG on the page colour, for review")
+    ap.add_argument(
+        "--og",
+        help="also write the social card's copy (e.g. app/api/og/portrait.jpg): 560px tall, "
+        "flattened onto the tile colour as JPEG, since Satori can't read WebP",
+    )
     args = ap.parse_args()
 
     img = Image.open(args.photo).convert("RGB")
@@ -184,6 +189,14 @@ def main() -> None:
 
     out.save(args.out, "WEBP", quality=90, method=6)
     print(f"{args.out}: {out.size[0]}x{out.size[1]} px, {args.cols}x{rows} glyphs")
+
+    if args.og:
+        h = 560
+        w = round(out.size[0] * h / out.size[1])
+        card = Image.new("RGBA", (w, h), (0x1A, 0x15, 0x12, 255))  # ember tile colour
+        card.alpha_composite(out.resize((w, h), Image.LANCZOS))
+        card.convert("RGB").save(args.og, "JPEG", quality=82, optimize=True, progressive=True)
+        print(f"og: {args.og} ({w}x{h})")
 
     if args.preview:
         page = Image.new("RGBA", out.size, (0x1A, 0x15, 0x12, 255))  # ember tile colour

@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     description:
       "Interactive explainers for retrieval and memory-system internals. Free to use, no signup.",
     url: `${site.url}/lab`,
+    images: [{ url: "/api/og", width: 1200, height: 630, alt: `Lab — ${site.name}` }],
   },
 };
 

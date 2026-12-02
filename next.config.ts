@@ -10,6 +10,12 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
 
+  // The social preview route reads its fonts and the portrait off disk at
+  // module scope; list them so the deployed function is traced with them.
+  outputFileTracingIncludes: {
+    "/api/og": ["./fonts/*.ttf", "./app/api/og/portrait.jpg"],
+  },
+
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

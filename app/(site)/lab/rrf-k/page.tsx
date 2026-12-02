@@ -11,7 +11,7 @@ const instrument = getInstrument("rrf-k")!;
 
 const ogImage = `/api/og?title=${encodeURIComponent(
   "What k actually controls in RRF",
-)}&subtitle=${encodeURIComponent("Interactive · Retrieval · Lab")}&kind=post`;
+)}&subtitle=${encodeURIComponent("Interactive · Retrieval")}&kind=lab`;
 
 export const metadata: Metadata = {
   title: instrument.title,

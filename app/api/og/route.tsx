@@ -1,40 +1,72 @@
-import fs from "node:fs";
-import path from "node:path";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 import { site } from "@/lib/site";
 
-// Node runtime so the Geist .ttf files can be read off disk — Satori needs
-// real font data, and the woff2 variants aren't supported.
+/**
+ * Social preview cards, 1200×630, in the Ember design.
+ *
+ *   /api/og                                   the site card: name + portrait
+ *   /api/og?title=…&subtitle=…&kind=post      a post
+ *   /api/og?title=…&subtitle=…&kind=work      a project
+ *   /api/og?title=…&subtitle=…&kind=lab       a lab instrument
+ *
+ * Node runtime so the fonts can be read off disk. Satori needs TTF, OTF, or
+ * WOFF data, so the static TTFs are vendored in fonts/ (see fonts/README.md);
+ * next.config.ts traces them, and the portrait, into the deployed function.
+ */
 export const runtime = "nodejs";
 
-const FONT_DIR = path.join(process.cwd(), "node_modules/geist/dist/fonts");
+// Read once at module scope — they don't depend on the request. Each path is
+// a literal on purpose: a helper taking the path as a variable makes the file
+// tracer give up and bundle the whole project into the function.
+const fonts = {
+  black: readFileSync(join(process.cwd(), "fonts/Unbounded-Black.ttf")),
+  bold: readFileSync(join(process.cwd(), "fonts/Unbounded-Bold.ttf")),
+  regular: readFileSync(join(process.cwd(), "fonts/Inter-Regular.ttf")),
+  medium: readFileSync(join(process.cwd(), "fonts/Inter-Medium.ttf")),
+};
+/** The ASCII portrait, flattened onto the tile colour (Satori can't read
+ *  WebP, and a JPEG on the known ground is a fraction of the PNG's size). */
+const portrait = `data:image/jpeg;base64,${readFileSync(
+  join(process.cwd(), "app/api/og/portrait.jpg"),
+).toString("base64")}`;
 
-function loadFont(family: "geist-sans" | "geist-mono", file: string) {
-  return fs.readFileSync(path.join(FONT_DIR, family, file));
-}
-
-/** Matches the site palette in app/globals.css. */
+/** The Ember tokens from app/globals.css. */
 const c = {
-  void: "#08090a",
-  panel: "#0e1011",
-  line: "#1c1f21",
-  lineHi: "#2b3034",
-  fg: "#e6e8ea",
-  muted: "#6b7176",
-  signal: "#e8a33d",
+  bg: "#0f0c0a",
+  tile: "#1a1512",
+  line: "#362b22",
+  fg: "#f4ece0",
+  dim: "#d9cebf",
+  muted: "#bfb2a2",
+  link: "#ffb36b",
+  a1: "#ff6b2c",
+  a2: "#ffc24b",
+  a3: "#f1e6d2",
+};
+
+/** The copper chrome on the name and "Say hi", as on the site. */
+const chrome =
+  "linear-gradient(180deg, #fff6e8 0%, #f0c79a 38%, #8b5a35 52%, #ffe2bf 70%, #c08a5a 100%)";
+
+const KIND_LABEL: Record<string, string> = {
+  post: "Writing",
+  work: "Work",
+  lab: "Lab",
 };
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
+  const kind = searchParams.get("kind") ?? "site";
+  const isSite = kind === "site" || !searchParams.get("title");
   const title = (searchParams.get("title") ?? site.name).slice(0, 110);
   const subtitle = (searchParams.get("subtitle") ?? site.tagline).slice(0, 90);
-  const kind = searchParams.get("kind") ?? "site";
 
-  const [sans, mono] = [
-    loadFont("geist-sans", "Geist-SemiBold.ttf"),
-    loadFont("geist-mono", "GeistMono-Regular.ttf"),
-  ];
+  // Unbounded is wide; step the size down with length so long post titles
+  // still fit in three lines.
+  const titleSize = title.length <= 36 ? 72 : title.length <= 64 ? 58 : 48;
 
   return new ImageResponse(
     (
@@ -43,98 +75,117 @@ export async function GET(request: Request) {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          background: c.void,
-          // Hairline grid — the same engineering-paper field as the hero.
-          backgroundImage: `linear-gradient(to right, ${c.line} 1px, transparent 1px), linear-gradient(to bottom, ${c.line} 1px, transparent 1px)`,
-          backgroundSize: "64px 64px",
-          padding: 64,
-          fontFamily: "Geist",
+          background: c.bg,
+          padding: 36,
+          fontFamily: "Inter",
         }}
       >
-        {/* Top rail */}
         <div
           style={{
+            position: "relative",
             display: "flex",
-            alignItems: "center",
+            flexDirection: "column",
             justifyContent: "space-between",
-            borderBottom: `1px solid ${c.line}`,
-            paddingBottom: 24,
+            width: "100%",
+            height: "100%",
+            background: c.tile,
+            border: `2px solid ${c.line}`,
+            borderRadius: 40,
+            padding: "48px 56px",
+            overflow: "hidden",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div style={{ width: 8, height: 8, borderRadius: 8, background: c.signal }} />
-            <span
-              style={{
-                fontFamily: "Geist Mono",
-                fontSize: 20,
-                letterSpacing: 3,
-                color: c.muted,
-                textTransform: "uppercase",
-              }}
-            >
-              {kind === "post" ? "Writing" : kind === "work" ? "Work" : site.role}
-            </span>
-          </div>
-          <span style={{ fontFamily: "Geist Mono", fontSize: 20, color: c.muted }}>
-            nithishkannanm.com
-          </span>
-        </div>
-
-        {/* Title block */}
-        <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "center" }}>
-          <div
-            style={{
-              display: "flex",
-              fontSize: title.length > 60 ? 58 : 72,
-              lineHeight: 1.08,
-              letterSpacing: -2.5,
-              color: c.fg,
-              maxWidth: 980,
-            }}
-          >
-            {title}
-          </div>
-          {subtitle ? (
-            <div
-              style={{
-                display: "flex",
-                marginTop: 28,
-                fontFamily: "Geist Mono",
-                fontSize: 26,
-                color: c.signal,
-                maxWidth: 900,
-              }}
-            >
-              {subtitle}
-            </div>
+          {isSite ? (
+            // Rises from the tile's bottom edge, as in the homepage hero.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={portrait}
+              width={480}
+              height={560}
+              style={{ position: "absolute", right: 40, bottom: 0 }}
+              alt=""
+            />
           ) : null}
-        </div>
 
-        {/* Bottom rail */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            borderTop: `1px solid ${c.line}`,
-            paddingTop: 24,
-          }}
-        >
-          <span style={{ fontFamily: "Geist Mono", fontSize: 22, color: c.fg }}>{site.name}</span>
-          <div style={{ display: "flex", gap: 6 }}>
-            {[0.25, 0.5, 0.85, 1].map((h, i) => (
-              <div
-                key={i}
+          {/* Top: monogram, and the section as a pill */}
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <span style={{ fontFamily: "Unbounded", fontWeight: 700, fontSize: 30, color: c.fg }}>
+              NKM
+            </span>
+            {isSite ? null : (
+              <span
                 style={{
-                  width: 4,
-                  height: 24 * h,
-                  background: i === 3 ? c.signal : c.lineHi,
-                  alignSelf: "flex-end",
+                  display: "flex",
+                  fontWeight: 500,
+                  fontSize: 22,
+                  color: c.muted,
+                  border: `2px solid ${c.line}`,
+                  borderRadius: 999,
+                  padding: "6px 20px",
                 }}
-              />
-            ))}
+              >
+                {KIND_LABEL[kind] ?? "Notes"}
+              </span>
+            )}
+          </div>
+
+          {/* Middle: the title */}
+          {isSite ? (
+            <div style={{ display: "flex", flexDirection: "column", maxWidth: 600 }}>
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  fontFamily: "Unbounded",
+                  fontWeight: 900,
+                  fontSize: 76,
+                  lineHeight: 0.92,
+                  backgroundImage: chrome,
+                  backgroundClip: "text",
+                  color: "transparent",
+                }}
+              >
+                <span>NITHISH</span>
+                <span>KANNAN M</span>
+              </div>
+              <div style={{ display: "flex", marginTop: 28, fontSize: 28, color: c.dim }}>
+                I build AI systems that remember, retrieve, and know when to stop.
+              </div>
+            </div>
+          ) : (
+            <div style={{ display: "flex", flexDirection: "column", maxWidth: 1000 }}>
+              <div
+                style={{
+                  display: "flex",
+                  fontFamily: "Unbounded",
+                  fontWeight: 900,
+                  fontSize: titleSize,
+                  lineHeight: 1.06,
+                  color: c.fg,
+                }}
+              >
+                {title}
+              </div>
+              {subtitle ? (
+                <div style={{ display: "flex", marginTop: 24, fontSize: 28, color: c.dim }}>
+                  {subtitle}
+                </div>
+              ) : null}
+            </div>
+          )}
+
+          {/* Bottom: the address, and the bento's three accents */}
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+            <span style={{ fontWeight: 500, fontSize: 24, color: c.link }}>
+              {isSite ? "nithishkannanm.com" : `${site.name} · nithishkannanm.com`}
+            </span>
+            {isSite ? null : (
+              <div style={{ display: "flex", gap: 8 }}>
+                {[c.a1, c.a2, c.a3].map((fill) => (
+                  <div key={fill} style={{ width: 28, height: 28, borderRadius: 9, background: fill }} />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -143,8 +194,10 @@ export async function GET(request: Request) {
       width: 1200,
       height: 630,
       fonts: [
-        { name: "Geist", data: sans, style: "normal", weight: 600 },
-        { name: "Geist Mono", data: mono, style: "normal", weight: 400 },
+        { name: "Unbounded", data: fonts.black, style: "normal", weight: 900 },
+        { name: "Unbounded", data: fonts.bold, style: "normal", weight: 700 },
+        { name: "Inter", data: fonts.regular, style: "normal", weight: 400 },
+        { name: "Inter", data: fonts.medium, style: "normal", weight: 500 },
       ],
     },
   );
