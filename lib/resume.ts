@@ -26,10 +26,12 @@ export const experience = [
     role: "Freelance Web/Infra Consultant",
     org: "Viha Online",
     period: "Jun 2026 — Present",
+    // Describes the work, not the client's numbers. The store's checkout,
+    // search-position, and traffic figures, and the unapproved automation
+    // proposal, stay off the site unless the client approves publishing them.
     points: [
-      "Built a diagnostic pipeline against Google Search Console and Merchant Center APIs (via Google Cloud Console) alongside Shopify's Admin GraphQL API to cross-reference checkout, traffic, and search-ranking data, surfacing a 58% checkout abandonment rate and a 31.5-vs-10.8 desktop/mobile search-position gap.",
-      "Traced a store-wide AOV drop to a single underperforming SKU by chaining automated ShopifyQL queries through the same pipeline, isolating a 7–8× landing-page traffic gap the client's team hadn't caught manually.",
-      "Scoped a Carthike-based WhatsApp automation workflow and a proposed voice-AI customer care pipeline (Exotel telephony, Sarvam AI, Claude Haiku, ElevenLabs) for COD confirmation and order-status handling, pending client sign-off.",
+      "Built a diagnostic pipeline across the Google Search Console, Merchant Center, and Shopify Admin GraphQL APIs to cross-reference the store's checkout, traffic, and search-ranking data.",
+      "Traced a store-wide drop in average order value to a single underperforming SKU using automated ShopifyQL queries.",
     ],
   },
 ] as const;
