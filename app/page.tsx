@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 
+import { AlsoTile } from "@/components/ember/also-tile";
 import { ContactTile } from "@/components/ember/contact-tile";
 import { EmberNav } from "@/components/ember/ember-nav";
 import { inter, unbounded } from "@/components/ember/fonts";
@@ -119,10 +120,7 @@ export default function HomePage() {
 
           <SkillsTile />
 
-          <NeutralTile label="Also" wide>
-            Viha Online freelance · AWS Cloud Club · AI Club · B.Tech CSE, VIT Chennai 2024 –
-            2028
-          </NeutralTile>
+          <AlsoTile />
 
           <ContactTile />
         </main>
