@@ -102,7 +102,7 @@ export default function PsiLabPage() {
             <code>/proc/pressure/memory</code>, or per-cgroup at{" "}
             <code>/sys/fs/cgroup/&lt;slice&gt;/memory.pressure</code>:
           </p>
-          <pre>
+          <pre tabIndex={0}>
             <code>{`some avg10=47.21 avg60=31.08 avg300=12.44 total=8419283
 full avg10=11.902 avg60=6.31  avg300=2.07  total=1904772`}</code>
           </pre>

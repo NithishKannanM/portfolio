@@ -16,8 +16,8 @@ export function SiteFooter() {
   return (
     <footer className="mx-auto w-full max-w-[1200px] px-6 pt-10 pb-12">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <Link href="/" aria-label={`${site.name}, home`} className="font-display font-bold">
-          NKM
+        <Link href="/" className="font-display font-bold">
+          NKM<span className="sr-only">, {site.name}, home</span>
         </Link>
         <ul className="flex flex-wrap gap-x-6">
           {links.map((link) => (

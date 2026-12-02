@@ -31,10 +31,9 @@ export function EmberNav() {
           Act, s. 107). */}
       <Link
         href="/"
-        aria-label={`${site.name}, home`}
         className="mr-auto inline-flex min-h-11 items-center font-display font-bold"
       >
-        NKM
+        NKM<span className="sr-only">, {site.name}, home</span>
       </Link>
 
       <ul className="hidden flex-wrap gap-x-6 sm:flex">
