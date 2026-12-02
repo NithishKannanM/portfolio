@@ -20,19 +20,19 @@ export function HeroTile() {
       {/* ASCII portrait, rendered offline by scripts/ascii-portrait.py in the
           Ember tones; the source photo is not in the repo.
 
-          From xl it stands whole to the right of the name. Below xl there is
-          no room beside the name, so it is pushed half out of the tile's
-          right edge (overflow-hidden crops it) and shows the left half of the
-          face. There it sits behind the text: -z-10 inside the tile's
+          From lg it stands whole beside the name, at full strength (from xl
+          inset a little and taller). Below lg there is no room beside the
+          name, so it is pushed half out of the tile's right edge
+          (overflow-hidden crops it) to show the left half of the face, and
+          dimmed, since it sits behind the text there: -z-10 inside the tile's
           isolated stacking context puts it above the tile's fill and under
-          everything else, and it is dimmed until lg, where the name and the
-          intro stop reaching that corner.
+          everything else.
 
           Decorative (the name is the h1), so it is hidden from assistive
           tech, and a CSS background rather than an <img>. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute right-0 bottom-0 -z-10 aspect-[925/1079] h-[88%] translate-x-1/2 bg-[url(/portrait-ascii.webp)] bg-contain bg-bottom bg-no-repeat opacity-55 sm:h-[95%] lg:opacity-100 xl:right-[3%] xl:h-[97%] xl:translate-x-0"
+        className="pointer-events-none absolute right-0 bottom-0 -z-10 aspect-[925/1079] h-[88%] translate-x-1/2 bg-[url(/portrait-ascii.webp)] bg-contain bg-bottom bg-no-repeat opacity-55 sm:h-[95%] lg:translate-x-0 lg:opacity-100 xl:right-[3%] xl:h-[97%]"
       />
 
       <p className="text-[13px] leading-normal text-ember-muted">
