@@ -90,7 +90,13 @@ export default function HomePage() {
         >
           <HeroTile />
 
-          <AccentTile tone="a1" label="MMU · p50 latency" stat="41.2s">
+          <AccentTile
+            tone="a1"
+            label="MMU · p50 latency"
+            stat="41.2s"
+            source="https://github.com/NithishKannanM/MMU-hybrid-retrieval-RAG"
+            project="MMU"
+          >
             from 61.8 s with 3 chunks instead of 8. Recall fell 0.47 → 0.40.
           </AccentTile>
 
