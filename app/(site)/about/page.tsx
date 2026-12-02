@@ -111,7 +111,9 @@ export default function AboutPage() {
         <SectionHeading index="03" title="Technical skills" />
         <RevealGroup className="grid gap-px border border-line bg-line sm:grid-cols-2" gap={0.05}>
           {skillGroups.map((group) => (
-            <RevealItem key={group.label} className="bg-panel p-6">
+            // An odd last group spans both columns, so the grid never leaves an
+            // empty cell showing the hairline colour behind it.
+            <RevealItem key={group.label} className="bg-panel p-6 sm:odd:last:col-span-2">
               <p className="label mb-4">{group.label}</p>
               <ul className="flex flex-wrap gap-1.5">
                 {group.items.map((item) => (
