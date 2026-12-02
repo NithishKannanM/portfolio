@@ -29,7 +29,7 @@ import { formatDate } from "@/lib/utils";
 
 const TITLE = `${site.name} — AI Systems & Backend Engineer`;
 const DESCRIPTION =
-  "Nithish Kannan M builds AI systems that remember, retrieve, and know when to stop. Backend SDE Intern at Mad Monkey AI, B.Tech CSE at VIT Chennai.";
+  "Nithish Kannan M builds AI systems that remember, retrieve, and know when to stop. SDE (Backend) Intern at Mad Monkey AI, B.Tech CSE at VIT Chennai.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -94,9 +94,8 @@ export default function HomePage() {
             from 61.8 s with 3 chunks instead of 8. Recall fell 0.47 → 0.40.
           </AccentTile>
 
-          <NeutralTile label="Now playing" title="FastAPI · PostgreSQL · Docker · AWS">
-            The full backend at Mad Monkey AI — APIs, database, and AWS — since Oct
-            2026.
+          <NeutralTile label="Now playing" title="Database · APIs · AWS · Firebase">
+            SDE (Backend) Intern at Mad Monkey AI, since Oct 2026.
           </NeutralTile>
 
           <PlateauTile />

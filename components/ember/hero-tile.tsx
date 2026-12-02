@@ -40,7 +40,7 @@ export function HeroTile() {
 
       {/* Padded on phones so it clears the badge. */}
       <p className="pr-16 text-[13px] leading-normal text-ember-muted sm:pr-0">
-        Chennai · Backend SDE Intern @ Mad Monkey AI
+        Chennai · SDE (Backend) Intern @ Mad Monkey AI
       </p>
 
       {/* Two lines at every width. "KANNAN M" is about 7.3em wide in Unbounded

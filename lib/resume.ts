@@ -4,9 +4,9 @@
  * the résumé changes. Drives the About page.
  *
  * Deliberate departures from the PDF, each for a stated reason:
- *   · Mad Monkey AI — the scope as Nithish describes it (the whole backend:
- *     APIs, database, AWS), kept general: no security mechanisms or internal
- *     feature names on the public site.
+ *   · Mad Monkey AI: titled "SDE (Backend) Intern", and described as
+ *     Nithish describes it (database, APIs, AWS, Firebase), kept general: no
+ *     security mechanisms or internal feature names on the public site.
  *   · Viha Online — only the figure the résumé itself publishes (35%).
  *   · GlucoSentry and "No standing arrears" — on the site but not on the
  *     one-page résumé, which has no room for them.
@@ -14,13 +14,13 @@
 
 export const experience = [
   {
-    role: "Backend SDE Intern",
+    role: "SDE (Backend) Intern",
     org: "Mad Monkey AI, Chennai",
     period: "Oct 2026 — Present",
     // Deliberately general: no security mechanisms or internal feature names
     // on the public site, whatever the résumé carries.
     points: [
-      "Build the full backend: the FastAPI services, the PostgreSQL database, and the AWS infrastructure behind them.",
+      "Work on the database, APIs, AWS, and Firebase.",
       "Containerised the backend with Docker and tested a staging environment on AWS (ECS, RDS).",
     ],
   },
