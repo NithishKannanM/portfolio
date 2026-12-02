@@ -149,7 +149,7 @@ export async function GET(request: Request) {
                 <span>KANNAN M</span>
               </div>
               <div style={{ display: "flex", marginTop: 28, fontSize: 28, color: c.dim }}>
-                I build AI systems that remember, retrieve, and know when to stop.
+                I build AI systems that remember, retrieve, and know when to stop, and the backend systems that run them.
               </div>
             </div>
           ) : (

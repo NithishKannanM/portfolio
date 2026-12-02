@@ -59,7 +59,8 @@ export function HeroTile() {
         <p className="max-w-[520px] text-xl leading-normal">
           I build AI systems that <span className="font-medium text-ember-a1">remember</span>,{" "}
           <span className="font-medium text-ember-a2">retrieve</span>, and{" "}
-          <span className="font-medium text-ember-a3">know when to stop</span>.
+          <span className="font-medium text-ember-a3">know when to stop</span>, and the
+          backend systems that run them.
         </p>
         <div className="flex flex-wrap gap-2">
           <ButtonLink href="/work" variant="primary">

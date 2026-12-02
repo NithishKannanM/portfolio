@@ -29,7 +29,7 @@ import { formatDate } from "@/lib/utils";
 
 const TITLE = `${site.name} · AI Systems & Backend Engineer`;
 const DESCRIPTION =
-  "Nithish Kannan M builds AI systems that remember, retrieve, and know when to stop. SDE (Backend) Intern at Mad Monkey AI, B.Tech CSE at VIT Chennai.";
+  "Nithish Kannan M builds AI systems that remember, retrieve, and know when to stop, and the backend systems that run them. SDE (Backend) Intern at Mad Monkey AI, B.Tech CSE at VIT Chennai.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
