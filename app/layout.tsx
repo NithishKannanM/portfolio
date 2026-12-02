@@ -1,7 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { GeistMono } from "geist/font/mono";
-import { GeistSans } from "geist/font/sans";
-
 import { MotionProvider } from "@/components/motion-provider";
 import { site } from "@/lib/site";
 
@@ -48,11 +45,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${GeistSans.variable} ${GeistMono.variable} h-full`}
-      suppressHydrationWarning
-    >
+    // Fonts are not loaded here on purpose: each design loads its own, so a
+    // page only preloads the files it paints with. Geist comes from
+    // components/instrument-shell.tsx, Unbounded/Inter from
+    // components/ember/fonts.ts.
+    <html lang="en" className="h-full" suppressHydrationWarning>
       <head>
         {/*
           Entrance animations start their targets at opacity 0 — Motion

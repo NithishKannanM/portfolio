@@ -37,8 +37,14 @@
   --color-good: #5fb87a;
   --color-bad: #d9584f;
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+  /* Geist's variables are set on the instrument-panel wrapper, not :root
+     (see components/instrument-shell.tsx), so at :root these fall back to
+     the system stack. The [data-theme="instrument"] rule below re-declares
+     them where Geist exists. Without the fallback the value is invalid at
+     :root and anything outside the wrapper — the skip link — drops to the
+     browser's default serif. */
+  --font-sans: var(--font-geist-sans, ui-sans-serif), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono, ui-monospace), ui-monospace, "SF Mono", monospace;
 
   /* Motion — mirrored in lib/motion.ts, keep in sync */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
@@ -121,6 +127,16 @@ html {
   background: var(--color-void);
   color-scheme: dark;
   scrollbar-gutter: stable;
+}
+
+/* Custom properties resolve where they're declared and descendants inherit
+   the result, so the :root values above can never see Geist. Re-declaring
+   them on the wrapper that carries the Geist variables is what makes the
+   inner pages render in Geist. */
+[data-theme="instrument"] {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+  font-family: var(--font-sans);
 }
 
 body {

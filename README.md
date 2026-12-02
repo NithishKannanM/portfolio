@@ -148,8 +148,17 @@ The site currently runs two looks, split by route group:
 | everything else (`app/(site)/…`) | **Instrument panel** | `app/(site)/layout.tsx` — `components/nav.tsx` + footer | the original `@theme` block |
 
 `app/(site)` is a route group: it adds no URL segment, it only lets the inner
-pages share a nav and footer the homepage doesn't use. `app/not-found.tsx`
-sits outside both and brings its own nav and footer.
+pages share a nav and footer the homepage doesn't use. Its layout is
+`components/instrument-shell.tsx`, which is also where Geist is loaded.
+
+**Each design loads its own fonts, and nothing loads fonts in the root
+layout.** next/font preloads a font on every route whose module graph imports
+it, and the root layout — plus a root `not-found.tsx`, which Next includes in
+every route — is in all of them. Loading Geist there cost the homepage ~138 KB
+of preloaded fonts it never paints. For the same reason the 404 lives at
+`app/(site)/not-found.tsx`, reached through the `app/(site)/[...missing]`
+catch-all, rather than at the app root. The homepage still fetches Geist, but
+only after its load event, when Next prefetches the pages its nav links to.
 
 ### Ember (homepage)
 
