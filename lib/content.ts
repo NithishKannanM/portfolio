@@ -164,6 +164,26 @@ export function getPost(slug: string): Post | undefined {
   return getPosts().find((p) => p.slug === slug);
 }
 
+/* The /now page: one file, content/now.mdx, rewritten as the work changes. */
+const nowSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  role: z.string(),
+  org: z.string(),
+  period: z.string(),
+  /** yyyy-mm-dd, quoted. Shown as "Updated …" at the top of the page. */
+  updated: z.string(),
+  stack: z.array(z.string()).default([]),
+});
+
+export type Now = z.output<typeof nowSchema> & { body: string };
+
+export function getNow(): Now {
+  const file = "now.mdx";
+  const { data, content } = matter(fs.readFileSync(path.join(CONTENT_DIR, file), "utf8"));
+  return { body: content, ...parse(nowSchema, data, file) };
+}
+
 /** All tags, most-used first. Powers the blog index filter. */
 export function getTags(): { tag: string; count: number }[] {
   const counts = new Map<string, number>();

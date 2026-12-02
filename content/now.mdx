@@ -1,0 +1,74 @@
+---
+title: What I'm building at Mad Monkey AI
+description: >-
+  Backend intern building a social mobile app from scratch: authentication,
+  database design, APIs and AWS infrastructure.
+role: SDE (Backend) Intern
+org: Mad Monkey AI
+period: Oct 2026 – Present
+updated: "2026-12-02"
+stack:
+  - Python
+  - FastAPI
+  - PostgreSQL
+  - SQLAlchemy
+  - Alembic
+  - pytest
+  - JWT
+  - Docker
+  - AWS
+  - Firebase
+  - GitHub Actions
+  - Flutter
+---
+
+{/* The /now page. To update it: edit the text, then set `updated` above to
+    today's date. That date is what the page shows at the top.
+
+    Keep "What I'm working on" current; when something ships, move it down
+    into "What's built so far" in a sentence or two. */}
+
+I joined Mad Monkey AI in October 2026 as the backend engineer on a small team
+rebuilding a social mobile app from scratch. I design the database, build the
+APIs and write the tests. My API definitions also generate the code the mobile
+app uses to call the backend, so the two sides can't drift apart.
+
+## What I'm working on
+
+**Community activity posts.** Users create a post that others can join, so the
+backend has to model who is taking part and in what role, how many spots are
+left, and requests to join that the post's owner accepts or turns down. I'm
+designing that now: the schema, the rules for each role, and the APIs the app
+will call.
+
+## What's built so far
+
+### Signing in
+
+Users log in with their phone number, using one-time codes sent over WhatsApp,
+or with Google. Sessions use short-lived JWT access tokens and refresh tokens
+that are replaced every time they're used.
+
+A login system that sends codes is also something people try to abuse, so it
+limits how many codes can be requested per phone number and per IP address,
+caps wrong guesses, and cleans up old login data on a schedule.
+
+After sign-up, the onboarding API completes the user's profile, including phone
+verification for people who signed up with Google.
+
+### Data and reliability
+
+The data lives in PostgreSQL, with schemas changed only through versioned
+migrations, and database constraints that keep invalid data out rather than
+trusting every code path to check.
+
+One fix: the login code is now sent only after the database work is
+saved. Before, a slow messaging provider could hold a database connection open
+for the whole send, and enough of those at once could starve the app of
+connections.
+
+### Infrastructure and testing
+
+I packaged the backend with Docker and set up and tested a staging environment
+on AWS (ECS, RDS and Secrets Manager). The backend has over 500 automated tests,
+and linting and CI run on every pull request.

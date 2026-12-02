@@ -103,6 +103,8 @@ export default function HomePage() {
           <NeutralTile
             label="Now playing"
             title="Database · APIs · AWS · Firebase"
+            href="/now"
+            linkLabel="What I'm building"
             media={
               // The company's app icon, cropped from its brand image. Decorative:
               // the caption below names the company, so the alt is empty.

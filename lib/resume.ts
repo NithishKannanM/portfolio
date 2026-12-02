@@ -17,8 +17,7 @@ export const experience = [
     role: "SDE (Backend) Intern",
     org: "Mad Monkey AI, Chennai",
     period: "Oct 2026 – Present",
-    // Deliberately general: no security mechanisms or internal feature names
-    // on the public site, whatever the résumé carries.
+    // Kept short here; the full account, in Nithish's words, is /now.
     points: [
       "Work on the database, APIs, AWS, and Firebase.",
       "Containerised the backend with Docker and tested a staging environment on AWS (ECS, RDS).",

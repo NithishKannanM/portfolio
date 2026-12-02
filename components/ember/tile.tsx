@@ -171,22 +171,45 @@ export function NeutralTile({
   title,
   children,
   media,
+  href,
+  linkLabel,
   wide,
 }: {
   label: string;
   title?: string;
   children: ReactNode;
   media?: ReactNode;
+  /** Makes the whole tile a link. Keyboard and screen-reader users get the
+   *  visible `linkLabel` link; pointer users can click anywhere, through an
+   *  overlay link stretched over the tile.
+   *
+   *  The overlay is its own element, not the visible link's ::after: on the
+   *  homepage every tile child gets a scroll-driven `translate` entrance
+   *  (globals.css), and a transformed element becomes the containing block
+   *  of absolutely positioned things inside it, so a stretched ::after
+   *  stopped at the text block's edge. The overlay is a direct child marked
+   *  aria-hidden, which that animation skips, and out of the tab order, so
+   *  the tile still has exactly one link for assistive tech. */
+  href?: string;
+  linkLabel?: string;
   wide?: boolean;
 }) {
   return (
-    <Tile wide={wide} className="justify-between gap-6">
+    <Tile wide={wide} className={cn("justify-between gap-6", href && "cursor-pointer")}>
       <h2 className="text-[13px] font-medium text-ember-muted">{label}</h2>
       {media}
       <div className="flex flex-col gap-1.5">
         {title ? <p className="font-display text-2xl leading-tight font-bold">{title}</p> : null}
         <p className="text-base leading-normal">{children}</p>
+        {href ? (
+          <TileLink href={href}>
+            {linkLabel ?? "Read more"} <span aria-hidden>&nbsp;→</span>
+          </TileLink>
+        ) : null}
       </div>
+      {href ? (
+        <Link href={href} aria-hidden="true" tabIndex={-1} className="absolute inset-0 z-10 rounded-tile" />
+      ) : null}
     </Tile>
   );
 }

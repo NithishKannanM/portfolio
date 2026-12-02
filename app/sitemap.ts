@@ -5,7 +5,7 @@ import { instruments } from "@/lib/lab";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/work", "/blog", "/lab", "/about", "/contact"].map((route) => ({
+  const staticRoutes = ["", "/work", "/blog", "/lab", "/about", "/now", "/contact"].map((route) => ({
     url: `${site.url}${route}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
