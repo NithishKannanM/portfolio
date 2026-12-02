@@ -15,7 +15,7 @@ export function HeroTile() {
   return (
     <Tile
       aria-labelledby="hero-name"
-      className="justify-between gap-6 overflow-hidden p-6 sm:col-span-full sm:min-h-[400px] sm:p-8 xl:min-h-[520px]"
+      className="justify-between gap-6 overflow-hidden p-6 col-span-full sm:min-h-[400px] sm:p-8 xl:min-h-[520px]"
     >
       {/* ASCII portrait, from xl up: it needs the room to the right of the
           name, and below xl the name spans the tile, so the portrait would sit
@@ -43,14 +43,16 @@ export function HeroTile() {
         Chennai · SDE (Backend) Intern @ Mad Monkey AI
       </p>
 
-      {/* Two lines at every width. "KANNAN M" is about 7.3em wide in Unbounded
-          900, so the size tracks the tile's text width (100vw less the page and
-          tile padding) instead of a plain vw step: 38px at 390, 29px at 320,
-          84px from about 720 up. Its metric-matched fallback is narrower, so
-          the font swap can't add a line either, and nothing below moves. */}
+      {/* Two lines at every width. "KANNAN M" measures 7.383em in Unbounded
+          900, so the size tracks the tile's text width (100vw less ~114px of
+          page and tile padding) divided by that, with 4% slack for the
+          scrollbar gutter and rounding: 36px at 390, 63px at 600, 84px from
+          about 760 up. The first version had no slack and tipped onto a
+          third line. The metric-matched fallback is narrower, so the font
+          swap can't add a line either, and nothing below moves. */}
       <h1
         id="hero-name"
-        className="text-chrome font-display text-[clamp(28px,calc(13.5vw_-_14px),84px)] leading-[0.92] font-black uppercase"
+        className="text-chrome font-display text-[clamp(26px,calc(13vw_-_15px),84px)] leading-[0.92] font-black uppercase"
       >
         <span className="block">Nithish</span> <span className="block">Kannan M</span>
       </h1>

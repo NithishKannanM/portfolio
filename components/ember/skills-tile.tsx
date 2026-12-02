@@ -8,7 +8,7 @@ import { skillGroups } from "@/lib/resume";
  */
 export function SkillsTile() {
   return (
-    <Tile aria-labelledby="skills-title" className="gap-5 sm:col-span-full">
+    <Tile aria-labelledby="skills-title" className="gap-5 col-span-full">
       <h2 id="skills-title" className="font-display text-2xl leading-tight font-bold">
         Skills
       </h2>

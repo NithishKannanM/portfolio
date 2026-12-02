@@ -7,9 +7,13 @@ import { cn } from "@/lib/utils";
  * The bento tile and its variants. Every tile on the Ember homepage is one of
  * these; layout rules live here so the grid stays consistent.
  *
- * `wide` spans two columns, but only from `sm` (640px) up. Below that the grid
- * is a single column, and a span-2 child would create an implicit second
- * column and scroll the page sideways on phones.
+ * `wide` spans two columns from 616px up — where the grid actually gains its
+ * second column (2 × 270px + 16px gap + 48px of page padding, plus room for a
+ * desktop scrollbar). Below that the grid is one column, and a span-2 child
+ * would create an implicit second column and scroll phones sideways. It used
+ * to wait for `sm` (640px), which left 616–639px with a second column and
+ * every wide tile squeezed into half of it. Full-row tiles (hero, skills,
+ * contact) use col-span-full, which is safe at any column count.
  */
 
 export type Tone = "a1" | "a2" | "a3";
@@ -41,7 +45,7 @@ export function Tile({ children, className, wide, tone, ...aria }: TileProps) {
         "transition-[translate,border-color] duration-[250ms] hover:border-ember-a1",
         "motion-safe:hover:-translate-y-1 motion-reduce:transition-none",
         tone ? cn(toneClass[tone], "text-ember-ink") : "bg-ember-tile",
-        wide && "sm:col-span-2",
+        wide && "min-[616px]:col-span-2",
         className,
       )}
     >

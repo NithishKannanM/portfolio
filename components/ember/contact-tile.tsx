@@ -17,7 +17,7 @@ export function ContactTile() {
   return (
     <Tile
       aria-labelledby="contact-title"
-      className="gap-8 border-ember-a1 bg-ember-bg sm:col-span-full lg:flex-row lg:items-end lg:justify-between"
+      className="gap-8 border-ember-a1 bg-ember-bg col-span-full lg:flex-row lg:items-end lg:justify-between"
     >
       <h2
         id="contact-title"
