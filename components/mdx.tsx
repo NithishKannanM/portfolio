@@ -184,9 +184,11 @@ function Results({
  *  so it can't ship unnoticed. */
 function Todo({ children }: { children: ReactNode }) {
   return (
-    <p className="rounded-2xl border border-dashed border-signal bg-panel px-5 py-3 text-sm font-medium text-signal">
+    // A <div>, not a <p>: MDX wraps the children in their own paragraph, and
+    // a <p> inside a <p> is invalid HTML that breaks hydration.
+    <div className="rounded-2xl border border-dashed border-signal bg-panel px-5 py-3 text-sm font-medium text-signal [&>p]:m-0">
       To do: {children}
-    </p>
+    </div>
   );
 }
 
@@ -206,7 +208,29 @@ function Anchor({ href = "", children, ...rest }: React.ComponentProps<"a">) {
   );
 }
 
-const components = { Note, Figure, Compare, Side, Results, Todo, PsiLab, RrfLab, a: Anchor };
+/** Tables and code blocks scroll sideways on narrow screens. tabIndex makes
+ *  the scrolling region reachable by keyboard (WCAG 2.1.1), and the focus
+ *  ring shows where you are. */
+function ScrollTable(props: React.ComponentProps<"table">) {
+  return <table tabIndex={0} {...props} />;
+}
+function ScrollPre(props: React.ComponentProps<"pre">) {
+  return <pre tabIndex={0} {...props} />;
+}
+
+const components = {
+  Note,
+  Figure,
+  Compare,
+  Side,
+  Results,
+  Todo,
+  PsiLab,
+  RrfLab,
+  a: Anchor,
+  table: ScrollTable,
+  pre: ScrollPre,
+};
 
 export function Mdx({ source }: { source: string }) {
   return (
