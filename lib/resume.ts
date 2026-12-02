@@ -31,7 +31,7 @@ export const experience = [
     // publishes. The earlier checkout-abandonment and search-position figures,
     // and the unapproved automation proposal, stay off the site.
     points: [
-      "Built a Search Console, Merchant Center and Shopify GraphQL pipeline to diagnose search and checkout issues; store sessions rose 35%.",
+      "Built a Search Console, Merchant Center and Shopify GraphQL pipeline to diagnose search and checkout issues; store sessions rose 35% in 3 months.",
       "Traced a store-wide drop in average order value to a single underperforming SKU using automated ShopifyQL queries.",
     ],
   },
