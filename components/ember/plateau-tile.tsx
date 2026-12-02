@@ -33,7 +33,7 @@ export function PlateauTile() {
           Team project; I built the 148-trace TRAIL eval and LangGraph example. Tap to
           compare.
         </p>
-        <SourceLink href="https://github.com/AkulRanjan/Plateau-obs" project="Plateau" />
+        <SourceLink href="https://github.com/NithishKannanM/plateau-breaker" project="Plateau" />
       </div>
 
       <div className="flex flex-[1_1_280px] flex-col gap-3">
