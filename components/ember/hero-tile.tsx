@@ -1,8 +1,8 @@
 import { Tile } from "@/components/ember/tile";
 
 /**
- * The opening tile: wide and two rows tall from `sm` up, a single plain tile
- * below it.
+ * The opening tile: the full width of the grid from `sm` up, a single plain
+ * tile below it.
  *
  * The name is written in normal case with a real space between the two lines
  * and upper-cased in CSS. A `<br>` between "NITHISH" and "KANNAN M" would leave
@@ -12,9 +12,8 @@ import { Tile } from "@/components/ember/tile";
 export function HeroTile() {
   return (
     <Tile
-      wide
       aria-labelledby="hero-name"
-      className="justify-between gap-6 overflow-hidden p-8 sm:row-span-2 sm:min-h-[460px]"
+      className="justify-between gap-6 overflow-hidden p-8 sm:col-span-full sm:min-h-[400px]"
     >
       {/* Spinning dashed badge. Purely decorative; parked under reduced motion. */}
       <span
@@ -33,7 +32,8 @@ export function HeroTile() {
           narrow enough not to, so the swap used to push the page down ~40px
           (CLS 0.045 on a throttled 390px load). Reserving three lines —
           3 × the 0.92 line-height — makes the swap move nothing. From `sm` up
-          the tile's 460px min-height already absorbs it. */}
+          the tile is wide enough that both fonts set the name on two lines, and its
+          400px min-height absorbs any difference. */}
       <h1
         id="hero-name"
         className="text-chrome font-display text-[clamp(44px,8vw,84px)] leading-[0.92] font-black uppercase max-sm:min-h-[2.76em]"
