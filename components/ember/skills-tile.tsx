@@ -9,7 +9,7 @@ import { skillGroups } from "@/lib/resume";
 export function SkillsTile() {
   return (
     <Tile aria-labelledby="skills-title" className="gap-5 sm:col-span-full">
-      <h2 id="skills-title" className="font-display text-[26px] leading-tight font-bold">
+      <h2 id="skills-title" className="font-display text-2xl leading-tight font-bold">
         Skills
       </h2>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(180px,100%),1fr))] gap-x-6 gap-y-6">

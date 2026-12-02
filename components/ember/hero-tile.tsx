@@ -1,4 +1,6 @@
+import { ButtonLink } from "@/components/ember/buttons";
 import { Tile } from "@/components/ember/tile";
+import { site } from "@/lib/site";
 
 /**
  * The opening tile: the full width of the grid from `sm` up, a single plain
@@ -13,39 +15,48 @@ export function HeroTile() {
   return (
     <Tile
       aria-labelledby="hero-name"
-      className="justify-between gap-6 overflow-hidden p-8 sm:col-span-full sm:min-h-[400px]"
+      className="justify-between gap-6 overflow-hidden p-6 sm:col-span-full sm:min-h-[400px] sm:p-8"
     >
-      {/* Spinning dashed badge. Purely decorative; parked under reduced motion. */}
+      {/* Spinning dashed badge. Purely decorative; parked under reduced motion.
+          The large size waits for `lg`: on a tablet the full-width name runs
+          into the top-right corner, and the large badge sat across "KANNAN M". */}
       <span
         aria-hidden
-        className="pointer-events-none absolute -top-[46px] -right-[46px] size-[120px] rounded-full border-[12px] border-dashed border-ember-a1 opacity-90 motion-safe:animate-ember-spin sm:-top-[60px] sm:-right-[60px] sm:size-[260px] sm:border-[22px]"
+        className="pointer-events-none absolute -top-[46px] -right-[46px] size-[120px] rounded-full border-[12px] border-dashed border-ember-a1 opacity-90 motion-safe:animate-ember-spin lg:-top-[60px] lg:-right-[60px] lg:size-[260px] lg:border-[22px]"
       />
 
       {/* Padded on phones so it clears the badge. */}
-      <p className="pr-16 text-sm leading-normal text-ember-muted sm:pr-0">
+      <p className="pr-16 text-[13px] leading-normal text-ember-muted sm:pr-0">
         Chennai · Backend SDE Intern @ Mad Monkey AI
       </p>
 
-      {/* Below `sm` the tile sizes to its content, so the name's line count
-          sets the height of everything under it. Unbounded wraps "KANNAN M"
-          onto a third line on phones; its metric-matched fallback is just
-          narrow enough not to, so the swap used to push the page down ~40px
-          (CLS 0.045 on a throttled 390px load). Reserving three lines —
-          3 × the 0.92 line-height — makes the swap move nothing. From `sm` up
-          the tile is wide enough that both fonts set the name on two lines, and its
-          400px min-height absorbs any difference. */}
+      {/* Two lines at every width. "KANNAN M" is about 7.3em wide in Unbounded
+          900, so the size tracks the tile's text width (100vw less the page and
+          tile padding) instead of a plain vw step: 38px at 390, 29px at 320,
+          84px from about 720 up. Its metric-matched fallback is narrower, so
+          the font swap can't add a line either, and nothing below moves. */}
       <h1
         id="hero-name"
-        className="text-chrome font-display text-[clamp(44px,8vw,84px)] leading-[0.92] font-black uppercase max-sm:min-h-[2.76em]"
+        className="text-chrome font-display text-[clamp(28px,calc(13.5vw_-_14px),84px)] leading-[0.92] font-black uppercase"
       >
         <span className="block">Nithish</span> <span className="block">Kannan M</span>
       </h1>
 
-      <p className="max-w-[520px] text-xl leading-normal">
-        I build AI systems that <span className="font-medium text-ember-a1">remember</span>,{" "}
-        <span className="font-medium text-ember-a2">retrieve</span>, and{" "}
-        <span className="font-medium text-ember-a3">know when to stop</span>.
-      </p>
+      <div className="flex flex-col gap-6">
+        <p className="max-w-[520px] text-xl leading-normal">
+          I build AI systems that <span className="font-medium text-ember-a1">remember</span>,{" "}
+          <span className="font-medium text-ember-a2">retrieve</span>, and{" "}
+          <span className="font-medium text-ember-a3">know when to stop</span>.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <ButtonLink href="/work" variant="primary">
+            See the work <span aria-hidden>→</span>
+          </ButtonLink>
+          <ButtonLink href={site.resume}>
+            Download résumé <span aria-hidden>↓</span>
+          </ButtonLink>
+        </div>
+      </div>
     </Tile>
   );
 }

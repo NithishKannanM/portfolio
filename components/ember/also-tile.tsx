@@ -29,7 +29,7 @@ export function AlsoTile() {
         {items.map((item) => (
           <li key={item.name} className="border-l-2 border-ember-line pl-3">
             <p className="font-medium leading-snug">{item.name}</p>
-            <p className="text-sm leading-normal text-ember-muted">{item.detail}</p>
+            <p className="text-base leading-normal">{item.detail}</p>
             <p className="mt-0.5 text-[13px] text-ember-muted tabular-nums">{item.period}</p>
           </li>
         ))}

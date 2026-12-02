@@ -4,15 +4,16 @@ import { AlsoTile } from "@/components/ember/also-tile";
 import { ContactTile } from "@/components/ember/contact-tile";
 import { EmberNav } from "@/components/ember/ember-nav";
 import { inter, unbounded } from "@/components/ember/fonts";
+import { EngramExchange, RingZeroRun } from "@/components/ember/fragments";
 import { Grain } from "@/components/ember/grain";
 import { HeroTile } from "@/components/ember/hero-tile";
 import { PlateauTile } from "@/components/ember/plateau-tile";
 import { ReadingTile } from "@/components/ember/reading-tile";
 import { SkillsTile } from "@/components/ember/skills-tile";
 import { AccentTile, NeutralTile } from "@/components/ember/tile";
-import { getPost } from "@/lib/content";
+import { getPosts } from "@/lib/content";
 import { site } from "@/lib/site";
-import { cn } from "@/lib/utils";
+import { cn, formatDate } from "@/lib/utils";
 
 /**
  * Homepage — the "O · Ember" bento.
@@ -49,21 +50,22 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-/** Short labels for the reading tile. Each slug is checked against the content
- *  directory at build time, so renaming or unpublishing a post fails the build
- *  here instead of shipping a dead link on the front page. */
-const READING = [
-  { slug: "reciprocal-rank-fusion-in-practice", label: "Reciprocal Rank Fusion in practice" },
-  { slug: "detecting-semantic-stagnation", label: "Your agent isn't repeating itself" },
-];
+/** A post's title up to its first colon or full stop — "Reciprocal Rank
+ *  Fusion in practice: what k actually controls" reads as "Reciprocal Rank
+ *  Fusion in practice". Short enough for the tile, and still the post's own
+ *  words rather than a hand-kept label that can drift. */
+const shortTitle = (title: string) => title.split(/[:.](?:\s|$)/)[0];
 
 export default function HomePage() {
-  const reading = READING.map(({ slug, label }) => {
-    if (!getPost(slug)) {
-      throw new Error(`Homepage reading list links to a missing or draft post: ${slug}`);
-    }
-    return { href: `/blog/${slug}`, label };
-  });
+  // The latest published posts. getPosts() drops drafts in production, so
+  // this can never link to an unpublished page.
+  const reading = getPosts()
+    .slice(0, 3)
+    .map((post) => ({
+      href: `/blog/${post.slug}`,
+      label: shortTitle(post.title),
+      meta: `${formatDate(post.date)} · ${post.readingMinutes} min read`,
+    }));
 
   return (
     <div
@@ -98,29 +100,33 @@ export default function HomePage() {
 
           <AccentTile
             tone="a2"
+            wide
             label="Ring Zero · co-built"
             stat="60%"
             source="https://github.com/NithishKannanM/ring_zero"
             project="Ring Zero"
+            fragment={<RingZeroRun />}
           >
             warm launches vs 50% for LRU, 1,000-event simulation at 200 MB.
           </AccentTile>
 
           <AccentTile
             tone="a3"
+            wide
             label="Engram"
             title="Memory that keeps its history."
             source="https://github.com/NithishKannanM/engram"
             project="Engram"
+            fragment={<EngramExchange />}
           >
             For LLM agents. SQLite/FAISS or Postgres/pgvector, plus document RAG.
           </AccentTile>
 
           <ReadingTile items={reading} />
 
-          <SkillsTile />
-
           <AlsoTile />
+
+          <SkillsTile />
 
           <ContactTile />
         </main>

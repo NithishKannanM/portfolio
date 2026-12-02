@@ -26,10 +26,10 @@ export function PlateauTile() {
   return (
     <Tile wide className="flex-row flex-wrap items-center gap-5" aria-labelledby="plateau-title">
       <div className="flex flex-[1_1_220px] flex-col gap-1.5">
-        <h2 id="plateau-title" className="font-display text-[26px] font-bold leading-tight">
+        <h2 id="plateau-title" className="font-display text-2xl leading-tight font-bold">
           Plateau
         </h2>
-        <p className="text-sm leading-normal text-ember-muted">
+        <p className="text-base leading-normal">
           Team project; I built the 148-trace TRAIL eval and LangGraph example. Tap to
           compare.
         </p>
@@ -44,7 +44,7 @@ export function PlateauTile() {
               type="button"
               aria-pressed={mode === m}
               onClick={() => setMode(m)}
-              className="min-h-11 flex-1 cursor-pointer rounded-full border border-ember-fg text-[15px] text-ember-fg transition-colors hover:bg-ember-fg/10 aria-pressed:bg-ember-fg aria-pressed:text-ember-bg"
+              className="min-h-11 flex-1 cursor-pointer rounded-full border border-ember-fg text-base text-ember-fg transition-colors hover:bg-ember-fg/10 aria-pressed:bg-ember-fg aria-pressed:text-ember-bg"
             >
               {DATA[m].label}
             </button>

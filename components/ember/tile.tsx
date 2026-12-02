@@ -110,7 +110,12 @@ export function SourceLink({
 
 /**
  * Accent tile: a coloured block carrying one headline figure (`stat`) or one
- * short line (`title`), with a caption and optional source link.
+ * short line (`title`), with a caption, an optional source link, and an
+ * optional `fragment` — a piece of the project's real output, shown below.
+ *
+ * The label sits at the top and the rest at the bottom (justify-between), so
+ * when a taller neighbour stretches the row the space opens in the middle,
+ * where it reads as composition, rather than as a hole under the caption.
  */
 export function AccentTile({
   tone,
@@ -120,6 +125,8 @@ export function AccentTile({
   children,
   source,
   project,
+  fragment,
+  wide,
 }: {
   tone: Tone;
   label: string;
@@ -129,23 +136,28 @@ export function AccentTile({
   source?: string;
   /** Names the project in the source link's accessible name. */
   project?: string;
+  fragment?: ReactNode;
+  wide?: boolean;
 }) {
   return (
-    <Tile tone={tone}>
+    <Tile tone={tone} wide={wide} className="justify-between gap-6">
       <h2 className="text-[13px] font-medium">{label}</h2>
-      {stat ? (
-        <p className="font-display text-[56px] font-black leading-none tabular-nums">{stat}</p>
-      ) : null}
-      {title ? (
-        <p className="font-display text-2xl font-bold leading-[1.1]">{title}</p>
-      ) : null}
-      <p className="text-sm leading-normal">{children}</p>
-      {source ? <SourceLink href={source} project={project ?? label} onAccent /> : null}
+      <div className="flex flex-col gap-1.5">
+        {stat ? (
+          <p className="font-display text-[56px] font-black leading-none tabular-nums">{stat}</p>
+        ) : null}
+        {title ? (
+          <p className="font-display text-2xl font-bold leading-[1.1]">{title}</p>
+        ) : null}
+        <p className="text-base leading-normal">{children}</p>
+        {source ? <SourceLink href={source} project={project ?? label} onAccent /> : null}
+      </div>
+      {fragment}
     </Tile>
   );
 }
 
-/** Neutral tile: a muted label, an optional display line, and a caption. */
+/** Neutral tile: a muted label at the top; a display line and caption below. */
 export function NeutralTile({
   label,
   title,
@@ -158,10 +170,12 @@ export function NeutralTile({
   wide?: boolean;
 }) {
   return (
-    <Tile wide={wide}>
+    <Tile wide={wide} className="justify-between gap-6">
       <h2 className="text-[13px] font-medium text-ember-muted">{label}</h2>
-      {title ? <p className="font-display text-[22px] font-bold">{title}</p> : null}
-      <p className={cn("text-sm leading-normal", title && "text-ember-muted")}>{children}</p>
+      <div className="flex flex-col gap-1.5">
+        {title ? <p className="font-display text-2xl leading-tight font-bold">{title}</p> : null}
+        <p className="text-base leading-normal">{children}</p>
+      </div>
     </Tile>
   );
 }
