@@ -15,31 +15,27 @@ export function HeroTile() {
   return (
     <Tile
       aria-labelledby="hero-name"
-      className="justify-between gap-6 overflow-hidden p-6 col-span-full sm:min-h-[400px] sm:p-8 xl:min-h-[520px]"
+      className="isolate justify-between gap-6 overflow-hidden p-6 col-span-full sm:min-h-[400px] sm:p-8 xl:min-h-[520px]"
     >
-      {/* ASCII portrait, from xl up: it needs the room to the right of the
-          name, and below xl the name spans the tile, so the portrait would sit
-          on top of it. Rendered offline by scripts/ascii-portrait.py in the
-          Ember tones; the source photo is not in the repo. Decorative (the
-          name is the h1), so it is hidden from assistive tech. A CSS background
-          rather than an <img>: a hidden <img> still downloads, a background on
-          an undisplayed element doesn't, so phones never fetch it. */}
+      {/* ASCII portrait, rendered offline by scripts/ascii-portrait.py in the
+          Ember tones; the source photo is not in the repo.
+
+          From xl it stands whole to the right of the name. Below xl there is
+          no room beside the name, so it is pushed half out of the tile's
+          right edge (overflow-hidden crops it) and shows the left half of the
+          face. There it sits behind the text: -z-10 inside the tile's
+          isolated stacking context puts it above the tile's fill and under
+          everything else, and it is dimmed until lg, where the name and the
+          intro stop reaching that corner.
+
+          Decorative (the name is the h1), so it is hidden from assistive
+          tech, and a CSS background rather than an <img>. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute right-[3%] bottom-0 hidden aspect-[925/1079] h-[97%] bg-[url(/portrait-ascii.webp)] bg-contain bg-bottom bg-no-repeat xl:block"
+        className="pointer-events-none absolute right-0 bottom-0 -z-10 aspect-[925/1079] h-[88%] translate-x-1/2 bg-[url(/portrait-ascii.webp)] bg-contain bg-bottom bg-no-repeat opacity-55 sm:h-[95%] lg:opacity-100 xl:right-[3%] xl:h-[97%] xl:translate-x-0"
       />
 
-      {/* Spinning dashed badge. Purely decorative; parked under reduced motion.
-          The large size waits for `lg`: on a tablet the full-width name runs
-          into the top-right corner, and the large badge sat across "KANNAN M".
-          From `xl` the portrait takes that corner instead. */}
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -top-[46px] -right-[46px] size-[120px] rounded-full border-[12px] border-dashed border-ember-a1 opacity-90 motion-safe:animate-ember-spin lg:-top-[60px] lg:-right-[60px] lg:size-[260px] lg:border-[22px] xl:hidden"
-      />
-
-      {/* Padded on phones so it clears the badge. */}
-      <p className="pr-16 text-[13px] leading-normal text-ember-muted sm:pr-0">
+      <p className="text-[13px] leading-normal text-ember-muted">
         Chennai · SDE (Backend) Intern @ Mad Monkey AI
       </p>
 

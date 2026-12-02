@@ -106,13 +106,6 @@
   --color-ember-bad: #ff4d4d; /* cost bar: a distinct red */
 
   --radius-tile: 28px;
-
-  --animate-ember-spin: ember-spin 14s linear infinite;
-  @keyframes ember-spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
 }
 
 /* Inlined into the utilities, so they resolve wherever the next/font
