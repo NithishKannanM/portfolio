@@ -258,6 +258,13 @@ request time.
 - `lib/resume.ts` — experience, education, skills, certifications. Kept in sync
   with the résumé by hand; it's the source for both `/` and `/about`.
 - `lib/site.ts` — name, URL, email, social links, nav.
+- `public/portrait-ascii.webp` — the ASCII portrait in the homepage hero (from
+  1280px up). Regenerate it from a photo with
+  `python3 scripts/ascii-portrait.py <photo> public/portrait-ascii.webp --cols 110 --crop x0,y0,x1,y1`;
+  the photo itself stays out of the repo. A plain light studio background works
+  best, since the background is found by flood-filling from the edges. If the
+  output's size changes, update the `aspect-[…]` on the portrait in
+  `components/ember/hero-tile.tsx`.
 
 ---
 

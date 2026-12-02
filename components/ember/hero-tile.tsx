@@ -15,14 +15,27 @@ export function HeroTile() {
   return (
     <Tile
       aria-labelledby="hero-name"
-      className="justify-between gap-6 overflow-hidden p-6 sm:col-span-full sm:min-h-[400px] sm:p-8"
+      className="justify-between gap-6 overflow-hidden p-6 sm:col-span-full sm:min-h-[400px] sm:p-8 xl:min-h-[520px]"
     >
+      {/* ASCII portrait, from xl up: it needs the room to the right of the
+          name, and below xl the name spans the tile, so the portrait would sit
+          on top of it. Rendered offline by scripts/ascii-portrait.py in the
+          Ember tones; the source photo is not in the repo. Decorative (the
+          name is the h1), so it is hidden from assistive tech. A CSS background
+          rather than an <img>: a hidden <img> still downloads, a background on
+          an undisplayed element doesn't, so phones never fetch it. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-[3%] bottom-0 hidden aspect-[925/1079] h-[97%] bg-[url(/portrait-ascii.webp)] bg-contain bg-bottom bg-no-repeat xl:block"
+      />
+
       {/* Spinning dashed badge. Purely decorative; parked under reduced motion.
           The large size waits for `lg`: on a tablet the full-width name runs
-          into the top-right corner, and the large badge sat across "KANNAN M". */}
+          into the top-right corner, and the large badge sat across "KANNAN M".
+          From `xl` the portrait takes that corner instead. */}
       <span
         aria-hidden
-        className="pointer-events-none absolute -top-[46px] -right-[46px] size-[120px] rounded-full border-[12px] border-dashed border-ember-a1 opacity-90 motion-safe:animate-ember-spin lg:-top-[60px] lg:-right-[60px] lg:size-[260px] lg:border-[22px]"
+        className="pointer-events-none absolute -top-[46px] -right-[46px] size-[120px] rounded-full border-[12px] border-dashed border-ember-a1 opacity-90 motion-safe:animate-ember-spin lg:-top-[60px] lg:-right-[60px] lg:size-[260px] lg:border-[22px] xl:hidden"
       />
 
       {/* Padded on phones so it clears the badge. */}
