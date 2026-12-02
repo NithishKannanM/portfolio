@@ -6,7 +6,7 @@
  * Deliberate departures from the PDF, each for a stated reason:
  *   · Mad Monkey AI — kept general: no security mechanisms or internal
  *     feature names on the public site.
- *   · Viha Online — no client figures, which aren't ours to publish.
+ *   · Viha Online — only the figure the résumé itself publishes (35%).
  *   · GlucoSentry and "No standing arrears" — on the site but not on the
  *     one-page résumé, which has no room for them.
  */
@@ -27,11 +27,11 @@ export const experience = [
     role: "Freelance Web/Infra Consultant",
     org: "Viha Online",
     period: "Jun 2026 — Present",
-    // Describes the work, not the client's numbers. The store's checkout,
-    // search-position, and traffic figures, and the unapproved automation
-    // proposal, stay off the site unless the client approves publishing them.
+    // Matches the résumé: the 35% sessions figure is the one the résumé
+    // publishes. The earlier checkout-abandonment and search-position figures,
+    // and the unapproved automation proposal, stay off the site.
     points: [
-      "Built a diagnostic pipeline across the Google Search Console, Merchant Center, and Shopify Admin GraphQL APIs to cross-reference the store's checkout, traffic, and search-ranking data.",
+      "Built a Search Console, Merchant Center and Shopify GraphQL pipeline to diagnose search and checkout issues; store sessions rose 35%.",
       "Traced a store-wide drop in average order value to a single underperforming SKU using automated ShopifyQL queries.",
     ],
   },
