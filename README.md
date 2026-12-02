@@ -244,6 +244,9 @@ request time.
 - `lib/resume.ts` — experience, education, skills, certifications. Kept in sync
   with the résumé by hand; it's the source for both `/` and `/about`.
 - `lib/site.ts` — name, URL, email, social links, nav.
+- `app/icon.png`, `app/favicon.ico`, `app/apple-icon.png` — the brand mark, an
+  ink "N" in Unbounded Black on a burnt-orange rounded tile. Regenerate all
+  three with `python3 scripts/brand-icons.py` (needs Pillow).
 - `public/portrait-ascii.webp` — the ASCII portrait in the homepage hero (from
   1280px up). Regenerate it from a photo with
   `python3 scripts/ascii-portrait.py <photo> public/portrait-ascii.webp --cols 110 --crop x0,y0,x1,y1 --og app/api/og/portrait.jpg`
