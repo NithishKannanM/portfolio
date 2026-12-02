@@ -136,6 +136,15 @@ full avg10=11.902 avg60=6.31  avg300=2.07  total=1904772`}</code>
             practice: it reads <code>/proc/pressure/memory</code> and throttles its own
             prewarming as stalls rise, so prediction backs off rather than loading apps into memory the system
             doesn&rsquo;t have.{" "}
+            {instrument.post ? (
+              <>
+                How it does that, and what it bought, is in{" "}
+                <Link href={`/blog/${instrument.post}`}>
+                  Prewarming that knows when to back off
+                </Link>
+                .{" "}
+              </>
+            ) : null}
             The three workloads here are constructed to isolate one behaviour each. They are
             illustrations of a mechanism, not benchmark results.
           </p>

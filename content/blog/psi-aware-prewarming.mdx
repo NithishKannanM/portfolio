@@ -1,0 +1,206 @@
+---
+title: "Prewarming that knows when to back off: PSI in Ring Zero"
+description: >-
+  A predictor that preloads apps can make memory pressure worse, not better.
+  Ring Zero reads Linux pressure-stall information and backs off as stalls
+  rise. Here is how, what it bought in simulation, and what those numbers do
+  and don't show.
+date: "2026-12-02"
+draft: false
+# `simulated`: the figures are the Ring Zero repo's reported simulation runs,
+# and the simulation's PSI, latency, and faults are modelled, not read from a
+# kernel. See BENCHMARKS.md for what would make this `measured`.
+evidence: simulated
+tags:
+  - Systems
+  - Linux
+  - Memory
+---
+
+[Ring Zero](/work/ring-zero) preloads the apps you are likely to open next, so
+they launch warm instead of cold. We co-built it in April–May 2026: a SASRec
+transformer predicts the next launch, and an orchestrator decides what to keep
+in memory under a fixed budget.
+
+Prediction is the half that gets attention. This post is about the other half
+— knowing when *not* to act on a prediction.
+
+<Note label="A correction">
+  An earlier version of this post described Ring Zero as a PPO-trained
+  reinforcement-learning policy compared against Android's App Standby
+  Buckets. That is not what we built: there is no learned policy, and the
+  baseline is LRU. This version is written from the code.
+</Note>
+
+## Prewarming has a cost
+
+Loading an app before the user taps it isn't free. It takes memory, it
+faults pages in, and while that happens other work stalls. On a machine with
+room to spare, that cost is invisible. Near the memory ceiling, it is exactly
+what pushes the system over.
+
+So a predictor that is confident and wrong — or confident and right, but on a
+machine with no room — makes things worse. The more it prewarms, the more
+pressure it creates, and pressure is what slows every launch down. The failure
+mode of predictive prewarming is amplifying the problem it exists to solve.
+
+## The loop
+
+Every launch event runs three steps.
+
+**Predict.** SASRec reads the recent app sequence, the hour, and the day of the
+week, and returns its five most likely next apps. On the LSApp dataset it
+reaches 93.57% Hit@3.
+
+**Score.** Each candidate is scored as
+
+$$
+\text{score} = \frac{P(\text{app}) \times \text{launch\_cost}}{\text{memory\_footprint}}
+$$
+
+— worth keeping in proportion to how likely it is, how slow it is to start
+cold, and how little memory it takes. Apps already in memory are scored too,
+at a floor probability, so they compete for space on the same terms.
+
+**Act.** Apps are taken in score order until the budget is full. Everything
+that made the cut is kept or prewarmed; everything in memory that didn't is
+evicted.
+
+That loop, without anything else, is the *Prediction + Cost* policy in the
+results below. It has no idea whether the system is suffering.
+
+## Why the back-off reads PSI
+
+The obvious throttle signal is free memory. It is also the wrong one. Linux
+deliberately keeps almost all memory in use — page cache, buffers, reclaimable
+slab — so a healthy system and a thrashing one can show the same free-byte
+count. Free memory describes the state of the system; it doesn't say whether
+anything is suffering. There is [an instrument in the
+lab](/lab/psi-vs-free-bytes) that lets you look for a free-bytes threshold that
+works across three workloads. There isn't one.
+
+**Pressure-stall information** measures the suffering directly: the share of
+time tasks spent stalled waiting on memory.
+
+```bash title="cat /proc/pressure/memory"
+some avg10=0.42 avg60=0.31 avg300=0.18 total=8421337
+full avg10=0.00 avg60=0.02 avg300=0.01 total=1204551
+```
+
+`some` is the share of time at least one task was stalled; `full`, the share
+when every runnable task was. Ring Zero reads `some avg10` — the early-warning
+line, over the shortest window, so the orchestrator reacts while the system
+still feels fine.
+
+## What it does with the signal
+
+Three thresholds, and two knobs that tighten together:
+
+| `some avg10` | Candidates acted on | Effective budget |
+|---|---|---|
+| ≤ 10 | top 3 | ×1.0 |
+| 10–20 | top 2 | ×0.8 |
+| 20–30 | top 1 | ×0.6 |
+| > 30 | top 1 | ×0.4 |
+
+In the code it is as plain as it looks:
+
+```python title="orchestrator/policy_manager.py (abridged)"
+if current_psi > PSI_MEDIUM:      # 20
+    predictions = predictions[:1]
+elif current_psi > PSI_LOW:       # 10
+    predictions = predictions[:2]
+else:
+    predictions = predictions[:3]
+
+if current_psi > PSI_HIGH:        # 30
+    effective_budget *= 0.4
+elif current_psi > PSI_MEDIUM:
+    effective_budget *= 0.6
+elif current_psi > PSI_LOW:
+    effective_budget *= 0.8
+```
+
+The two knobs do different jobs. Trimming the candidate list stops *new*
+prewarms. Shrinking the budget goes further: apps already warm no longer fit,
+so the orchestrator evicts them and hands that memory back. Under real
+pressure, the right move is not only to stop adding load but to shed some.
+
+Both are coarse and monotone on purpose. More pressure can only ever mean less
+prewarming. There is no regime where the throttle makes the system more
+aggressive, and no tuned curve to drift out of calibration.
+
+<Note label="One knob that does nothing">
+  The scorer also multiplies every score by 0.9 once pressure passes 20. It
+  reads like a third brake, but it scales every app by the same factor, so the
+  ranking — the only thing the budget fit looks at — never changes. In this
+  version, all of the back-off comes from the two knobs above.
+</Note>
+
+## What it bought in simulation
+
+The repo's benchmark replays 1,000 LSApp launch events per run across four
+memory budgets. Three policies: LRU (evict the least recently used, no
+prediction), Prediction + Cost (the loop above), and full Ring Zero (the loop
+plus the PSI back-off).
+
+| Budget | Policy | Warm rate | Avg latency | Page faults | Prewarms |
+|---|---|---|---|---|---|
+| 400 MB | LRU | 86.0% | 216.6 ms | 577K | — |
+| 400 MB | Prediction + Cost | 90.0% | 192.2 ms | 847K | 14 |
+| 400 MB | **Ring Zero** | **90.0%** | **192.2 ms** | **720K** | **7** |
+| 300 MB | LRU | 80.0% | 263.0 ms | 768K | — |
+| 300 MB | Prediction + Cost | 84.0% | 241.1 ms | 1,143K | 17 |
+| 300 MB | **Ring Zero** | **83.0%** | **242.6 ms** | **1,143K** | **16** |
+| 200 MB | LRU | 50.0% | 557.2 ms | 2,425K | — |
+| 200 MB | Prediction + Cost | 61.0% | 468.9 ms | 3,278K | 44 |
+| 200 MB | **Ring Zero** | **60.0%** | **470.4 ms** | **3,226K** | **37** |
+
+Prediction beats LRU at every budget. The PSI back-off is the more
+interesting comparison, and it is not a clean win:
+
+- **At 400 MB it is free.** The same warm rate and latency as unthrottled
+  prediction, with half the prewarms (7 vs 14) and 15% fewer page faults.
+  Half the prewarming was buying nothing.
+- **At 300 and 200 MB it costs a point.** Warm rate drops by 1 point, and
+  latency moves by a millisecond or two. At 200 MB it still prewarms less (37
+  vs 44) and faults slightly less. At 300 MB the faults are identical.
+
+That is the trade it is designed to make: give up a little warmth to stop
+feeding pressure. Whether one point of warm rate is worth it depends on what
+pressure costs on the real machine — which is the thing this simulation can't
+tell you.
+
+## What these numbers are, and aren't
+
+They come from the simulation backend, and the simulation is a model:
+
+- **PSI is synthetic.** The simulator accumulates "stall" time — 30% of an
+  app's launch time per prewarm, 50% per cold launch — and scales it into a
+  pressure value. It is a stand-in that rises with exactly the activity the
+  back-off is meant to suppress, not a reading from the kernel.
+- **Latency and faults are modelled.** A warm launch costs 10% of a cold one.
+  Page faults are counted as an app's footprint in 4 KB pages.
+- **App costs are generated.** Each app's memory and launch time are drawn at
+  random within a range for its category.
+
+So the table shows that the policy does what it was built to do, in a world
+where prewarming creates pressure. It is not a measurement of a phone, or of
+Linux under load. Ring Zero has a real backend for that — per-app cgroup v2
+groups with `memory.max` and `memory.high`, an allocator that actually holds
+the memory, and `/proc/pressure/memory` read live — but the results above
+don't come from it.
+
+## What transfers
+
+**Throttle on harm, not on state.** Whatever your system's version of PSI is —
+stall time, queue wait, retry rate — prefer it to the capacity counter that's
+easier to read.
+
+**Let pressure shed load, not just stop adding it.** Capping new work is half
+a back-off. Shrinking the budget, so existing work gets released, is the other
+half.
+
+**Check that each knob changes a decision.** A penalty that scales everything
+equally reads like a safeguard and does nothing. The way to catch it is to ask
+what the knob changes downstream, not what it does to the number it touches.

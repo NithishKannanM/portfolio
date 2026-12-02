@@ -90,7 +90,7 @@ description: One or two sentences. Used for cards, meta description, and RSS.
 date: "2026-08-04"     # quote it — bare dates parse as numbers in YAML
 tags: [Retrieval, RAG]
 draft: true            # visible in dev, hidden in production
-evidence: reasoned     # measured | reasoned | superseded
+evidence: reasoned     # measured | simulated | reasoned | superseded
 supersededBy: slug     # required when evidence: superseded
 ---
 ```
@@ -101,7 +101,8 @@ sitemap, and RSS. Flip `draft: false` to publish.
 **`evidence`** renders as a pill in the post header and on the blog index, and
 defaults to `reasoned` — the weaker claim, so a post has to opt in to saying it
 measured something. Use `measured` only when the post actually reproduces the
-figures. What the three current posts still owe, and what to run to close it,
+figures, and `simulated` when it shows figures from a modelled run rather than
+a real system. What the three current posts still owe, and what to run to close it,
 is in `BENCHMARKS.md`.
 
 Available in MDX beyond standard markdown: `<Note>`, `<Figure>`, `<Compare>` /

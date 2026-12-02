@@ -30,8 +30,7 @@ export const instruments: Instrument[] = [
     summary:
       "Almost every memory alert in production is a threshold on free bytes, and it keeps missing the outages. Drag the threshold across three workloads and find the value that handles all of them — there isn't one, and the reason is that free bytes measures the wrong kind of quantity.",
     answers: "Answers: why your free-memory alert never fires in time",
-    // No `post`: it came out of the Ring Zero PPO post, which is unpublished
-    // until it is rewritten. The page links the Ring Zero project instead.
+    post: "psi-aware-prewarming",
   },
 ];
 

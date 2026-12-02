@@ -22,6 +22,12 @@ const COPY: Record<Evidence, { label: string; detail: string; title: string }> =
     title:
       "The load-bearing claims in this post are backed by benchmark figures reproduced in it.",
   },
+  simulated: {
+    label: "Simulated",
+    detail: "figures from a modelled run — not measured on a real system",
+    title:
+      "The figures in this post come from a simulation whose costs are modelled, not measured. They show how the system behaves under that model, not on real hardware.",
+  },
   reasoned: {
     label: "Reasoned",
     detail: "argued from building it — no benchmark shown",
@@ -59,6 +65,7 @@ export function EvidenceBadge({
           // Solid hairline reads as settled, dashed as provisional. The
           // distinction has to survive being the only difference between them.
           evidence === "measured" && "border border-line-hi text-fg",
+          evidence === "simulated" && "border border-dashed border-line-hi text-dim",
           evidence === "reasoned" && "border border-dashed border-line-hi text-muted",
           evidence === "superseded" && "border border-line text-muted",
         )}

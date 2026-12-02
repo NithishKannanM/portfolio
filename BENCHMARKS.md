@@ -1,10 +1,10 @@
 # Numbers the posts still owe
 
-Two published posts argue from experience and show no figures — a third, the
-Ring Zero post, is unpublished pending a rewrite (§2). Each is
-marked `evidence: reasoned` in its frontmatter, which renders as a pill on the
-post and on the blog index — so the gap is stated on the site rather than
-hidden. This file is the list of runs that closes it.
+Two published posts show no figures and are marked `evidence: reasoned`; the
+Ring Zero post shows the repo's simulation runs and is marked
+`evidence: simulated` (§2). The label renders as a pill on the post and on the
+blog index, so the gap is stated on the site rather than hidden. This file is
+the list of runs that closes it.
 
 **The rule:** these numbers come from your own benchmark runs. Nothing here
 gets estimated, interpolated, or filled in with a plausible-looking figure. A
@@ -62,28 +62,23 @@ likely to notice the hole.
 - [ ] Query count and corpus size in the caption, so the numbers can be read
       for what they are.
 
-## 2. Ring Zero — unpublished, needs a rewrite rather than numbers
+## 2. Ring Zero — from simulation to a real kernel
 
-`content/blog/ppo-over-cgroup-v2-memory-tiers.mdx` · now `draft: true`
+`content/blog/psi-aware-prewarming.mdx`
 
-This section used to ask for PPO reward weights, episode counts, and a PSI
-penalty ablation. Those can't be produced: the Ring Zero repo has no RL policy.
-It is a SASRec predictor, a cost score, and PSI-aware throttling, and its
-baseline is LRU, not Android App Standby Buckets. The post's RL sections
-describe a system that wasn't built, so it was pulled back to a draft
-(`next.config.ts` redirects the old URL to `/work/ring-zero` meanwhile).
+Rewritten from the code (the earlier PPO post described a policy the repo
+doesn't contain; its old URL redirects here). It cites the repo README's
+benchmark sweep, and says plainly that those runs are simulated: PSI is a
+synthetic stall counter, warm latency is modelled as 10% of cold, and app
+costs are randomly generated per category. What would make it `measured`:
 
-The PSI argument doesn't need RL to stand, and the evidence for it already
-exists in the repo:
-
-- [ ] **Rewrite around the real mechanism** — PSI-aware throttling of
-      prewarming (Top-K 5 → 2 → 1, budget ×0.8 → ×0.6 → ×0.4).
-- [ ] **Cite the existing ablation** (`benchmarking/ablation_runner.py`): at
-      400 MB, Full Ring Zero matches Prediction + Cost on warm rate (90%) with
-      7 prewarms vs 14 and 720K page faults vs 847K. That is the
-      "PSI earns its place" result `/lab/psi-vs-free-bytes` gestures at.
-- [ ] Re-run it and put the script + commit in a `<Results source=…>` block,
-      then flip `draft: false` and remove the redirect.
+- [ ] **Run the Linux backend** (`sudo python benchmark_linux.py --limit 1000`)
+      so PSI is read from `/proc/pressure/memory` and faults from
+      `memory.stat`. Same three policies, same budgets.
+- [ ] **Re-run the simulation sweep** and commit the script + results, so the
+      cited table has a `<Results source=…>` behind it rather than a README.
+- [ ] Optional: drop the uniform ×0.9 score modifier, or make it rank-changing
+      — the post points out it never alters a decision.
 
 ## 3. Plateau
 

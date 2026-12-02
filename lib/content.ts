@@ -66,9 +66,12 @@ const postSchema = z
      * post has to opt in to claiming it measured something, never the other
      * way round. `reasoned` is not a lesser post — an argument from having
      * built the thing is worth reading — but a post that argues from numbers
-     * should say so and then show them.
+     * should say so and then show them. `simulated` sits between: the post
+     * shows figures, but from a modelled run rather than a real system.
      */
-    evidence: z.enum(["measured", "reasoned", "superseded"]).default("reasoned"),
+    evidence: z
+      .enum(["measured", "simulated", "reasoned", "superseded"])
+      .default("reasoned"),
     /** Slug of the post that replaces this one. Required when superseded. */
     supersededBy: z.string().optional(),
   })

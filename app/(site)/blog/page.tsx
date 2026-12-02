@@ -7,7 +7,7 @@ import { getPosts, getTags } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Writing",
   description:
-    "Technical writing on retrieval fusion and on detecting when an AI agent has stopped making progress.",
+    "Technical writing on retrieval fusion, memory-pressure-aware prewarming, and detecting when an AI agent has stopped making progress.",
   alternates: { canonical: "/blog" },
 };
 
