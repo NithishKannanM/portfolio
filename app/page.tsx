@@ -88,7 +88,8 @@ export default function HomePage() {
           </AccentTile>
 
           <NeutralTile label="Now playing" title="FastAPI · PostgreSQL · Docker · AWS">
-            Sign-in and profile backend at Mad Monkey AI, since Oct 2026.
+            The full backend at Mad Monkey AI — APIs, database, and AWS — since Oct
+            2026.
           </NeutralTile>
 
           <PlateauTile />
