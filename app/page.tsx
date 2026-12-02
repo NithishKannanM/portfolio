@@ -100,7 +100,24 @@ export default function HomePage() {
             from 61.8 s with 3 chunks instead of 8. Recall fell 0.47 → 0.40.
           </AccentTile>
 
-          <NeutralTile label="Now playing" title="Database · APIs · AWS · Firebase">
+          <NeutralTile
+            label="Now playing"
+            title="Database · APIs · AWS · Firebase"
+            media={
+              // The company's app icon, cropped from its brand image. Decorative:
+              // the caption below names the company, so the alt is empty.
+              // eslint-disable-next-line @next/next/no-img-element -- 5 KB, fixed size
+              <img
+                src="/madmonkey.webp"
+                alt=""
+                width={96}
+                height={96}
+                loading="lazy"
+                decoding="async"
+                className="size-24"
+              />
+            }
+          >
             SDE (Backend) Intern at Mad Monkey AI, since Oct 2026.
           </NeutralTile>
 

@@ -163,21 +163,26 @@ export function AccentTile({
   );
 }
 
-/** Neutral tile: a muted label at the top; a display line and caption below. */
+/** Neutral tile: a muted label at the top; a display line and caption below.
+ *  An optional `media` (a logo, say) sits between them, in the space
+ *  justify-between would otherwise leave empty. */
 export function NeutralTile({
   label,
   title,
   children,
+  media,
   wide,
 }: {
   label: string;
   title?: string;
   children: ReactNode;
+  media?: ReactNode;
   wide?: boolean;
 }) {
   return (
     <Tile wide={wide} className="justify-between gap-6">
       <h2 className="text-[13px] font-medium text-ember-muted">{label}</h2>
+      {media}
       <div className="flex flex-col gap-1.5">
         {title ? <p className="font-display text-2xl leading-tight font-bold">{title}</p> : null}
         <p className="text-base leading-normal">{children}</p>
