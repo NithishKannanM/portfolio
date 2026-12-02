@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* The archived previous site lives under _archive/ and isn't part of the
+   build — don't generate utilities for its class names. */
+@source not "../_archive";
+
 /* ============================================================
    INSTRUMENT PANEL — design tokens
    Dark, data-dense, hairline-ruled. Panels get 1px borders,
@@ -41,6 +45,71 @@
   --dur-fast: 160ms;
   --dur-base: 280ms;
   --dur-slow: 520ms;
+}
+
+/* ============================================================
+   EMBER — homepage tokens
+   Used by app/page.tsx and components/ember/. Values are the
+   handoff's :root block verbatim; names carry an `ember-` prefix so
+   they can't collide with the instrument tokens above (which still
+   style every other page). Mapping, handoff → here → utility:
+
+     --bg     → --color-ember-bg     → bg-ember-bg
+     --tile   → --color-ember-tile   → bg-ember-tile
+     --line   → --color-ember-line   → border-ember-line
+     --fg     → --color-ember-fg     → text-ember-fg
+     --muted  → --color-ember-muted  → text-ember-muted
+     --a1/2/3 → --color-ember-a1/2/3 → bg-ember-a1 …
+     --ink    → --color-ember-ink    → text-ember-ink
+     --link   → --color-ember-link   → text-ember-link
+     --good   → --color-ember-good   → bg-ember-good
+     --bad    → --color-ember-bad    → bg-ember-bad
+     --radius → --radius-tile        → rounded-tile
+     --font-display / --font-body    → font-display / font-body
+     --chrome → the text-chrome utility below
+
+   Contrast, measured (WCAG 2.x): every text pair clears AA 4.5:1 —
+   fg/bg 16.6, fg/tile 15.5, muted/tile 8.7, link/tile 10.3,
+   a1/tile 6.4, ink/a1 6.9, ink/a2 12.1, ink/a3 15.7, bad/tile 5.5.
+   The a2 focus ring fails on accent tiles (1.0–1.8), so inside a
+   [data-tone] tile the ring switches to ink (12.1+). The chrome
+   gradient's darkest stop (#5a3a22) is 1.8 on tile: it is a thin band
+   across very large type, kept as designed.
+
+   `static` so the variables are always emitted — the scoped rules
+   further down read them with var() rather than through utilities.
+   ============================================================ */
+
+@theme static {
+  --color-ember-bg: #0f0c0a;
+  --color-ember-tile: #1a1512;
+  --color-ember-line: #362b22;
+  --color-ember-fg: #f4ece0;
+  --color-ember-muted: #bfb2a2;
+  --color-ember-a1: #ff6b2c; /* burnt orange: primary accent */
+  --color-ember-a2: #ffc24b; /* amber */
+  --color-ember-a3: #f1e6d2; /* cream */
+  --color-ember-ink: #140b05; /* text on accent tiles */
+  --color-ember-link: #ffb36b;
+  --color-ember-good: #ffc24b; /* positive bar */
+  --color-ember-bad: #ff4d4d; /* cost bar: a distinct red */
+
+  --radius-tile: 28px;
+
+  --animate-ember-spin: ember-spin 14s linear infinite;
+  @keyframes ember-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+/* The font variables are set by next/font on the homepage wrapper, not
+   on :root, so these must be inlined into the utilities rather than
+   resolved at :root where they don't exist. */
+@theme inline {
+  --font-display: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* ============================================================
@@ -127,47 +196,47 @@ body {
 }
 
 /* ------------------------------------------------------------------
-   HERO ENTRANCE — CSS, not JS.
-   The hero copy is the page's LCP element. Hiding it at opacity 0 and
-   revealing it from an anime.js timeline gated LCP on script download
-   plus hydration (measured: 4.3s on throttled mobile). As CSS keyframes
-   it animates from the first paint instead.
-
-   `backwards` fill supplies the from-state during the delay, and the
-   resting state is fully visible — so if animations never run, the text
-   is simply there. The reduced-motion block at the end of this file
-   collapses these to ~0ms.
+   EMBER — scoped base and utilities
    ------------------------------------------------------------------ */
 
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+/* Copper chrome, clipped to the glyphs. Used on the name and "Say hi".
+   Under forced colours the background is dropped and the text keeps a
+   system colour, so it never vanishes. */
+@utility text-chrome {
+  background-image: linear-gradient(
+    180deg,
+    #fff6e8 0%,
+    #f0c79a 38%,
+    #5a3a22 52%,
+    #ffe2bf 70%,
+    #c08a5a 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-@keyframes hero-wipe {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
+/* Paint the canvas behind the homepage too, so overscroll doesn't flash
+   the instrument-panel black. */
+html:has([data-theme="ember"]),
+html:has([data-theme="ember"]) body {
+  background: var(--color-ember-bg);
 }
 
-[data-hero-rise] {
-  animation: hero-rise 620ms var(--ease-out-expo) backwards;
-  animation-delay: var(--delay, 0ms);
+[data-theme="ember"] ::selection {
+  background: var(--color-ember-a1);
+  color: var(--color-ember-ink);
 }
 
-[data-hero-wipe] {
-  animation: hero-wipe 700ms var(--ease-out-expo) backwards;
-  animation-delay: var(--delay, 0ms);
-  transform-origin: left;
+[data-theme="ember"] :focus-visible {
+  outline: 3px solid var(--color-ember-a2);
+  outline-offset: 3px;
+}
+
+/* Amber on an amber, orange, or cream tile is invisible — measured
+   1.0–1.8:1. Ink on all three is 6.9:1 or better. */
+[data-theme="ember"] [data-tone] :focus-visible {
+  outline-color: var(--color-ember-ink);
 }
 
 /* Corner crop-marks — the detail that makes a box read as an instrument

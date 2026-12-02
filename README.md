@@ -140,30 +140,65 @@ data changes, recompute the crossovers before trusting the copy.
 
 ## Design system
 
-Tokens live in `app/globals.css` under `@theme`. The look is "instrument
-panel": hairline borders, never shadows; mono for labels and figures; tabular
-numerals everywhere numeric; amber (`--color-signal`) used sparingly for live
-state and key figures.
+The site currently runs two looks, split by route group:
+
+| Where | Look | Layout | Tokens |
+|---|---|---|---|
+| `/` (`app/page.tsx`) | **Ember** bento | its own nav, no footer | `ember-*` in `app/globals.css` |
+| everything else (`app/(site)/…`) | **Instrument panel** | `app/(site)/layout.tsx` — `components/nav.tsx` + footer | the original `@theme` block |
+
+`app/(site)` is a route group: it adds no URL segment, it only lets the inner
+pages share a nav and footer the homepage doesn't use. `app/not-found.tsx`
+sits outside both and brings its own nav and footer.
+
+### Ember (homepage)
+
+Built from the approved `nithishkannanm-ember.html` handoff. Tiles live in
+`components/ember/`:
+
+- `tile.tsx` — `Tile` (the base), `AccentTile` (tones `a1`/`a2`/`a3`),
+  `NeutralTile`, and `TileLink` / `SourceLink`, which keep every link at a
+  44px minimum tap height.
+- `hero-tile.tsx`, `plateau-tile.tsx` (the only client component — the
+  baseline/Plateau toggle, `aria-pressed`, a polite live region),
+  `reading-tile.tsx`, `contact-tile.tsx`, `ember-nav.tsx`, `grain.tsx`.
+- `fonts.ts` — Unbounded (display) and Inter (body) through `next/font`:
+  self-hosted, `display: swap`, metric-matched fallbacks, preloaded on the
+  homepage only.
+
+Tokens keep the handoff's names with an `ember-` prefix (`--bg` →
+`--color-ember-bg` → `bg-ember-bg`, and so on); the full mapping and the
+measured contrast ratios are in the comment above the block in
+`app/globals.css`. Two rules there are worth knowing: inside an accent tile
+the focus ring switches from amber to ink (amber on amber is invisible), and
+the chrome name/"Say hi" gradient is the `text-chrome` utility.
+
+`wide` tiles span two columns from 640px up and collapse to one below it —
+a span-2 child in a single-column grid would scroll phones sideways. The
+spinning badge and the 4px hover lift are both `motion-safe` only.
+
+Every figure on the homepage is taken verbatim from the handoff's fact table
+and the résumé. Don't re-word or round them without checking the source repos.
+
+### Instrument panel (inner pages)
+
+Tokens live in `app/globals.css` under the first `@theme`. Hairline borders,
+never shadows; mono for labels and figures; tabular numerals everywhere
+numeric; amber (`--color-signal`) used sparingly for live state and key
+figures.
 
 Motion is centralised in `lib/motion.ts` — nothing should hand-tune an easing.
 Motion (motion.dev) handles the mobile nav; scroll reveals run through
-`lib/use-reveal.ts`; anime.js handles two imperative set-pieces where a shared
-timeline genuinely beats declarative variants: the metric readouts and the hero
-trace's entrance.
-
-The hero trace (`components/hero-trace.tsx`) is the one live element on the
-site. After its entrance draw it hands off to a scroll-driven loop: the
-visitor's scrolling is the load, excursions spike and scroll leftward, and when
-the input stops the trace decays onto the dashed baseline, dims to a resting
-opacity, and cancels its own rAF. It idles at zero cost and stays parked while
-off-screen. Under `prefers-reduced-motion` the loop never starts and the seeded
-silhouette stays put.
+`lib/use-reveal.ts`; anime.js drives the metric readouts.
 
 Reduced motion is honoured at three levels: `useReducedMotion` gates every
 Motion animation, anime timelines call `.complete()` to land on their final
 frame instantly, and a CSS backstop in `globals.css` catches everything else.
 A `<noscript>` override in the root layout makes animated content render in
 its final state when JS is unavailable.
+
+The previous homepage — including the scroll-driven hero trace — is preserved
+in `_archive/instrument-panel/`.
 
 ---
 
@@ -214,8 +249,12 @@ request time.
 
 ---
 
-## Previous site
+## Previous sites
 
-The original Vite + React single-page site is preserved at
-`_archive/vite-portfolio/`. It has no dependencies installed and is not part of
-the build. Delete it once you're happy with this one.
+Both are kept for reference and excluded from the build (`tsconfig.json`,
+ESLint, and Tailwind's source scan all skip `_archive/`):
+
+- `_archive/instrument-panel/` — this Next.js site as it was before the Ember
+  homepage (commit `20fe6ba`), including the previous résumé PDF. See
+  `ARCHIVE.md` there.
+- `_archive/vite-portfolio/` — the original Vite + React single-page site.

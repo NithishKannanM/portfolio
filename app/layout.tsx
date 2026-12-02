@@ -2,9 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 
-import { Footer } from "@/components/footer";
 import { MotionProvider } from "@/components/motion-provider";
-import { Nav } from "@/components/nav";
 import { site } from "@/lib/site";
 
 import "./globals.css";
@@ -75,13 +73,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
 
-        <MotionProvider>
-          <Nav />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-        </MotionProvider>
+        {/* Nav, <main id="main"> and footer come from the layout below this:
+            app/(site)/layout.tsx for inner pages, app/page.tsx renders its own. */}
+        <MotionProvider>{children}</MotionProvider>
 
         <script
           type="application/ld+json"
