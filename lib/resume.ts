@@ -64,7 +64,7 @@ export const education = {
 export const skillGroups = [
   {
     label: "Languages",
-    items: ["Python", "SQL", "Java", "C", "C++", "JavaScript"],
+    items: ["Python", "SQL", "Java", "C", "C++"],
   },
   {
     label: "Backend & Databases",
@@ -76,7 +76,7 @@ export const skillGroups = [
       "Alembic",
       "SQLite",
       "Supabase",
-      "JWT and OTP authentication",
+      "Authentication",
     ],
   },
   {
@@ -96,10 +96,6 @@ export const skillGroups = [
   {
     label: "Cloud & Tools",
     items: ["AWS (ECS, RDS)", "Docker", "Linux", "Git/GitHub", "Firebase", "Vercel"],
-  },
-  {
-    label: "Frontend",
-    items: ["React", "HTML", "CSS"],
   },
 ] as const;
 
