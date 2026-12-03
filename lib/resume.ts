@@ -1,12 +1,12 @@
 /**
- * Structured résumé data, taken from public/Nithish_Kannan_M_Resume.pdf (the
- * one-page revision) — nothing inferred or embellished. Update this file when
- * the résumé changes. Drives the About page.
+ * Structured résumé data, taken from public/Nithish_Kannan_M_Resume.pdf
+ * (Nithish's final revision, Resume-7, Dec 2026); nothing inferred or
+ * embellished. Update this file when the résumé changes. Drives the About
+ * page and the homepage skills tile.
  *
  * Deliberate departures from the PDF, each for a stated reason:
- *   · Mad Monkey AI: titled "SDE (Backend) Intern", and described as
- *     Nithish describes it (database, APIs, AWS, Firebase), kept general: no
- *     security mechanisms or internal feature names on the public site.
+ *   · Mad Monkey AI: kept general here (database, APIs, AWS); the full
+ *     account, in Nithish's words, is /now.
  *   · Viha Online — only the figure the résumé itself publishes (35%).
  *   · GlucoSentry and "No standing arrears" — on the site but not on the
  *     one-page résumé, which has no room for them.
@@ -19,14 +19,14 @@ export const experience = [
     period: "Oct 2026 – Present",
     // Kept short here; the full account, in Nithish's words, is /now.
     points: [
-      "Work on the database, APIs, AWS, and Firebase.",
+      "Work on the database, APIs and AWS.",
       "Containerised the backend with Docker and tested a staging environment on AWS (ECS, RDS).",
     ],
   },
   {
     role: "Freelance Web/Infra Consultant",
     org: "Viha Online",
-    period: "Jun 2026 – Present",
+    period: "Jun 2026 – Nov 2026",
     // Matches the résumé: the 35% sessions figure is the one the résumé
     // publishes. The earlier checkout-abandonment and search-position figures,
     // and the unapproved automation proposal, stay off the site.
@@ -40,15 +40,16 @@ export const experience = [
     org: "AWS Cloud Club, VIT Chennai",
     period: "Feb 2026 – Present",
     points: [
-      "Develop ML and cloud-integrated engineering projects on AWS infrastructure within the AWS Student Builder community.",
+      "Core team member working on production AI infrastructure on AWS.",
+      "Built Nimbus, a scheduler that places jobs by live CPU and memory telemetry, deployed to AWS with Terraform (EC2, SQS, DynamoDB, S3); 68% lower median makespan than FIFO under CPU pressure in local tests.",
     ],
   },
   {
     role: "Deep Learning Engineer",
     org: "AI Club, VIT Chennai",
-    period: "Jan 2026 – Present",
+    period: "Jan 2026 – Nov 2026",
     points: [
-      "Built and reviewed deep learning prototypes on the core AI team; ran an AI-coding workshop on Cursor.",
+      "Ran an AI-coding workshop on Cursor; reviewed deep learning prototypes on the core AI team.",
     ],
   },
 ] as const;
@@ -62,22 +63,10 @@ export const education = {
 } as const;
 
 export const skillGroups = [
+  { label: "Languages", items: ["Python", "Java", "C", "C++", "SQL"] },
   {
-    label: "Languages",
-    items: ["Python", "SQL", "Java", "C", "C++"],
-  },
-  {
-    label: "Backend & Databases",
-    items: [
-      "FastAPI",
-      "REST and GraphQL APIs",
-      "PostgreSQL",
-      "pgvector",
-      "Alembic",
-      "SQLite",
-      "Supabase",
-      "Authentication",
-    ],
+    label: "Backend",
+    items: ["FastAPI", "REST", "GraphQL", "PostgreSQL", "SQLAlchemy", "Alembic", "SQLite", "pytest"],
   },
   {
     label: "AI / ML",
@@ -87,15 +76,21 @@ export const skillGroups = [
       "LangChain",
       "LangGraph",
       "RAG",
-      "Embeddings (BGE-M3)",
-      "Vector search (FAISS)",
-      "BM25",
-      "LLM integration (Ollama, Anthropic, Gemini)",
+      "Ollama",
+      "Anthropic and Gemini APIs",
     ],
   },
+  { label: "Retrieval", items: ["BGE-M3", "FAISS", "BM25", "pgvector"] },
   {
-    label: "Cloud & Tools",
-    items: ["AWS (ECS, RDS)", "Docker", "Linux", "Git/GitHub", "Firebase", "Vercel"],
+    label: "Infrastructure",
+    items: [
+      "AWS (ECS, RDS, EC2, SQS, DynamoDB, S3)",
+      "Terraform",
+      "Docker",
+      "GitHub Actions",
+      "Linux",
+      "Git",
+    ],
   },
 ] as const;
 

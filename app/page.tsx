@@ -102,7 +102,7 @@ export default function HomePage() {
 
           <NeutralTile
             label="Now playing"
-            title="Database · APIs · AWS · Firebase"
+            title="Database · APIs · AWS"
             href="/now"
             linkLabel="What I'm building"
             media={
