@@ -94,6 +94,20 @@ export const skillGroups = [
   },
 ] as const;
 
+/** The one-line pick for the homepage's Skills tile; every item is from
+ *  skillGroups above (About shows the full list). */
+export const topSkills = [
+  "Python",
+  "FastAPI",
+  "PostgreSQL",
+  "AWS",
+  "Docker",
+  "Terraform",
+  "PyTorch",
+  "LangGraph",
+  "RAG",
+] as const;
+
 export const certifications = [
   {
     title: "Machine Learning Specialization",

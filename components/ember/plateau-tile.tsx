@@ -35,7 +35,7 @@ export function PlateauTile() {
         </h2>
         <p className="text-base leading-normal">
           Began as a team project; I built the TRAIL eval and LangGraph example, and
-          now maintain it as plateau-breaker on PyPI. Tap to compare.
+          now maintain it as plateau-breaker on PyPI. Compare.
         </p>
         <SourceLink href="https://github.com/NithishKannanM/plateau-breaker" project="Plateau" />
       </div>

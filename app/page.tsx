@@ -93,16 +93,16 @@ export default function HomePage() {
           <AccentTile
             tone="a1"
             label="MMU · p50 latency"
-            stat="41.2s"
+            stat="−33%"
             source="https://github.com/NithishKannanM/MMU-hybrid-retrieval-RAG"
             project="MMU"
           >
-            from 61.8 s with 3 chunks instead of 8. Recall fell 0.47 → 0.40.
+            41.2 s, down from 61.8 s, with 3 chunks instead of 8. Recall fell 0.47 → 0.40.
           </AccentTile>
 
           <NeutralTile
             label="Now playing"
-            title="Backend · Database · APIs · AWS"
+            title="Building the backend of a social app."
             href="/now"
             linkLabel="What I'm building"
             media={
@@ -120,7 +120,7 @@ export default function HomePage() {
               />
             }
           >
-            SDE (Backend) Intern at Mad Monkey AI, since Oct 2026.
+            Database, APIs and AWS, as SDE (Backend) Intern at Mad Monkey AI since Oct 2026.
           </NeutralTile>
 
           <PlateauTile />

@@ -108,7 +108,7 @@ export default function AboutPage() {
       </Section>
 
       {/* --------------------------------------------------------------- */}
-      <Section className="py-12">
+      <Section id="skills" className="py-12">
         <SectionHeading index="03" title="Technical skills" />
         <RevealGroup className="grid gap-4 sm:grid-cols-2" gap={0.05}>
           {skillGroups.map((group) => (

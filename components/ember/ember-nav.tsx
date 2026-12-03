@@ -16,8 +16,8 @@ const links = [...site.nav, { label: "Résumé", href: site.resume }];
  * From `sm` up: the logo and all six links on one row. On phones the links
  * fold into a native <details> menu, so the nav stays one row and the first
  * screen's content isn't pushed down — no script, and it still opens with
- * JavaScript off. The current section is marked with aria-current and a
- * heavier, accent underline.
+ * JavaScript off. No underlines: the current section is marked with
+ * aria-current, the brighter text colour and an accent dot beneath it.
  */
 export function EmberNav() {
   const pathname = usePathname();
@@ -43,8 +43,9 @@ export function EmberNav() {
               href={link.href}
               aria-current={isCurrent(link.href) ? "page" : undefined}
               className={cn(
+                "no-underline",
                 isCurrent(link.href) &&
-                  "text-ember-fg decoration-ember-a1 decoration-2",
+                  "relative text-ember-fg after:absolute after:bottom-1.5 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-ember-a1",
               )}
             >
               {link.label}
@@ -56,7 +57,7 @@ export function EmberNav() {
       <details className="group relative sm:hidden">
         {/* Styled like the nav's links, so its text reaches the same right
             margin the links do from `sm` up. */}
-        <summary className="flex min-h-11 cursor-pointer list-none items-center text-ember-link underline decoration-1 underline-offset-4 transition-colors hover:text-ember-fg group-open:text-ember-fg [&::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center text-ember-link transition-colors hover:text-ember-fg group-open:text-ember-fg [&::-webkit-details-marker]:hidden">
           Menu
         </summary>
         <ul className="absolute top-full right-0 z-20 mt-2 flex w-52 flex-col rounded-3xl border border-ember-line bg-ember-tile p-2">
